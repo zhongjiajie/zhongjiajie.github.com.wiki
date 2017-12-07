@@ -1,0 +1,289 @@
+# ubuntu常用软件安装和配置
+
+## 简介
+
+文章介绍了自己第一次接触 Linux 系统的软件安装及常用配置，作为一名应届新萌，一直不能流畅的操作服务器，所以决定逼自己一把，直接将自己的操作系统换成 ubuntu
+
+## ubuntu国内源
+
+在[清华大学ubuntu镜像帮助][0]页面选择对应的ubuntu版本，然后将系统原来的`/etc/apt/sources.list`进行备份，`sudo cp /etc/apt/sources.list /etc/apt/sources.list.backup`，将页面中的配置覆盖原`/etc/apt/sources.list`文件的内容，这个运行`sudo apt-get update && sudo apt-get upgrade`
+
+## 应用程序
+
+### 搜狗输入法
+
+输入法是我下载的第一个应用，他是和计算机交流的重要途径。直接前往[搜狗for linux][1]进行下载，安装指南直接看官网的[安装指南][2]。因为我是ubuntu 16.04.LTS，所以我更新了upgrade了系统的软件后直接双击`.deb`文件就完成了安装过程。
+
+### shadowsocks客户端
+
+ss作为翻墙大户，自然也会在我的安装清单中，各种系统的安装请参考页面[安装指南][3]，ubuntu推荐用ppa方式安装
+
+```shell
+sudo add-apt-repository ppa:hzwhuang/ss-qt5
+sudo apt-get update
+sudo apt-get install shadowsocks-qt5
+```
+
+ss服务端可以配置多个账户登录，配置方式如下
+
+```shell
+cat /etc/shadowsocks.json
+{
+    "server":"your_server_ip",
+    # 你的端口对应的密码
+    "port_password":{
+        "8381":"pass1",
+        "8382":"pass2",
+        "8383":"pass3",
+        "8384":"pass4"
+        },
+    "timeout":60,
+    "method":"rc4-md5",
+    "fast_open":false,
+    "workers":1
+}
+```
+
+[Chrome 配置 SwitchyOmega][18]里面介绍了 SwitchyOmega 的简单配置使用，包括设置 ss 代理、配置国家防火墙、配置自动切换代理等
+
+### chrome
+
+谷歌浏览器，这个没有什么比较解释，很多插件和google的app都在chrome上面，[下载方式][4]有两种，我选择了命令行下载安装包本地安装，先下载软件包`wget https://dl.google.com/linux/direct/google-chrome-stable_current_amd64.deb`，然后安装软件包`sudo dpkg -i google-chrome-stable_current_amd64.deb`
+
+安装完成后打开chrome发现及时运行了ss客户端还是没有办法翻墙，这个和windows下比较不同，ubuntu下需要手动设置代理才能翻墙，但是发现代理软件需要登陆chrome应用市场下载，后来发现[start Google Chrome with proxy command][5]可以在命令行启动chrome，于是在命令行下运行`google-chrome --proxy-server="socks5://127.0.0.1:1080"`然后chrome就能科学上网了
+
+### 钉钉
+
+平时工作交流用钉钉，所以装了个[钉钉 for linux][6]，只需要按照README文档中介绍在**relase**页面下载相应的deb包进行安装就行
+
+### 微信
+
+生活沟通必备，主要是QQ被我用烂了，不想用了。两种方式可以实现微信的安装，一种是在[chrome插件][7]里面安装，直接页面操作不多解释。另一种是第三方的安装方式[electronic-wechat][8]，如果是简单的交流肯定是用第一种方式更加简单粗暴，如果希望有更多的功能就要选择第二中方式。
+
+### 网易云音乐
+
+听歌必备神器，直接在[网易云音乐][9]下载安装点击deb包就可以安装
+
+### 有道翻译
+
+翻译软件，直接[有道翻译页面][10]下载deb然后安装，建议下载deepin版本
+
+### shutter
+
+截图软件，直接在ubuntu software搜索安装
+
+### VLC
+
+视频播放软件，直接在ubuntu software搜索安装
+
+### vscode
+
+文本编辑器，根据官网[Running VS Code on Linux][11]的介绍，建议直接下载deb包并且安装
+
+### Pycharm
+
+JetBrains 出品的 Python IDE。一般好东西是不解释的
+
+### Idea
+
+JetBrains 出品的 Java IDE。同上不解释
+
+### Python2 & Python3
+
+ubuntu 系统内置两个版本的 Python ，之前一直用py2，但是考虑到20年py2就要停止维护了，所以打算上py3， ubuntu 16.04 默认两个版本的 python 都有安装，开发的时候一般都会用虚拟环境以免 ubuntu 原生的工具被破坏
+
+```shell
+# 安装 pip3
+sudo apt-get install python-pip3
+pip3 --version
+
+# 安装 virtualenv
+pip install virtualenv
+virtualenv --version
+
+# 安装 virtualenvwrapper
+pip install virtualenvwrapper
+
+# 编辑你的 .bashrc 或者 .zshrc 在最后面添加
+VIRTUALENVWRAPPER_PYTHON='/usr/bin/python3'  # 这句一定要添加，不然会默认用python2 来解析
+export WORKON_HOME=$HOME/.virtualenvs
+source /usr/local/bin/virtualenvwrapper.sh
+
+# virtualenvwrapper 使用
+mkvirtualenv venv
+deactivate
+rmvirtualenv venv
+```
+
+### java
+
+Java JDK有两个版本，一个开源版本Openjdk，还有一个oracle官方版本jdk。下面记录在Ubuntu 16.04上安装Java JDK的步骤
+
+```shell
+# 开源版openjdk
+sudo apt-get update
+sudo apt-get install openjdk-8-jdk
+java -version
+
+# oracle Java JDK
+# 安装依赖包
+sudo apt-get install python-software-properties
+# 添加仓库源
+sudo add-apt-repository ppa:webupd8team/java
+sudo apt-get update
+sudo apt-get install oracle-java8-installer
+```
+
+### docker
+
+docker 是非常好用的容器框架，可以说是改变了软件的交付和部署方式，docker 的安装如下
+
+```shell
+# 卸载旧版本的docker
+sudo apt-get remove docker docker-engine docker.io
+
+# docker 可选的内核模块
+sudo apt-get update
+sudo apt-get install linux-image-extra-$(uname -r) linux-image-extra-virtual
+
+# 使用 apt 镜像源安装
+sudo apt-get update
+sudo apt-get install apt-transport-https ca-certificates curl software-properties-common
+
+# 通过国内源安装
+curl -fsSL https://mirrors.aliyun.com/docker-ce/linux/ubuntu/gpg | sudo apt-key add -
+# 向 source.list 添加 docker 软件源
+sudo add-apt-repository "deb [arch=amd64] https://mirrors.aliyun.com/docker-ce/linux/ubuntu $(lsb_release -cs) stable"
+
+# 安装 Docker CE
+sudo apt-get update
+sudo apt-get install docker-ce
+
+# 启动 docker ce
+sudo systemctl enable docker
+sudo systemctl start docker
+
+# 建立 docker 用户组
+sudo groupadd docker
+sudo usermod -aG docker $USER
+# 重启之后可以在普通用户运行 docker
+
+# 国内镜像加速
+vim /etc/docker/daemon.json   # 输入你用的国内镜像加速器 这里以docker中国为例
+# {
+#   "registry-mirrors": ["https://registry.docker-cn.com"]
+# }
+sudo service docker restart
+```
+
+其中国内镜像加速器有
+[docker中国][19]
+[阿里云][20]
+[daocloud][21]
+
+### guake
+
+按`F12`可以快速生成一个terminal，然后失去焦点后会自动缩进去的终端，在临时处理事情的时候非常有用`sudo apt-get guake`，[这里][12]给了一些**Guake can not init!**问题的处理方式。
+
+设置开机启动，进入**search your computer**，就是按Windows键或者ubuntu建，输入**startup**，
+
+### 迅雷
+
+通过迅雷固件制作而成的前端，需要自己编译，但是教程已经比较完整，详情查看[Ubuntu上编译安装说明][13]，安装成功启动后请看[使用说明][14]，因为有部分注意事项要遵守
+
+### 桌面美化相关
+
+部分的桌面美化对于ubuntu来说还是有必要的，毕竟原来的桌面真的有点丑，我选择了大众而简单的美化路线，[ubuntu tweak][15][flatabulous-theme][16]以及ultra-flat-icons。
+
+```shell
+# ubuntu tweak
+sudo apt-get install unity-tweak-tool
+
+# flatabulous-theme 主题
+sudo add-apt-repository ppa:noobslab/themes
+sudo apt-get update
+sudo apt-get install flatabulous-theme
+
+# flatabulous配套图标
+sudo add-apt-repository ppa:noobslab/icons
+sudo apt-get update
+sudo apt-get install ultra-flat-icons
+```
+
+安装完成后就可以启动ubuntu tweak，然后在`Tweak -> Theme`中的GTK和windows主题中选择flatabulous，icon主题中选择ultra-flat
+
+## 配置相关
+
+## 修改root角色密码
+
+```shell
+sudo passwd root
+# enter root password and repeat it
+```
+
+### 配置hosts文件
+
+* 微软onedrive的DNS被污染，增加两行
+
+```shell
+$ cat /etc/hosts
+204.79.197.217    onedrive.live.com
+134.170.108.152   skyapi.onedrive.live.com
+```
+
+## 更改默认shell
+
+zsh被称为终极shell，比ubuntu默认的bash要强大不少。根据[Installing ZSH][17]安装zsh
+
+```shell
+sudo apt-get install zsh
+# check if installed
+zsh --version
+# check default shell in system
+echo $SHELL
+
+# 下载 oh-my-zsh 项目来配置 zsh 会自动读取环境变量并且自动帮 zsh 进行设置
+wget https://github.com/robbyrussell/oh-my-zsh/raw/master/tools/install.sh -O - | sh
+
+# make zsh as your default shell
+chsh -s $(which zsh)
+```
+
+## thefuck
+
+thefuck 是自动纠正上一个命令的命令行工具，经常用命令行的同学怎么可以错过
+
+```shell
+sudo apt update
+sudo apt install python3-dev python3-pip
+sudo pip3 install thefuck
+
+# 修改 .zshrc 文件
+eval $(thefuck --alias fuck)
+source ~/.zshrc
+```
+
+## Ref
+
+[0]: https://mirror.tuna.tsinghua.edu.cn/help/ubuntu/
+[1]: https://pinyin.sogou.com/linux/?r=pinyin
+[2]: https://pinyin.sogou.com/linux/help.php
+[3]: https://github.com/shadowsocks/shadowsocks-qt5/wiki/%E5%AE%89%E8%A3%85%E6%8C%87%E5%8D%97
+[4]: http://blog.csdn.net/sdujava2011/article/details/50880663
+[5]: https://portableapps.com/node/22329
+[6]: https://github.com/nashaofu/dingtalk
+[7]: https://chrome.google.com/webstore/detail/wechat/ckhliaadcjmdjbhdlkpjkffidcifglba?hl=en-US
+[8]: https://github.com/geeeeeeeeek/electronic-wechat
+[9]: http://music.163.com/#/download
+[10]: http://cidian.youdao.com/index-linux.html
+[11]: https://code.visualstudio.com/docs/setup/linux
+[12]: http://www.binarytides.com/install-guake-xubuntu-14-04/
+[13]: https://github.com/Xinkai/XwareDesktop/wiki/Ubuntu%E4%B8%8A%E7%BC%96%E8%AF%91%E5%AE%89%E8%A3%85%E8%AF%B4%E6%98%8E
+[14]: https://github.com/Xinkai/XwareDesktop/wiki/%E4%BD%BF%E7%94%A8%E8%AF%B4%E6%98%8E
+[15]: https://github.com/tualatrix/ubuntu-tweak
+[16]: https://github.com/anmoljagetia/Flatabulous
+[17]: https://github.com/robbyrussell/oh-my-zsh/wiki/Installing-ZSH
+[18]: http://www.cylong.com/blog/2017/04/09/chrome-SwitchyOmega/
+[19]: https://docs.docker.com/registry/recipes/mirror/#use-case-the-china-registry-mirror
+[20]: https://cr.console.aliyun.com/#/accelerator
+[21]: https://www.daocloud.io/mirror#accelerator-doc

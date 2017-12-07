@@ -1,3 +1,3 @@
-Welcome to the zhongjiajie.github.com wiki!
+# Welcome to zhongjiajie's wiki
 
-this is a test wiki page of zhongjiajie.github.io
+zhongjiajie's wiki is a place to take my usual note.
