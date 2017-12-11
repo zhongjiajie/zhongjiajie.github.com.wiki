@@ -1,29 +1,31 @@
 [[Home]]
 
-<details>
-  <summary>Python</summary>
+- Python
+  - [[书籍视频]]
+  - [[基础知识]]
+  - [[第三方库]]
+  - [[相关应用]]
+  - [[零碎积累]]
 
-  - 待续
+- Database
+  - [[Mysql]]
+  - [[Oracle]]
+  - [[MongoDB]]
+  - [[sqlite]]
+  - [[Redis]]
 
-</details>
+- Big Data
+  - [[数据仓库]]
+  - [[Hive]]
 
-<details>
-  <summary>Database</summary>
+- Data mining
+  - [[书籍视频]]
+  - [[统计数学]]
+  - [[数据结构]]
+  - [[机器学习]]
+  - [[深度学习]]
 
-  - 待续
-
-</details>
-
-<details>
-  <summary>Bigdata</summary>
-
-  - 待续
-
-</details>
-
-<details>
-  <summary>Linux</summary>
-
-  - [[环境安装配置]]
-
-</details>
+- CS
+  - [[Linux]]
+  - [[windows]]
+  - [[tool]]

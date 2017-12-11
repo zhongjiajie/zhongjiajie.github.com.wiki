@@ -80,6 +80,20 @@ sudo shutdown now
 echo $SHELL
 ```
 
+* 
+
+## 快捷键
+
+`长按 super`: 打开启动器 显示快捷键
+
+`super + [1-9]数字`: 快速启动状态栏上指定位置的应用
+
+`ctrl + super + D`: 最小化所有窗口
+`ctrl + super + up`: 最大化窗口
+`ctrl + super + down`: 最小化窗口
+
+`alt + F4`: 关闭当前窗口
+
 ## 错误处理
 
 * [搜狗输入法中文候选项出现乱码][1] [彻底解决ubuntu下sogou输入法无法输出中文或不显示][2]

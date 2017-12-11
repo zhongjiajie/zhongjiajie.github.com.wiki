@@ -14,6 +14,10 @@
 
 输入法是我下载的第一个应用，他是和计算机交流的重要途径。直接前往[搜狗for linux][1]进行下载，安装指南直接看官网的[安装指南][2]。因为我是ubuntu 16.04.LTS，所以我更新了upgrade了系统的软件后直接双击`.deb`文件就完成了安装过程。
 
+### WPS
+
+直接官网[WPS][22]下载deb包，点击安装即可，目前已经支持64位操作系统了
+
 ### shadowsocks客户端
 
 ss作为翻墙大户，自然也会在我的安装清单中，各种系统的安装请参考页面[安装指南][3]，ubuntu推荐用ppa方式安装
@@ -88,8 +92,9 @@ JetBrains 出品的 Python IDE。一般好东西是不解释的
 
 JetBrains 出品的 Java IDE。同上不解释
 
-### Python2 & Python3
+### Python
 
+#### Python虚拟环境的安装
 ubuntu 系统内置两个版本的 Python ，之前一直用py2，但是考虑到20年py2就要停止维护了，所以打算上py3， ubuntu 16.04 默认两个版本的 python 都有安装，开发的时候一般都会用虚拟环境以免 ubuntu 原生的工具被破坏
 
 ```shell
@@ -114,6 +119,10 @@ mkvirtualenv venv
 deactivate
 rmvirtualenv venv
 ```
+
+#### pip 换国内源
+
+官方源很好，但是下载速度比较慢，所以把 pip 默认的源从官方源改成国内源提高速度，等国内源下载确实有问题时再去官方源下载，国内源用的是[清华大学pypi源][26]
 
 ### java
 
@@ -190,6 +199,18 @@ sudo service docker restart
 ### 迅雷
 
 通过迅雷固件制作而成的前端，需要自己编译，但是教程已经比较完整，详情查看[Ubuntu上编译安装说明][13]，安装成功启动后请看[使用说明][14]，因为有部分注意事项要遵守
+
+## 百度网盘客户端
+
+百度网盘和迅雷在国内都比较常用，百度网盘 Linux 客户端在 github 上主要是三个[bypy][23][BaiduPCS][24][Yufeikang/bcloud][25]，其中前两个是命令行客户端，后面是图形化界面。本来考虑图形化界面，但是看到 README 说作者不维护了，[Yufeikang/bcloud][25] 就是因为原作者没有维护所以才拿过来修改的，现在 Yufeikang 也弃坑了，所以只能转战命令行客户端了。两个来选，当然选择我更加熟悉的 Python 版的 bypy 了。说不定还能提几个 issue 和 PR 呢。
+
+```shell
+# 我放在了虚拟环境中运行
+workon venv
+pip3 install bypy
+
+bypy list # 在命令行界面会给出提示，让你去指定的网址进行登录注册，并将授权码复制到命令行
+```
 
 ### 桌面美化相关
 
@@ -287,3 +308,8 @@ source ~/.zshrc
 [19]: https://docs.docker.com/registry/recipes/mirror/#use-case-the-china-registry-mirror
 [20]: https://cr.console.aliyun.com/#/accelerator
 [21]: https://www.daocloud.io/mirror#accelerator-doc
+[22]: http://wps-community.org/download.html
+[23]: https://github.com/houtianze/bypy
+[24]: https://github.com/GangZhuo/BaiduPCS
+[25]: https://github.com/Yufeikang/bcloud
+[26]: https://mirror.tuna.tsinghua.edu.cn/help/pypi/
