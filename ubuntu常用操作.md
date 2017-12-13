@@ -17,7 +17,7 @@ $ sudo /etc/init.d/networking restart
 * 修改用户密码
 
 ```shell
-sudo passwd user-to-change-pwd
+sudo passwd user-name
 # enter password and repeat it
 ```
 
@@ -54,33 +54,8 @@ chmod a+x exampleName.AppImage
 ```
 
 * 安装deb软件包
-* 双击运行
-* `sudo dpkg -i package-name.deb`
-
-## 其他操作
-
-* 解压tar包
-
-```shell
-tar -zxvf tarball.tar path/to/untar/package
-```
-
-* 启动系统相关命令
-
-```shell
-# 重启
-sudo reboot
-# 关机
-sudo shutdown now
-```
-
-* 查看默认的shell
-
-```shell
-echo $SHELL
-```
-
-* 
+  * 双击运行
+  * `sudo dpkg -i package-name.deb`
 
 ## 快捷键
 

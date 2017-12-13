@@ -1,14 +1,18 @@
 [[Home]]
 
 - Python
-  - [[书籍视频]]
-  - [[基础知识]]
+  - [[Python书籍视频]]
+  - [[Python基础知识]]
   - [[第三方库]]
   - [[相关应用]]
-  - [[零碎积累]]
+  - [[Python零碎积累]]
+
+- Java
+  - [[Java书籍视频]]
+  - [[Java基础知识]]
 
 - Database
-  - [[Mysql]]
+  - [[MySQL]]
   - [[Oracle]]
   - [[MongoDB]]
   - [[sqlite]]
@@ -27,5 +31,7 @@
 
 - CS
   - [[Linux]]
-  - [[windows]]
-  - [[tool]]
+  - [[Windows]]
+  - [[Docker]]
+  - [[Git]]
+  - [[Tool]]
