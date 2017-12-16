@@ -87,6 +87,17 @@ rm -rf SogouPY/ SogouPY.users/ sogou-qimpanel/
 # 最后销重新登录
 ```
 
+* 开启了 22 端口，但是 ssh 一直失败
+
+```shell
+# ufw 已经看到 22 端口开了
+sudo ufw status
+# 检查本机的所有端口 发现22 端口没有开启
+sudo nmap 127.0.0.1
+```
+
+在[why cant i allow access to port 22][5]发现要安装 openssh-server，原来ubuntu默认只是装了ssh 客户端，没有默认安装服务端
+
 ## shadowsocks-qt5 failed to connect server
 
 在新装了一台ubuntu，使用的是 shadowsocks-qt5 本来ss客户端是能链接上google的，但是安装完了软件之后就发现不能连接了。我在自己的手机和windows都能上网，用windows机器google了一下，发现了[有人遇到相同的问题][3]，于是看了下端口`netstat -nlp | grep 1080`，发现应该是迅雷占用了1080端口，于是将ss客户端端口进行修改，就能正常的科学上网了
@@ -106,3 +117,4 @@ rm -rf SogouPY/ SogouPY.users/ sogou-qimpanel/
 [2]: http://baijiahao.baidu.com/s?id=1567846043585095&wfr=spider&for=pc
 [3]: https://github.com/shadowsocks/shadowsocks-qt5/issues/207
 [4]: http://www.jianshu.com/p/0209d5d04216
+[5]: https://askubuntu.com/questions/260485/why-cant-i-allow-access-to-port-22-on-ubuntu-12-10

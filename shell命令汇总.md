@@ -72,3 +72,13 @@ echo $SHELL
 ```shell
 tar -zxvf tarball.tar path/to/untar/package
 ```
+
+## 远程
+
+```shell
+# 远程到默认的 22 端口
+ssh user@ip   #  ssh root@127.0.0.1
+
+# 远程到非默认端口
+ssh user@ip -p port    # ssh root@127.0.0.1 -p 23
+```
