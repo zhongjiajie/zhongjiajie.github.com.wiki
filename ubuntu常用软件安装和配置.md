@@ -95,6 +95,7 @@ JetBrains 出品的 Java IDE。同上不解释
 ### Python
 
 #### Python虚拟环境的安装
+
 ubuntu 系统内置两个版本的 Python ，之前一直用py2，但是考虑到20年py2就要停止维护了，所以打算上py3， ubuntu 16.04 默认两个版本的 python 都有安装，开发的时候一般都会用虚拟环境以免 ubuntu 原生的工具被破坏
 
 ```shell
@@ -142,6 +143,12 @@ sudo add-apt-repository ppa:webupd8team/java
 sudo apt-get update
 sudo apt-get install oracle-java8-installer
 ```
+
+### 数据库客户端
+
+#### Oracle client - sqlplus
+
+安装 Oracle client 参见 [Installing Oracle SQL*Plus client on Ubuntu][28] 以及 [How to install SqlPlus][29]
 
 ### docker
 
@@ -284,7 +291,42 @@ eval $(thefuck --alias fuck)
 source ~/.zshrc
 ```
 
+## jq
+
+[jq][27]是是linux下的json格式化神器
+
+```shell
+# install
+sudo apt-get install jq
+# qiuck start
+echo '{"one": 1, "two": 2, "name": "zhongjiajie"}' | jq
+# 获取key
+echo '{"one": 1, "two": 2, "name": "zhongjiajie"}' | jq '.name'
+# 嵌套解析
+cat json_test.txt | jq '.location.city'
+# 内建函数
+  # 获取所有的key
+cat json_test.txt | jq 'keys'
+  # 判断某个可以是否存在
+cat json_test.txt | jq 'has("location")'
+```
+
+## pv
+
+复制时候显示完成百分比、传输速度、剩余时间、已用时间，用法和`cp`类似: `pv src_file > dest_file`，参照[如何使用 pv 命令监控 linux 命令的执行进度][30]
+
 ## Ref
+
+* [shadowsocks-qt5安装指南][3]
+* [Want to start Google Chrome with proxy command][5]
+* [How to install guake (dropdown terminal) on Xubuntu 14.04][12]
+* [XwareDesktopUbuntu上编译安装说明][13]
+* [Chrome 配置 SwitchyOmega][18]
+* [docker - use-case-the-china-registry-mirror][19]
+* [Linux下Json格式化神器jq][27]
+* [Installing Oracle SQL*Plus client on Ubuntu][28]
+* [How to install SqlPlus][29]
+* [如何使用 pv 命令监控 linux 命令的执行进度][30]
 
 [0]: https://mirror.tuna.tsinghua.edu.cn/help/ubuntu/
 [1]: https://pinyin.sogou.com/linux/?r=pinyin
@@ -313,3 +355,7 @@ source ~/.zshrc
 [24]: https://github.com/GangZhuo/BaiduPCS
 [25]: https://github.com/Yufeikang/bcloud
 [26]: https://mirror.tuna.tsinghua.edu.cn/help/pypi/
+[27]: https://mp.weixin.qq.com/s?__biz=MzA3OTIxNTA0MA==&mid=2650802567&idx=1&sn=9e18d2c5064eb762b7fd7f8f32282ebf&scene=7
+[28]: http://webikon.com/cases/installing-oracle-sql-plus-client-on-ubuntu
+[29]: https://askubuntu.com/questions/159939/how-to-install-sqlplus
+[30]: https://linux.cn/article-6734-1.html

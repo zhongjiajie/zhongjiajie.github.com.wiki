@@ -8,3 +8,6 @@
 # folder
 private/
 src_img/
+
+# file
+tmp*.md

@@ -1,4 +1,49 @@
-# shell 命令汇总
+# shell命令汇总
+
+## shell基础
+
+### 链接
+
+`ln -s src dest`: 在dest建立src的软连接，src文件丢失会影响dest文件
+`ln src dest`: 在dest建立src的硬链接，src和dest的各项属性相同
+
+### if
+
+shell 编程中使用到得if语句内常用的判断参数(如果是否的话,在下面的语句前面增加`! `就行了,**注意空格**)
+
+* `-eq` 等于
+* `-ne` 不等于
+* `-gt` 大于
+* `-lt` 小于
+* `-le` 小于等于
+* `-ge` 大于等于
+* `-z` 空串
+* `=` 两个字符相等
+* `!=` 两个字符不等
+* `-n` 非空串
+
+### 端口相关
+
+* 查看机器全部开放端口
+
+```shell
+# 查看全部开放端口
+nmap <ip>
+# 查看某个端口的状态
+nmap <ip> -p <port>
+```
+
+### 操作符相关
+
+shell中的 `&&` `||` `[]` `{}` `()`
+
+* `&&`: `command1 && command2` `&&`左边的命令（命令1）返回真(即返回0，成功被执行）后，&&右边的命令（命令2）才能够被执行；换句话说，"如果这个命令执行成功&&那么执行这个命令"，其语法格式如下 `command1 && command2 && command3 ...`
+
+* `||`: `command1 && command2` `||`则与&&相反。如果||左边的命令（command1）未执行成功，那么就执行||右边的命令（command2）；或者换句话说，"如果这个命令执行失败了||那么就执行这个命令"
+
+* `()`: `(command1;command2;command3....)` 如果希望把几个命令合在一起作为`整体`执行，shell提供了两种方法。既可以在当前shell也可以在子shell中执行一组命令。一条命令需要独占一个物理行，如果需要将多条命令放在同一行，命令之间使用命令分隔符`;`分隔。执行的效果等同于多个独立的命令单独执行的效果。eg: `ls dir &> /dev/null || (cd /home; ls -lh; echo "success")`
+
+* `{}`: `{ command1;command2;command3… }` 命令将在子shell而不是当前shell中作为一个整体被执行，只有在{}中所有命令的输出作为一个整体被重定向时
 
 ## 文件相关
 
@@ -46,7 +91,177 @@ fi
 tail -f file_name.log
 ```
 
-* [Read values from configuration file and use in shell script](https://stackoverflow.com/questions/18789907/read-values-from-configuration-file-and-use-in-shell-script)
+* 字符串变量写入文件
+
+将命令行的变量输入到文件中 echo $var > path/to/file 如果变量是string且有换行，`echo "$var" > path/to/file`。如果有权限的问题，不能执行文件夹里面的文件，可以先新建一个文件夹再创建文件并执行
+
+```shell
+test="this
+is a
+test file
+"
+
+workdir=/home/ubunt/conf
+if [ ! -d $workdir ]; then
+mkdir $workdir
+touch $workdir/test.tmp
+fi
+
+echo "test" > $workdir/test.tmp
+```
+
+## 管道
+
+* 匹配符合内容的项目
+
+```shell
+ls -a | grep <pattern>
+```
+
+* 文件夹特定文件是否有符合的模式
+
+```shell
+# 查看指定文件的内容是否符合
+cat <file_name> | grep <pattern>
+# 查看一类文件的内容是否符合
+ls | grep <pattern_filename> | xargs cat | grep <pattern>
+```
+
+## 修改相关
+
+* 修改hosts文件
+
+```shell
+$ sudo vim /etc/hosts
+# after change file, restart networking
+$ sudo /etc/init.d/networking restart
+```
+
+* 修改开机启动项
+
+按windwos或者ubuntu键，进入**search your computer**，搜索**startup**，add 一个名称是 guake ，位置是 /usr/bin/guake 的应用成簇
+
+* 修改用户密码
+
+```shell
+sudo passwd user-name
+# enter password and repeat it
+```
+
+* ubuntu 快捷方式
+
+参照[ubuntu添加桌面快捷启动方式的方法][4]。Ubuntu下面所有的快捷方式都放在 /usr/share/applications 下面，当你要创建新的快捷方式的时候，只需要在 /usr/share/applications 创建一个快捷方式名.desktop就行。例如pycharm.desktop。
+
+```shell
+[Desktop Entry]
+Type=Application
+Name=Pycharm
+GenericName=Pycharm3
+Comment=Pycharm3:The Python IDE
+Exec="/home/tools/pycharm-2016.1.3/bin/pycharm.sh" %f
+Icon=/home/tools/pycharm-2016.1.3/bin/pycharm.png
+Terminal=pycharm
+Categories=Pycharm;
+```
+
+安装解压运行的软件时，一般是解压出来，确定运行没有问题了， 再将文件夹移动到 `/opt` 或者 `/usr/local` 目录 `mv download_floder_name /opt/software_name`，然后在创建文件的快捷方式
+
+## 解压压缩
+
+* tar包
+
+```shell
+# 解压 tar 包
+tar -zxvf tarball.tar path/to/untar/package
+```
+
+* rar 包
+
+```shell
+# 解压 rar 包
+unrar e file_name.rar   # 直接解压文件到当前文件夹
+unrar x file_name.rar   # 解压文件夹保持原本的目录结构
+```
+
+## 远程
+
+```shell
+# 远程到默认的 22 端口
+ssh user@ip   #  ssh root@127.0.0.1
+
+# 远程到非默认端口
+ssh user@ip -p port    # ssh root@127.0.0.1 -p 23
+```
+
+* [SCP without password prompt using different username][8]
+* [3 Steps to Perform SSH Login Without Password Using ssh-keygen & ssh-copy-id][9]
+  ```shell
+  ssh-keygen -t rsa -b 2048 -C "your.email@example.com"
+  ssh-copy-id -i ~/.ssh/id_rsa.pub user@ip -p <port>
+  ssh user@ip -p <port>
+  # remote ssh run command without password
+  ssh user@ip -p <port> "command to run in dest host"
+  # remote scp copy file to dest host
+  scp -P <port> src_file user@ip:/path/to/dest
+  ```
+
+* [Automate ssh-keygen -t rsa so it does not ask for a passphrase][10]：远程不用访问
+
+## 权限相关
+
+* `chmod -x file/folder`： 去除执行权限
+* `chown mail:mail log2012.log`： 改变拥有者和群组
+* `chmod 777 -R folder/file`： 给文件夹赋权 -R 递归赋权
+
+## 查看相关
+
+* `du -h --max-depth=1`： 查看文件夹的大小，--max-depth选项是文件树的深度
+* `tail -f filename.log`： 追踪filename.log日志文件的生成
+* 查看内存用量
+  * 单独查看内存使用情况的命令：free -m
+  * 查看内存及cpu使用情况的命令：top
+  * 也可以安装htop工具，这样更直观
+    * 安装命令如下： `sudo apt-get install htop`
+    * 安装完后，直接输入命令：`htop`
+* 查看默认的shell
+
+```shell
+echo $SHELL
+```
+
+## 驱动相关
+
+`mount /etc/cdrom /media/usb`: 挂载磁盘到media/usb目录
+
+## 拷贝相关
+
+`scp local_file remote_username@remote_ip:remote_file`： 文件复制到远程
+`scp -r local_folder remote_username@remote_ip:remote_folder`： 文件夹复制到远程
+
+## 时间相关
+
+* 更改时区、时间
+
+  ```shell
+  # 时区
+  tzselect   # 然后选择 Asia -> China -> beijing time
+  # 时间
+  cp /usr/share/zoneinfo/Asia/Shanghai /etc/localtime
+  ```
+
+* n天之前或者之后
+
+  ```shell
+  # 一天或者n天以前
+  date -d '-1 day' '+%Y%m%d'
+
+  # 一天或者n天以后
+  date -d '+1 day' '+%Y%m%d'
+  ```
+
+## 运行相关
+
+* 运行shell脚本只需要 `./script.sh`就行了，但是要有权限`chmod u+x script.sh`
 
 ## 系统相关
 
@@ -59,26 +274,105 @@ sudo reboot
 sudo shutdown now
 ```
 
-* 查看默认的shell
+## 安装相关
+
+* 安装AppImage文件
+
+关于AppImage文件
+> AppImages can be downloaded and run without installation or the need for root rights.
 
 ```shell
-echo $SHELL
+# Making it executable
+chmod a+x exampleName.AppImage
+# Executing it
+./exampleName.AppImage
 ```
 
-## 解压
+* 安装deb软件包
+  * 双击运行
+  * `sudo dpkg -i package-name.deb`
 
-* 解压tar包
+* 卸载软件
+  * 如果是从Ubuntu Software Center安装的，进入center，找到那个软件，很明显会有`remove`的按钮
+  * 如果是**tar**、**gz**、**zip**之类解压就能用，免安装的，直接删除
+  * 如果是自己下载的deb包安装，或者通过`apt-get install`安装、或者通过添加ppa安装，使用`sudo apt-get autoremove software-name`来卸载，为了一次卸干净，可以再加上一个参数`sudo apt-get autoremove --purge software-name`
+  * 如果是通过configure然后`make & make install`，也可以直接删除；
+
+## 快捷键
+
+`长按 super`: 打开启动器 显示快捷键
+
+`super + [1-9]数字`: 快速启动状态栏上指定位置的应用
+
+`ctrl + super + D`: 最小化所有窗口
+`ctrl + super + up`: 最大化窗口
+`ctrl + super + down`: 最小化窗口
+
+`alt + F4`: 关闭当前窗口
+
+`alt + tab`： 切换不用应用
+`alt + ``： 同一应用（多开）切换另一个独立窗口
+`alt + tab`： 同一应用（单开）切换另一个窗口
+``
+
+## 错误处理
+
+* [搜狗输入法中文候选项出现乱码][1] [彻底解决ubuntu下sogou输入法无法输出中文或不显示][2]
 
 ```shell
-tar -zxvf tarball.tar path/to/untar/package
+# 方法一 重启搜狗输入法
+killall fcitx
+killall sogou-qimpanel
+
+# 方法二 修复安装依赖 看是否缺失
+sudo apt-get install -f
+
+# 方法三 删除配置文件 重启搜狗 关闭输入法进程
+cd ~/.config
+rm -rf SogouPY/ SogouPY.users/ sogou-qimpanel/
+# 最后销重新登录
 ```
 
-## 远程
+* 开启了 22 端口，但是 ssh 一直失败
 
 ```shell
-# 远程到默认的 22 端口
-ssh user@ip   #  ssh root@127.0.0.1
-
-# 远程到非默认端口
-ssh user@ip -p port    # ssh root@127.0.0.1 -p 23
+# ufw 已经看到 22 端口开了
+sudo ufw status
+# 检查本机的所有端口 发现22 端口没有开启
+sudo nmap 127.0.0.1
 ```
+
+在[why cant i allow access to port 22][5]发现要安装 openssh-server，原来ubuntu默认只是装了ssh 客户端，没有默认安装服务端
+
+* shadowsocks-qt5 failed to connect server
+
+在新装了一台ubuntu，使用的是 shadowsocks-qt5 本来ss客户端是能链接上google的，但是安装完了软件之后就发现不能连接了。我在自己的手机和windows都能上网，用windows机器google了一下，发现了[有人遇到相同的问题][3]，于是看了下端口`netstat -nlp | grep 1080`，发现应该是迅雷占用了1080端口，于是将ss客户端端口进行修改，就能正常的科学上网了
+
+## 图形化操作相关
+
+* 文件夹显示的方式
+
+`ctrl + F1` 采用list方式显示文件， `ctrl + F2` 采用 icons方式显示文件，也可以用过`view -> list or icons`进行切换
+
+* 显示隐藏文件
+
+`ctrl + H`切换是否显示隐藏文件，或者通过`view -> show hidden files`进行过切换
+
+## Ref
+
+* [Ubuntu离线安装软件包][6]
+* [Read values from configuration file and use in shell script][7]
+* [SCP without password prompt using different username][8]
+* [3 Steps to Perform SSH Login Without Password Using ssh-keygen & ssh-copy-id][9]
+* [Automate ssh-keygen -t rsa so it does not ask for a passphrase][10]
+
+[1]: http://blog.csdn.net/mvpboss1004/article/details/55803557
+[2]: http://baijiahao.baidu.com/s?id=1567846043585095&wfr=spider&for=pc
+[3]: https://github.com/shadowsocks/shadowsocks-qt5/issues/207
+[4]: http://www.jianshu.com/p/0209d5d04216
+[5]: https://askubuntu.com/questions/260485/why-cant-i-allow-access-to-port-22-on-ubuntu-12-10
+[6]: http://blog.csdn.net/wangqiulin123456/article/details/39582269
+[7]: https://stackoverflow.com/questions/18789907/read-values-from-configuration-file-and-use-in-shell-script
+[8]: https://unix.stackexchange.com/a/182488
+[9]: https://www.thegeekstuff.com/2008/11/3-steps-to-perform-ssh-login-without-password-using-ssh-keygen-ssh-copy-id
+[10]: https://stackoverflow.com/a/14946700/7152658
