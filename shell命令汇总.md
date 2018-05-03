@@ -9,7 +9,7 @@
 
 ### if
 
-shell 编程中使用到得if语句内常用的判断参数(如果是否的话,在下面的语句前面增加`! `就行了,**注意空格**)
+shell 编程中使用到得if语句内常用的判断参数(如果是否的话,在下面的语句前面增加`!`就行了,**注意空格**)
 
 * `-eq` 等于
 * `-ne` 不等于
@@ -110,6 +110,15 @@ fi
 echo "test" > $workdir/test.tmp
 ```
 
+* 查看文件目录树
+
+```shell
+tree         # 基本文件目录树
+tree --help  # 显示tree命令的帮助文档
+tree -d      # 只显示文件夹的文件目录树
+tree -L 3    # 只显示深度为3的文件目录树
+```
+
 ## 管道
 
 * 匹配符合内容的项目
@@ -195,6 +204,7 @@ ssh user@ip -p port    # ssh root@127.0.0.1 -p 23
 
 * [SCP without password prompt using different username][8]
 * [3 Steps to Perform SSH Login Without Password Using ssh-keygen & ssh-copy-id][9]
+
   ```shell
   ssh-keygen -t rsa -b 2048 -C "your.email@example.com"
   ssh-copy-id -i ~/.ssh/id_rsa.pub user@ip -p <port>
@@ -206,6 +216,7 @@ ssh user@ip -p port    # ssh root@127.0.0.1 -p 23
   ```
 
 * [Automate ssh-keygen -t rsa so it does not ask for a passphrase][10]：远程不用访问
+* 生成多个ssh key的方法:`ssh-keygen -t rsa -f ~/.ssh/id_rsa.domain -C "your@email.com"`就是生成私钥`id_rsa.domain`以及公钥`id_rsa.domain.pub`,其中用`domain`识别组织的不同
 
 ## 权限相关
 
@@ -228,6 +239,8 @@ ssh user@ip -p port    # ssh root@127.0.0.1 -p 23
 ```shell
 echo $SHELL
 ```
+
+* 查看文件夹中最后修改的两个文件(2 last modified file)`ls -lt | head -n 3`
 
 ## 驱动相关
 
@@ -357,6 +370,11 @@ sudo nmap 127.0.0.1
 * 显示隐藏文件
 
 `ctrl + H`切换是否显示隐藏文件，或者通过`view -> show hidden files`进行过切换
+
+## 计算信息摘要
+
+* `MD5`: `md5sum file_name`
+* `SHA1`: `sha15sum file_name`
 
 ## Ref
 

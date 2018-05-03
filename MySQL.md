@@ -63,15 +63,46 @@ LOAD DATA [LOW_PRIORITY | CONCURRENT] [LOCAL] INFILE 'file_name'
         [, col_name={expr | DEFAULT}] ...]
 ```
 
+## 相关函数
+
+* `last_insert_id()`:表中含自增字段(auto_increment)，向表insert一条记录后，可以调用`last_insert_id()`来获得最近insert的那行记录的自增字段值
+  * 向含auto_increment字段的表中正常插入一条记录后，last_insert_id()会返回表中自增字段的当前值
+  * 若在同一条insert语句中插入多行`insert into table_name(col_a, col_b) values('aa', 'bb'), ('aaa', 'bbb')`，则last_insert_id()返回的自增字段的"当前值"只在旧值的基础上加1，这与事实不符,应该会是增加插入的条数
+  * 指定自增id的值后last_insert_id()的值不变,`insert into table_name(id, name) values(11, 'test3');`如果此时id是auto_increment但是值指定,则last_insert_id的值不变
+  * 如果sql语句执行出错，事务因执行出错回滚，则last_insert_id()的值不会恢复到事务执行前的那个值
+
+## 索引
+
+* `关于索引的比喻`: 索引就好比一本书的目录，它会让你更快的找到内容，显然目录(索引)并不是越多越好，假如这本书1000页，有500也是目录，它当然效率低，目录是要占纸张的,而索引是要占磁盘空间的
+* `概念`:
+* `mysql索引两种主要结构`:
+  * `hash`: hash索引在mysql比较少用,他以把数据的索引以hash形式组织起来,因此当查找某一条记录的时候,速度非常快.但是因为是hash结构,每个键只对应一个值,而且是散列的方式分布.所以他并**不支持范围查找和排序**等功能.
+  * `B+树`: b+tree是mysql使用**最频繁**的一个索引数据结构,数据结构以**平衡树**的形式来组织,因为是树型结构,所以更适合用来**处理排序 范围查找**等功能.相对hash索引,B+树在查找单条记录的速度虽然比不上hash索引,但是因为更适合排序等操作,所以他更受用户的欢迎.毕竟不可能只对数据库进行单条记录的操作.
+* `常见的索引`:
+  * `普通索引(INDEX)`: 最基本的索引，没有任何限制**可以有重复**,对数据按照索引的规则进行排序,加快查询速度.`ALTER TABLE table_name ADD INDEX index_name(column_name)`
+  * `唯一索引(UNIQUE)`: 与**普通索引**类似，不同的就是,索引列的值必须**唯一**，但**允许有空值**.`ALTER TABLE table_name ADD UNIQUE(column_name)`
+  * `主键索引(PRIMARY KEY)`: 它是一种特殊的唯一索引，**不允许有空值**.`ALTER TABLE table_name ADD PRIMARY KEY(column_name)`
+  * `全文索引(FULLTEXT)`: 仅可用于`MyISAM`表，针对较大的数据，生成全文索引很耗时好空间.`ALTER TABLE table_name ADD FULLTEXT(column_name)`
+  * `组合索引(INDEX)`: 为了更多的提高mysql效率可建立组合索引，遵循**最左前缀**原则.`ALTER TABLE table_name ADD INDEX index_name(column1, column2, column3)`
+  * 主键和唯一索引的区别:
+    * 主键是一种约束，唯一索引是一种索引，两者**本质**上是不同的
+    * 主键创建后一定包含一个唯一性索引,称为主键索引
+    * 一个表最多只能创建一个主键，但可以创建多个唯一索引
+    * 主键更适合那些不容易更改的唯一标识，如自动递增列、身份证号
+    * 主键可以被其他表引用为外键，而唯一索引不能
+
 ## 相关应用
 
 * 备份mysql
   * 仅备份表结构
+
   ```shell
   # The -d option means "without data"
   mysqldump -d -u <username> -p<password> -h <hostname> <dbname>
   ```
+
   * 备份表结构和数据
+
   ```shell
   mysqldump -u <username> -p<password> -h <hostname> <dbname>
   ```
@@ -166,6 +197,7 @@ sh -c 'exec mysqldump test -uroot -p"$MYSQL_ROOT_PASSWORD"' \
     );
     ```
 * 查看表里的`top n`条记录,[MySQL获取分组后的TOP 1和TOP N记录][5]
+
   ```sql
   -- 数据分析较小的话直接用union all将多个分组的值拼接起来
   select name,course,score from test1 where course='语文' order by score desc limit 2
@@ -173,8 +205,6 @@ sh -c 'exec mysqldump test -uroot -p"$MYSQL_ROOT_PASSWORD"' \
   select name,course,score from test1 where course='数学' order by score desc limit 2
   union all
   select name,course,score from test1 where course='英语' order by score desc limit 2
-
-  -- 
   ```
 
 ## Ref

@@ -7,6 +7,7 @@
 ## setting
 
 * [How to execute Python code from within Visual Studio Code][2]
+* [vscode显示中文乱码][3]
 
 ## 使用技巧
 
@@ -29,3 +30,4 @@
 
 [1]: https://code.visualstudio.com/docs/setup/setup-overview
 [2]: https://stackoverflow.com/a/34975137/7152658
+[3]: https://www.zhihu.com/question/34415763

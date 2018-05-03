@@ -18,6 +18,10 @@
   * `datediff('2017-01-01', '2017-01-02')`前面时间-后面时间，参数接受默认的格式是'yyyy-MM-dd'
   * 结合`from_unixtimestamp`和`unix_timestamp`两个函数，可以实现各种类型时间时间差的计算
 
+## 判断相关
+
+* 判断一个字段中是否全是数字: `select 1 from iteblog where '123456' rlike '^\\d+$';`
+
 ## 条件相关
 
 * if coalesce和case when三者的区别

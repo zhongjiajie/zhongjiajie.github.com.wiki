@@ -152,7 +152,7 @@ sudo apt-get install oracle-java8-installer
 
 ### docker
 
-docker 是非常好用的容器框架，可以说是改变了软件的交付和部署方式，docker 的安装如下
+docker 是非常好用的容器技术，可以说是改变了软件的交付和部署方式，docker 的安装如下
 
 ```shell
 # 卸载旧版本的docker

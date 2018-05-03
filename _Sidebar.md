@@ -11,6 +11,7 @@
 
 - Java
   - [[Java书籍视频]]
+  - [[Java基础学习笔记]]
   - [[Java基础]]
 
 - Database
@@ -23,6 +24,7 @@
 - Big Data
   - [[数据仓库]]
   - [[Hive]]
+  - [[Elasticsearch]]
 
 - Data mining
   - [[DM书籍视频]]

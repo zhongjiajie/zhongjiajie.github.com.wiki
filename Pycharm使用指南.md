@@ -6,6 +6,11 @@
 
 ## 相关快捷键
 
+* 打开ide显示的快捷方式
+  * search every thing: double `shift`
+  * go to file: `ctrl + shift + N`
+  * recent file: `ctrl + E`
+  * navigation bar: `alt + home`
 * 删除一整个单词： `ctrl + del/backspace`向前向后删除一个单词
 * 在任意位置换行： `shift + Enter`
 * 代码展开/合并： `ctrl +/-`
@@ -15,6 +20,7 @@
 * 格式化import： `alt + ctrl + o`
 * 格式化代码： `ctrl + shift + l` 会和 ubuntu 的锁屏冲突，一般 `ctrl + alt + shift + l` 也可以
 * 替换内容： `ctrl + r`
+* 撤销/取消撤销: `ctrl + z / ctrl + shift + z`
 
 ## 远程开发、调试代码
 

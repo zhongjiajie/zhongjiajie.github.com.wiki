@@ -11,12 +11,20 @@ else:
     print('python version is 3)
 ```
 
+* 列表
 * 循环列表带上序号
 
 ```shell
 # 指定序号从1开始，不然默认从零开始
 for i, v in enumerate(list, 1):
     print(i, v)
+```
+
+* 嵌套列表解析
+
+```python
+l = [['40', '20', '10', '30'], ['20', '20', '20', '20', '20', '30', '20']]
+[[float(y) for y in x] for x in l]
 ```
 
 * open simple http server, get method only
@@ -80,6 +88,11 @@ print d2
 from datetime import datetime
 now = datetime.now()
 sepcial_time = now.replace(hour=12, minute=00)
+
+# 将 unixtime 转成可读
+https://stackoverflow.com/a/3682808/7152658
+import datetime
+print(datetime.datetime.fromtimestamp(int("1284101485")).strftime('%Y-%m-%d %H:%M:%S'))
 ```
 
 * 获取父目录名 [这里][2]
@@ -131,14 +144,17 @@ with open(tmpfile.name, 'a') as f:
 
 ## Ref
 
-[Calling an external command in Python][1]
-[Get parent of current directory from Python script][2]
-[How do I calculate the date six months from the current date using the datetime Python module][3]
-[What's the simplest way to subtract a month from a date in Python][4]
-[Python set datetime hour to be a specific time][5]
+* [Calling an external command in Python][1]
+* [Get parent of current directory from Python script][2]
+* [How do I calculate the date six months from the current date using the datetime Python module][3]
+* [What's the simplest way to subtract a month from a date in Python][4]
+* [Python set datetime hour to be a specific time][5]
+* [List comprehension on a nested list][6]
+
 
 * [1]: https://stackoverflow.com/questions/89228/calling-an-external-command-in-python
 * [2]: https://stackoverflow.com/a/30218825/7152658
 * [3]: https://stackoverflow.com/a/546356/7152658
 * [4]: https://stackoverflow.com/a/14459459/7152658
 * [5]: https://stackoverflow.com/a/23642695/7152658
+* [6]: https://stackoverflow.com/a/18072799/7152658
