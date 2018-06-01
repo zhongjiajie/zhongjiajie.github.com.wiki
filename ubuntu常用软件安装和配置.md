@@ -315,6 +315,10 @@ cat json_test.txt | jq 'has("location")'
 
 复制时候显示完成百分比、传输速度、剩余时间、已用时间，用法和`cp`类似: `pv src_file > dest_file`，参照[如何使用 pv 命令监控 linux 命令的执行进度][30]
 
+## pandoc
+
+格式转换工具`pandoc`,直接通过apt安装`sudo apt-get install pandoc`,将markdown转成HTML的例子如下`pandoc -o test.html test.md`
+
 ## Ref
 
 * [shadowsocks-qt5安装指南][3]

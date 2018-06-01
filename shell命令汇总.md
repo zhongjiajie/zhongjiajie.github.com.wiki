@@ -17,10 +17,12 @@ shell 编程中使用到得if语句内常用的判断参数(如果是否的话,�
 * `-lt` 小于
 * `-le` 小于等于
 * `-ge` 大于等于
-* `-z` 空串
+* `-z` 空串: `if [[ -z "$test" ]]`
 * `=` 两个字符相等
 * `!=` 两个字符不等
 * `-n` 非空串
+* `-e` 判断文件是否存在 `if [ -e filename ]`
+* `-d` 判断文件件是否存在 `if [ -d foldername ]`
 
 ### 端口相关
 
@@ -119,6 +121,12 @@ tree -d      # 只显示文件夹的文件目录树
 tree -L 3    # 只显示深度为3的文件目录树
 ```
 
+* 查看指定文件夹下指定文件的行数[how to count all the lines of code in a directory recursively][11]
+
+```shell
+find ./ -name '*.py' | xargs wc -l
+```
+
 ## 管道
 
 * 匹配符合内容的项目
@@ -134,6 +142,12 @@ ls -a | grep <pattern>
 cat <file_name> | grep <pattern>
 # 查看一类文件的内容是否符合
 ls | grep <pattern_filename> | xargs cat | grep <pattern>
+```
+
+* 将上一个命令的结果作为参数放在下一个命令`| xargs`
+
+```shell
+ls | xargs cat
 ```
 
 ## 修改相关
@@ -190,6 +204,7 @@ tar -zxvf tarball.tar path/to/untar/package
 # 解压 rar 包
 unrar e file_name.rar   # 直接解压文件到当前文件夹
 unrar x file_name.rar   # 解压文件夹保持原本的目录结构
+unrar x file_name.rar /path/to/extract  # 保持原本的目录结构并解压到/path/to/extract目录
 ```
 
 ## 远程
@@ -218,6 +233,17 @@ ssh user@ip -p port    # ssh root@127.0.0.1 -p 23
 * [Automate ssh-keygen -t rsa so it does not ask for a passphrase][10]：远程不用访问
 * 生成多个ssh key的方法:`ssh-keygen -t rsa -f ~/.ssh/id_rsa.domain -C "your@email.com"`就是生成私钥`id_rsa.domain`以及公钥`id_rsa.domain.pub`,其中用`domain`识别组织的不同
 
+## curl
+
+* curl的部分参数:
+  * `-i`: 显示全部信息
+  * `-l`: 只显示头部信息
+  * `-v`: 显示get请求全过程解析
+* curl模拟get请求: `curl -XGET 127.0.0.1/api`
+* curl模拟post请求
+  * 接收键值对参数: `curl -XPOST 127.0.0.1/api -d "param1=value1&param2=value2"`
+  * 接收json格式参数: `curl -XPOST 127.0.0.1/api -H "Content-type: application/json" -d '{"param1":"value1","param2": "value2"}'`
+
 ## 权限相关
 
 * `chmod -x file/folder`： 去除执行权限
@@ -235,6 +261,9 @@ ssh user@ip -p port    # ssh root@127.0.0.1 -p 23
     * 安装命令如下： `sudo apt-get install htop`
     * 安装完后，直接输入命令：`htop`
 * 查看默认的shell
+* 查看消耗
+  * 查看内存和SWAP`free`:操作符`-h`更友好的显示使用量如`MB 或 GB`
+  * 查看整体消耗情况`top`,按照CPU消耗排序:在界面上`P`,按照内存消耗排序:在界面上`M`
 
 ```shell
 echo $SHELL
@@ -311,6 +340,8 @@ chmod a+x exampleName.AppImage
   * 如果是自己下载的deb包安装，或者通过`apt-get install`安装、或者通过添加ppa安装，使用`sudo apt-get autoremove software-name`来卸载，为了一次卸干净，可以再加上一个参数`sudo apt-get autoremove --purge software-name`
   * 如果是通过configure然后`make & make install`，也可以直接删除；
 
+* `apt install` 或者 `apt update` 提示No space left on device,`df -h`查看机器容量时发现`/boot`盘满了,可以自动卸载`sudo apt autoremove`让软件管理器自动卸载过期的程序
+
 ## 快捷键
 
 `长按 super`: 打开启动器 显示快捷键
@@ -376,6 +407,42 @@ sudo nmap 127.0.0.1
 * `MD5`: `md5sum file_name`
 * `SHA1`: `sha15sum file_name`
 
+## 设置命令行工具
+
+* 为了防止`rm`带来的悲剧
+  * 模拟一个回收站
+
+  ```shell
+  # 家目录创建一个回收站文件夹
+  mkdir ~/.trash
+
+  # 创建一个 remove.sh 脚本
+  vim ~/tool/remove.sh
+  # 定义 .trash 文件夹
+  TRASH_DIR="/home/user/.trash"
+  for i in $*; do
+    # 定义秒的时间戳
+    STAMP=`date+%s`
+    # 得到文件夹名称
+    fileName=`basename $i`
+    # 移动到 ~/.tarsh 文件夹
+    mv $i $TRASH_DIR/$fileName.$STAMP
+    # 创建一个提醒
+    echo "run remove.sh move $i to $TRASH_DIR/$fileName.$STAMP"
+  done
+
+  # 修改 .bashrc 增加一行 设置一个 rm 同名的 alias
+  vim ~/.bashrc
+  alias rm="sh /home/user/tool/remove.sh"
+
+  # 设置定时任务定时删除自定义的回收站 crontab
+  0 0 * * 0 rm -rf /home/user/.trash/*
+
+  # 改进的地方 {设置回收站的最大容量,当单个文件夹大于回收站的最大容量后直接删除文件.当到了文件积累到最大容量后删除最久的文件}
+  ```
+
+* 鸟哥私房菜给 rm 起一个别名
+
 ## Ref
 
 * [Ubuntu离线安装软件包][6]
@@ -383,6 +450,7 @@ sudo nmap 127.0.0.1
 * [SCP without password prompt using different username][8]
 * [3 Steps to Perform SSH Login Without Password Using ssh-keygen & ssh-copy-id][9]
 * [Automate ssh-keygen -t rsa so it does not ask for a passphrase][10]
+* [how to count all the lines of code in a directory recursively][11]
 
 [1]: http://blog.csdn.net/mvpboss1004/article/details/55803557
 [2]: http://baijiahao.baidu.com/s?id=1567846043585095&wfr=spider&for=pc
@@ -394,3 +462,4 @@ sudo nmap 127.0.0.1
 [8]: https://unix.stackexchange.com/a/182488
 [9]: https://www.thegeekstuff.com/2008/11/3-steps-to-perform-ssh-login-without-password-using-ssh-keygen-ssh-copy-id
 [10]: https://stackoverflow.com/a/14946700/7152658
+[11]: https://stackoverflow.com/a/1358573/7152658

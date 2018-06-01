@@ -1,4 +1,4 @@
-# Markdownn
+# Tool
 
 ## sub page
 
@@ -6,11 +6,19 @@
 * [[Pycharm使用指南]]
 * [[Shadowsocks]]
 * [[vscode]]
+* [[zookeeper]]
 
 ## tmp
 
 * [VMWare虚拟机下为Ubuntu 12.04.1配置静态IP(NAT方式)](http://www.cnblogs.com/objectorl/archive/2012/09/27/vmware-ubuntu-nat-static-ip-settings.html)
-* [](https://realfavicongenerator.net/)
+* [图标生成网站-生成全套的图标](https://realfavicongenerator.net/)
+* [如何更好的使用搜索引擎](https://zhuanlan.zhihu.com/p/33787647?utm_medium=social&utm_source=ZHShareTargetIDMore)
+  * `""`精确匹配: 精确查找想要搜索的单词或者命令, 将单词拼接起来
+  * `+-`确定包含关系: `happy sad`代表匹配`happy`或者`sad`, `happy +sad`代表同时包含`happy`和`sad`, `happy -sad`代表仅有`happy`没有`sad`
+  * `site:`搜索指定的网站: `python site:zhihu.com`在知乎中搜索python相关的情况
+  * `*`通配符: `python * list`
+  * 程序员专用搜索关键字: `tutorial` `example` `tricks` `cheatsheet` `cookbook` `awesome`
+  * 指定关键字的位置: `filetype`搜索类型doc,pdf `intitle`关键字在文章标题中 `inurl`关键字在url里
 
 ## link
 

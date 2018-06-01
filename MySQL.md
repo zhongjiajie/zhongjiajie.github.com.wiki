@@ -31,6 +31,30 @@ create table table_name(
 )
 ```
 
+* Mysql条件语句in与or效率对比:
+  * 如果in和or所在列*有索引或者主键*的话，or和in没啥差别，*执行计划*和执行时间都几乎一样
+  * 如果in和or所在列*没有索引*的话，性能差别就很大了,in胜出
+
+## 数据类型
+
+### 整型
+
+* 类型声明里面的`int(5)`代表的意思.`INT is always four bytes wide.The 5 is the "display width"`[What does INT(5) in mysql mean][6]
+
+### 字符
+
+* mysql中varchar类型最大是多少(这是一个复杂的问题)[What is the MySQL VARCHAR max size][8]
+  * **Keep in mind that MySQL has a maximum row size limit**: The internal representation of a MySQL table has a maximum row size limit of **65,535** bytes, not counting BLOB and TEXT types. BLOB and TEXT columns only contribute 9 to 12 bytes toward the row size limit because their contents are stored separately from the rest of the row. Read more about [Limits on Table Column Count and Row Size](https://dev.mysql.com/doc/refman/5.7/en/column-count-limit.html).
+  * **Maximum size a single column can occupy, is different before and after MySQL 5.0.3**: Values in VARCHAR columns are variable-length strings. The length can be specified as a value from 0 to 255 before MySQL 5.0.3, and 0 to **65,535** in 5.0.3 and later versions. The effective maximum length of a VARCHAR in MySQL 5.0.3 and later is subject to the maximum row size (65,535 bytes(65K), which is shared among all columns) and the character set used.*However, note that the limit is lower if you use a multi-byte character set like utf8 or utf8mb4: VARCHAR(21844) CHARACTER SET utf8*
+  * **Use TEXT types inorder to overcome row size limit.**: The four TEXT types are TINYTEXT, TEXT, MEDIUMTEXT, and LONGTEXT. These correspond to the four BLOB types and have the same maximum lengths and storage requirements.
+
+## 基本运算
+
+* 整除: `5 div 2` = 2
+* 取余: `5 mod 2` = 1
+* 四舍五入: `round(1.5)` = 2
+* 创建一个一定范围内的随机数: `floor(rand() * (<max> - <min> + 1)) + <min>`
+
 ## 数据导入导出
 
 ```sql
@@ -70,6 +94,8 @@ LOAD DATA [LOW_PRIORITY | CONCURRENT] [LOCAL] INFILE 'file_name'
   * 若在同一条insert语句中插入多行`insert into table_name(col_a, col_b) values('aa', 'bb'), ('aaa', 'bbb')`，则last_insert_id()返回的自增字段的"当前值"只在旧值的基础上加1，这与事实不符,应该会是增加插入的条数
   * 指定自增id的值后last_insert_id()的值不变,`insert into table_name(id, name) values(11, 'test3');`如果此时id是auto_increment但是值指定,则last_insert_id的值不变
   * 如果sql语句执行出错，事务因执行出错回滚，则last_insert_id()的值不会恢复到事务执行前的那个值
+* order by rand(): You cannot use a column with RAND() values in an ORDER BY clause, because ORDER BY would evaluate the column multiple times.
+* 日期加减相应的值: `date(date_add("date_time", INTERVAL -1 DAY))`
 
 ## 索引
 
@@ -214,9 +240,15 @@ sh -c 'exec mysqldump test -uroot -p"$MYSQL_ROOT_PASSWORD"' \
 * [MySQL: Enable LOAD DATA LOCAL INFILE][3]
 * [SQL select only rows with max value on a column][4]
 * [MySQL获取分组后的TOP 1和TOP N记录][5]
+* [What does INT(5) in mysql mean][6]
+* [creating a random number using MYSQL][7]
+* [What is the MySQL VARCHAR max size][8]
 
 [1]: https://stackoverflow.com/a/40630313/7152658
 [2]: https://stackoverflow.com/a/34892718/7152658
 [3]: https://stackoverflow.com/a/10762399/7152658
 [4]: https://stackoverflow.com/a/7745635/7152658
 [5]: http://sangei.iteye.com/blog/2359584
+[6]: https://stackoverflow.com/a/8892393/7152658
+[7]: https://stackoverflow.com/a/14798686/7152658
+[8]: https://stackoverflow.com/questions/13506832/what-is-the-mysql-varchar-max-size
