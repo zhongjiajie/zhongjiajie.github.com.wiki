@@ -1,6 +1,6 @@
 # Git相关积累
 
-## Base
+## base
 
 ### 配置
 
@@ -10,40 +10,56 @@
 * `git config --global color.ui true` 开启给 Git 输出着色
 * `git config core.fileMode false` 关闭追踪文件权限
 * windows下git bash[中文乱码][1]解决办法
+* make git print chinese: `git config --global core.quotepath false`
+* change git default editor: `git config --global core.editor vim`, ubuntu默认的editor是nano所以git merge 或者 git rebase 会跳转到nano中编辑
 
 ### commit
 
 * git想要提交不加提交信息`git commit -a --allow-empty-message -m ''`,或者配置全局别名`git config --global alias.nmcommit 'commit -a --allow-empty-message -m ""'`[Git commit with no commit message][22]
 
-### Change commit
+### remote
+
+* 删除remote: `git remote rm <your_remote_name>`
+* 增加远程仓库: `git remote add origin git@server-name:path/repo-name.git`origin为默认远程仓库名,可以自定义,多个远程仓库类似github上fork了原仓库同时要追踪原仓库的变化时,可以增加一个`upstream`分支,定期更新该分支并合并`origin`对应的分支
+* 修改已经创建的分支地址[How to change remote origin from Git][26]: `git remote set-url origin git://<new.url.here>`
+
+### branch
+
+* 列出分支: 本地分支`git branch` 全部分支`git branch -a`
+* 新建分支: `git branch newBranch srcBranch`从srcBranch创建一个新的分支newBranch
+* 新建分支同时切换分支: `git checkout -b newBranch srcBranch`
+* 删除分支: 本地分支`git branch -d <branchName>` 强行删除没有合并的分支`git branch -D <branchName>` 远程分支`git push oririn :<branchName>`或者`git push --delete origin <branchName>`(`--delete`可改成`-d`)
+* 查看本地分支对应的远程分支[Find out which remote branch a local branch is tracking][27]: `git branch -vv`
+
+### change commit
 
 * [How to modify a specified commit in git][2] `git rebase -i sha-1` `modify pick to edit` `git rebase --continue`
 * [Change commit author at one specific commit][3] `git commit --amend --author="Author Name <email@address.com>"`
 
-### Log
+### log
 
 * [Git 基础 - 查看提交历史][4] `git log` `git log -p -2 <filename>` `git log --stat`
 * [个性化你的 Git Log 的输出格式][5] `git log --pretty=format:"%h %ci %cn %ce %s"` 参数分别是： 哈希 日期 名称 邮箱 概述
 * 查看短log: `git shortlog -nes` 参数为： 短log name + email + summary
 * 查看某个具体的commit内容： `git show sha-1`
 
-### Reflog
+### reflog
 
 * `git reflog`
 * `git reflog --format='%C(auto)%h %<|(17)%gd %C(blue)%ci%C(reset) %s <%an %ae>'` 格式化reflog的输出
 
-### Rebase
+### rebase
 
 * [Change first commit of project with Git? [duplicate]][6] `git rebase -i --root`
 
-### Clone
+### clone
 
 * `git clone` 不会直接 clone dev 分支，如需要。clone后 `git branch -a` 再 `git checkout -b dev origin/dev`
 * `git clone -b mybranch --single-branch git://sub.domain.com/repo.git`: [Clone only one branch][13]
 * `git clone https://username:password@github.com/username/repository.git`: [git clone with username and password][14]
 * 只想获取最后一次commit的内容[Using git to get just the latest revision][23]`git clone --depth=1 <remote_repo_url>`
 
-### Fetch pull
+### fetch pull
 
 * [Git fork 项目后，上游项目更新了][7]，更新自己的项目，先新建一个上游分支，再拉去分支内容 `git remote upstream` `git fetch upstream` `git merge upstream/master` `git push origin master`
 * [Git fetch和git pull区别][8]: fetch 只拉取远程commit数据，改变了remote里面的commit id，不会自动合并；pull拉取最新commit并将其merge
@@ -58,27 +74,54 @@
 
 * 本地 git 不能 push 提示no work tree [git push被拒绝的处理方式][11] `git --bare init` 生成裸库
 
-### Diff
+### diff
 
-* `git diff origin/branch-1` 比较branch-1本地分支和远端分支的区别
-* `git diff` 比较版本库文件和缓冲区文件（没有add）的区别
-* `git diff <$id1> <$id2>` 比较两次提交之间的差异
-* `git diff <branch1>..<branch2>` 在两个分支之间比较
-* `git diff --staged` 比较暂存区和版本库差异
+* `git diff [filename]` 比较工作目录(Working tree)和暂存区(staged index)文件的区别
+* `git diff --cached [filename]` 比较暂存区(staged index)和上次提交(HEAD)快照的区别
+* `git diff HEAD` 比较工作目录(Working tree)和上次提交(HEAD)
+* `git diff origin/branch-1 [filename]` 比较branch-1本地分支和远端分支的区别
+* `git diff <commit_id1> <commit_id2>` 比较同一分支上两个commit的diff
+* `git diff <branch1> <branch2>` 比较两个分支上最新的提交的diff
+* `git diff --stat` 查看简单的diff结果,通过文件的方式显示
+* `git diff HEAD^ HEAD` 查看上次和上上次提交的差别
 
-### Stash
+### stash
+
+stash的存储方式是stack,所以最新的暂存信息会存储在最上面,`stash@{<stash_num>}`的值越小
 
 * `git stash` 当前分支所有没有 commit 的代码先暂存起来
+* `git stash save <stash_name>` 将当前的修改暂存起来 并将暂存重命名为`<stash_name>`
+* `git stash apply stash^{/<regex>}` find the stash by name using git's regular expression syntax by `stash^{/<regex>}` and apply stash [How to name and retrieve a stash by name in git][24]
 * `git stash list` 查看当前branch的stash记录
-* `git stash apply` 恢复stash之前的记录
+* `git stash apply stash@{<stash_num>}` 恢复stash之前的记录
 * `git stash drop` 删除上一条stash
 * `git stash pop` 恢复并删除
 * `git stash clear` 清空stash
 * 推荐的回复存储方式是`git stash apply`查看是否正确后,再`git stash drop`
+* 在从stash恢复前查看stash里面和本地的不同[See what's in a stash without applying it][25]: 显示最新stash内容的区别`git stash show -p` 显示指定stash内容的区别`git stash show -p stash@{2}`
 
-## Reset
+## reset
 
 * 上一个commit部分有错误想要修改上一个错误[How to undo the most recent commits in Git][17]:`git reset --soft HEAD~1`soft会保持当前commit的内容没有变[reset用soft和hard的区别][18]
+
+## tag
+
+Git 使用两种主要类型的标签：
+
+* **轻量标签**(lightweight): 轻量标签很像一个不会改变的分支 - 它只是一个特定提交的引用
+* **附注标签**(annotated): 附注标签是存储在 Git 数据库中的一个完整对象。它们是可以被校验的；其中包含打标签者的名字、电子邮件地址、日期时间；还有一个标签信息；并且可以使用 GNU Privacy Guard （GPG）签名与验证。 通常建议创建附注标签，这样你可以拥有以上所有信息；但是如果你只是想用一个临时的标签，或者因为某些原因不想要保存那些信息，轻量标签也是可用的
+
+* 查看所有tag: `git tag`
+* 为当前commit打上tag: `git tag v1.1`
+* 为指定的(一般为过去的)commit打上tag: `git tag v1.1 6224937`
+* 打tag的同时为tag增加说明: `git tag -a v1.1 -m "my tag message of tag 1.1"`
+* 查看某个tag对应的commit id: `git show v1.1`
+* 将本地其中的标签推动到远端: `git push origin v1.1.0`
+* 将本地所有的tag推送到远端: `git push origin --tags`
+* 删除本地的tag: `git tag -d <tagName>`
+* 删除远端的tag: `git push --delete origin <tagName>`
+* 删除类似的tag,如`2.0.0-*`样式的tag: `git tag --list '2.0.0-*' | xargs -I % echo "git tag -d %; git push --delete origin %" | sh`
+* checkout检出标签: 在 Git 中你并不能真的checkout一个标签,因为它们并不能像分支一样来回移动,可以使用`git checkout -b <branchname> <tagname>` 在特定的标签上创建一个新分支
 
 ## .gitignore
 
@@ -96,7 +139,7 @@
   | `[]` | 单个字符匹配列表 |
   | `!` | 不忽略追踪的文件或目录 |
 
-### Other
+### other
 
 * 删除远程分支
   * 方法一
@@ -142,6 +185,10 @@
 * [廖雪峰-git忽略特殊文件][21]
 * [Git commit with no commit message][22]
 * [Using git to get just the latest revision][23]
+* [How to name and retrieve a stash by name in git][24]
+* [See what's in a stash without applying it][25]
+* [How to change remote origin from Git][26]
+* [Find out which remote branch a local branch is tracking][27]
 
 [1]: http://blog.csdn.net/u013068377/article/details/52168434
 [2]: https://stackoverflow.com/questions/1186535/how-to-modify-a-specified-commit-in-git
@@ -166,3 +213,7 @@
 [21]: https://www.liaoxuefeng.com/wiki/0013739516305929606dd18361248578c67b8067c8c017b000/0013758404317281e54b6f5375640abbb11e67be4cd49e0000
 [22]: https://stackoverflow.com/a/6218255/7152658
 [23]: https://stackoverflow.com/a/1210012/7152658
+[24]: https://stackoverflow.com/a/11688523/7152658
+[25]: https://stackoverflow.com/a/10726185/7152658
+[26]: https://stackoverflow.com/a/16330439/7152658
+[27]: https://stackoverflow.com/a/12538667

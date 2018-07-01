@@ -28,7 +28,7 @@
 * ss开了多个端口且多人使用后，发现 `ssseerver` 服务经常死掉，参照[shadowsocks进程停止后自动重启][12]写了一个定时检查的任务运行
 
   ```shell
-  #! /bin/sh
+  #!/bin/sh
   proc_name="shadowsocks"
   number=`ps -ef | grep $proc_name | grep -v grep | wc -l`
   if [ $number -eq 0 ]; then
@@ -38,7 +38,7 @@
 
   * 将文件放在任意目录下，如 `/root`
   * 启动系统的 `cron` 任务 `sudo service cron start`
-  * 编辑 crontab 任务，增加一个任务 **注意路径要是全路径** `*/1 * * * * /usr/bin/python /usr/local/bin/ssserver -c /etc/shadowsocks.json -d start` ，其中 `*/1 * * * *` 代表每分钟运行一次
+  * 编辑 crontab 任务，增加一个任务 **注意路径要是全路径** `*/1 * * * * /bin/bash /path/to/file` ，其中 `*/1 * * * *` 代表每分钟运行一次
 
 ## Ref
 

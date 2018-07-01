@@ -33,7 +33,12 @@
 
 ### 类型转换
 
-* convert String to int: `String myString = "1234"; int foo = Integer.parseInt(myString);`
+* 字符串转整形: `String myString = "1234"; int foo = Integer.parseInt(myString);`
+* 整形转字符串:
+  * 如果原类型是Integer: `Integer value = 19000101; value.toString();`
+  * 如果原类型是int: `int value = 19000101; Integer.toString(value);` 或者 `int value = 19000101; String.valueOf(value)` 其中String.valueOf调用的也是Integer.toString方法
+  * 最传统的方式: `int i = 3; String s = "" + 3;`的转换方式,其实是相当于生成一个StringBuilder进行的操作`StringBuilder sb = new StringBuilder(); sb.append(""); sb.append(i); String strI = sb.toString();`
+* String转Long: `Long.parseLong("0", 10);`,参数一是字符串,参数二是字符串的进制,如16进制`Long.parseLong("-FF", 16)`
 
 ### 数组
 
@@ -104,6 +109,11 @@ Map
 #### Map类
 
 * `HashMap`: 实现了`Map`接口,底层用Hash算法存储数据,储存的是键值对的结构.声明一般方法是`Map<String, String> testMap = new HashMap<String, String>();`,常用方法是`put get remove keySet values`
+* `LinkedHashMap`: 实现了`Map`接口,会按照元素插入的顺序进行排序,大部分情况下都会比`TreeMap`快.但是有几个点需要注意的:
+  * It contains onlyunique elements.
+  * A LinkedHashMap contains values based on the key
+  * It may have one null key and multiple null values
+  * It is same as HashMap instead maintains insertion order
 * 如何声明静态的Map类型[How can I initialise a static Map][7]:需要使用常量时候很有用
 
 ```java
@@ -117,6 +127,10 @@ public class Test {
     }
 }
 ```
+
+* map通过get获取key对应的value时,想要key不存在就返回默认的值`map.getOrDefault(key, defaultValues)`[oracle javase map getOrDefault][15]
+* map保持插入时的顺序: 使用`LinkedHashMap`而非`HashMap`,另一个可以实现一定排序的类是`TreeMap`但是他是通过`Comparator以及natural Comparable`的内在关系来维持元素的排序的
+  * Since it doesn't have to keep the elements sorted, LinkedHashMap should be faster for most cases;  TreeMap has O(log n) performance for containsKey, get, put, and remove, according to the Javadocs, while LinkedHashMap is O(1) for each.
 
 #### Set类
 
@@ -144,15 +158,28 @@ while(iterator.hasNext())
     System.out.print(iterator.next() + " ");
 ```
 
-### int
+* List对两个对象做减法,得到只在list1出现不在list2出现的元素: `list1.removeAll(list2);`
+* 找到只在list1中出现不在list2中出现的唯一对象: `Set<Date> ad = new HashSet<Date>(a); Set<Date> bd = new HashSet<Date>(b); ad.removeAll(bd);`,其实简化版可以不创建bd对象,直接`Set<Date> ad = new HashSet<Date>(a); ad.removeAll(bd);`
+
+### Integer
 
 * int的包装类是Integer
 * 将int类型转成二进制类型`Integer.toBinaryString(9)`
 * `<< >> <<<`左移运算符 右移运算符 无符号右移,移动的方式是将`int`转成二进制类型,然后在二进制的基础上进行增加或者删除一位数,两者的转换关系如下`num<<n -> num*2^n   num>>n -> num/2^n`
+* 判断int对象是否相等别直接用`==`,应该用`equals`,最好直接用`import java.utils.Objects; Object.equals(v1, v2);`
+* [java类似python的range(int start, int end)方法][13]:
+
+  ```java
+  IntStream.range(0, 10).forEach(n -> {System.out.println(n);});
+  // or
+  IntStream.range(0, 10).forEach(System.out::println);
+  ```
+
+* int不会为空,所以`int a = 1; if (Objects.isNull(a))`是错误的,因为int没有被初始化的时候可能是0但是不回为空,但是Integer会为空
 
 ### String
 
-* `String.charAt(index)`对String类型的索引返回的是一个`Character`类型`String s = "hahaha"; Character s1 = s.charAt(0)`.而`String.indexOf("s")`返回的是s所在String的索引
+* `String.charAt(index)`对String类型的索引返回的是一个`Character`类型`String s = "hahaha"; Character s1 = s.charAt(0)`.而`String.indexOf("s")`返回的是s所在String的索引,返回的是Integer类型
 * 切割字符串并索引切割后的结果
 
 ```java
@@ -171,6 +198,45 @@ null == s || "".equals(s)
 import org.apache.commons.lang.StringUtils;
 StringUtils.isEmpty(pkId)
 ```
+
+* 格式化字符串
+
+```java
+String s = "hello %s!";
+s = String.format(s, "world");
+```
+
+* 字符串实现sql的pad功能
+  * [org.apache.commons.lang.StringUtils.leftPad][16]
+
+```java
+//String.format方法
+// 如果替换前的是字符串类型
+String.format("%10s", "foo").replace(' ', '*'); // *******foo
+String.format("%-10s", "bar").replace(' ', '*'); // bar*******
+// 如果替换前的是数字类型
+int i = 10
+String.format("%010d", i);
+
+// 最通用的方式 StringUtils.leftPad StringUtils.rightPad
+import org.apache.commons.lang.StringUtils;
+StringUtils.leftPad(String str, int size);
+// StringUtils.leftPad("bat", 5)  = "  bat"
+// StringUtils.leftPad("bat", 1)  = "bat"
+StringUtils.leftPad(String str, int size, char padChar)
+// StringUtils.leftPad("bat", 5, 'z')  = "zzbat"
+// StringUtils.leftPad("bat", 1, 'z')  = "bat"
+```
+
+* 隐藏敏感信息如密码等
+
+```java
+// 与 字符串实现sql的pad功能 的实现方式类似
+String password = "secret123";
+String padded = String.format("%" + password.length() + "s", "").replace(' ', '*');
+```
+
+* Find second index of a character in a string: `int secondIndex = a.indexOf('{', a.indexOf('{')+1);`
 
 #### String、StringBuilder、StringBuffer区别
 
@@ -214,6 +280,10 @@ StringBuffer Sb = new StringBuilder("This is only a").append(" simple”).append
 
 ## 时间
 
+### Date
+
+* 获取当前时间的各个形式
+
 ```java
 import java.sql.Timestamp;
 import java.text.SimpleDateFormat;
@@ -224,6 +294,60 @@ SimpleDateFormat sdf = new SimpleDateFormat("yyyy-MM-dd HH:mm:ss");  // 将Date�
 String str = sdf.format(date1);    // Date转换动作
 Timestamp timestamp = Timestamp.valueOf(str);     // str转换成Timestamp
 System.out.println(date1);
+```
+
+* 通过年月日字段得到时间
+
+```java
+import java.util.GregorianCalendar;
+import java.util.Date;
+import java.util.Calendar;
+// 获取 Date 类型
+Date date = new GregorianCalendar(year, month, day).getTime();  // java8
+// 获取 alendar 类型
+Calendar c = Calendar.getInstance();
+c.set(year, month - 1, day, 0, 0);
+```
+
+### Calendar
+
+* 获取一年有多少周
+
+```java
+import java.util.Calendar;
+int totalNumberOfWeeks = Calendar.getInstance().getActualMaximum(Calendar.WEEK_OF_YEAR);
+```
+
+* 获取当前年月日周
+
+```java
+import java.util.Calendar;
+Calendar.getInstance().get(Calendar.YEAR);  // 当前年份
+Calendar.getInstance().get(Calendar.MONTH) + 1;  // 当前月份 index 从 0 开始
+Calendar.getInstance().get(Calendar.DAY_OF_MONTH);  // 当前日期
+Calendar.getInstance().get(Calendar.HOUR_OF_DAY);  // 当前小时
+```
+
+* 获取指定年份和月份的天数
+
+```java
+import java.utils.Calendar;
+import java.utils.GregorianCalendar;
+Calendar calendar = new GregorianCalendar(2000, Calendar.FEBRUARY, 1));
+int daysInMonth = calendar.getActualMaximum(Calendar.DAY_OF_MONTH); // 29
+```
+
+* Calendar 转成相应的 date
+
+```java
+import java.text.SimpleDateFormat;
+import java.util.Calendar;
+import java.util.Date;
+
+SimpleDateFormat sdf = new SimpleDateFormat("yyyy-MM-dd");
+Calendar cal = Calendar.getInstance();
+Date date = cal.getTime();
+sdf.format(date);
 ```
 
 ## 枚举
@@ -247,6 +371,15 @@ public class EnumDemo {
 
 ## 异常
 
+* throw, throws, try和catch
+  * throw: 应用在方法体中，用于抛出异常。当方法在执行过程中遇到异常情况时，将异常信息封装为异常对象，然后向调用方法对象throw
+  * throws: 应用在方法的声明中，表示该方法可能会抛出的异常，允许throws后面跟着多个异常类型
+  * try和catch: 应用在代码块中,当部分代码可能存在异常时使用,将肯能存在异常的代码放在try代码块中,在catch只处理已知且可能出现的异常
+    > 正确的个人理解是，不要无意义的乱用try,catch，不能让这个来作为业务的一部分，除非有些情况下它的确可以，比如判断输入的字符串是不是可以转化为int，如果不可以，则赋值0，因为这是业务上需要的，但如果业务不允许赋值0，那么你就应该将异常抛出，而不是自作主张的catch，反正这个是一个需要把握的问题，一般情况下，应当将异常层层抛出，由**最外层**来决定如何处理异常
+
+    > 其实很简单，过程不可控的时候，如网络通信，中间网络是否稳定是软件所无法控制的，可以try。如本地操作数据库或者文件，都是可控的，不要用try
+
+    > [关于Try，Catch的正确用法][13]8楼写得很好,用了try catch但是没有对异常进行处理,只是单纯抛出异常会导致异常的`StackTrace`信息混乱,所以如果对异常不处理一般不catch异常,如果在mvc的controller层做日志记录,可以`catch (Exception e) {log.error("接口调用异常"); throw;};`
 * `IllegalArgumentException`: 参数为空(确保参数的值不为空)[IllegalArgumentException or NullPointerException for a null parameter][12]
 * `NullPointerException`: 参数为空(正在使用一个空的变量)
 
@@ -425,7 +558,7 @@ public class Result {
   </insert>
   ```
 
-### Mybatis SQL xml处理大于号小于号
+### Mybatis SQL xml处理大于号小于号(判断处理)
 
 Mybatis需要通过xml格式处理sql语句时,经常会用到<, <=, >, >=等符号,但是会引起xml格式的错误,这样会导致后台将xml字符串转换为xml文档时报错,从而导致程序错误.我们需要将原符号改成xml中可是被且不会报错的替换符号.
 
@@ -438,6 +571,51 @@ Mybatis需要通过xml格式处理sql语句时,经常会用到<, <=, >, >=等符
 | & | &amp; |
 | ' | &apos; |
 | " | &quot; |
+
+* Mybatis做等值判断时一直报错,因为一开始写的是`fwbdh = 'BAK'`,应该是`fwbdh == 'BAK'`,同时Mybatis的if when 对test表达式对参数进行判断时,可以调用`java.lang.String`中定义的方法
+
+```xml
+<if test="fwbdh != null and fwbdh == 'BAK'">
+    fwbdh=#{fwbdh}
+<if>
+```
+
+## lombok
+
+可以化简java对象的代码(POJO)
+
+```java
+package com.test.lombok;
+
+import lombok.AccessLevel;
+import lombok.Getter;
+import lombok.Setter;
+import lombok.ToString;
+import java.util.Date;
+
+public class GetterSetterExample {
+    // 会自动生成 getter 和 setter 方法
+    // public int getAge() {
+    //     return this.age;
+    // }
+    // public void setAge(int age) {
+    //     this.age = age;
+    // }
+    @Getter
+    @Setter
+    private int age = 10;
+
+    // 可以添加参数，指定权限为私有
+    @Setter(AccessLevel.PROTECTED) private String name;
+}
+
+// 会将对象的属性以 variable=value 的方式输出
+@ToString
+// 一个集合体 其中包含了Getter Setter RequiredArgsConstructor ToString EqualsAndHashCode
+@Data
+// 声明对象为非空对象 如果非空对象为空会 throw NPE
+@NonNull
+```
 
 ## 其他基础
 
@@ -513,7 +691,13 @@ Mybatis需要通过xml格式处理sql语句时,经常会用到<, <=, >, >=等符
 
 ## IntelliJ IDEA
 
-* 通过右上方运行的 `Application -> edit configuration -> program arguments` 配合运行时的外部文件
+* 新拿到一个项目文件之后,发现java代码不能运行,处理方式如下
+  * `file -> Project Structure -> Modules`,如果Modules页无内容可以通过`+`添加项目目录
+  * 然后选择包含源代码的目录,点击`Sources`标签将文件夹设置成源代码文件夹,此时文件夹会变成蓝色
+  * 此时运行如果报Cannot start compilation: the output path is not specified for module "Test". Specify the out错误,这是因为没有设置项目的output路径,要进行如下修改
+    * `file -> Project Structure -> Modules -> Paths`选择Inherit project compile path
+    * `file -> Project Structure -> Modules -> Project`在Project compiler output中选择`项目路径+/out`
+* 通过右上方运行的 `Application -> edit configuration -> program arguments` 可以自定义运行时的参数
 * git控制文件在工程文件夹父目录,想要引用在父目录的git对工程进行管理,`导航栏vcs->enable version control integration`
 * 通过idea的`maven project -> install`将项目打包到本地的maven库中,在别的项目中配置好`pom.xml`就可以调用库中的相关依赖,不用手动打包然后放到相关项目的target文件夹中.在sc-jwy项目的dubbo中涉及了将api和service分开来的情况
 * 自动生成beans对象的`getter`和`setter``右键 -> Generate -> ConStructor -> 选择全部的的beans明细属性`
@@ -541,6 +725,11 @@ Mybatis需要通过xml格式处理sql语句时,经常会用到<, <=, >, >=等符
 * [Intellij IDEA 出现“Usage of API documented as @since 1.6+”的解决办法][10]
 * [How do I get the file extension of a file in Java][11]
 * [IllegalArgumentException or NullPointerException for a null parameter][12]
+* [关于Try，Catch的正确用法][13]
+* [java类似python的range(int start, int end)方法][14]
+* [oracle javase Map.getOrDefault][15]
+* [org.apache.commons.lang.StringUtils.leftPad][16]
+* [How can I pad a String in Java][17]
 
 [1]: http://blog.csdn.net/bettarwang/article/details/41930949
 [2]: https://blog.csdn.net/ithomer/article/details/7669843
@@ -554,3 +743,8 @@ Mybatis需要通过xml格式处理sql语句时,经常会用到<, <=, >, >=等符
 [10]: https://blog.csdn.net/qq_27093465/article/details/69372028
 [11]: https://stackoverflow.com/a/3571239/7152658
 [12]: https://stackoverflow.com/a/3886/7152658
+[13]: https://bbs.csdn.net/topics/391053664?page=1
+[14]: https://stackoverflow.com/a/22903362/7152658
+[15]: https://docs.oracle.com/javase/8/docs/api/java/util/Map.html#getOrDefault-java.lang.Object-V-
+[16]: https://commons.apache.org/proper/commons-lang/javadocs/api-2.6/org/apache/commons/lang/StringUtils.html#leftPad(java.lang.String,%20int)
+[17]: https://stackoverflow.com/questions/388461/how-can-i-pad-a-string-in-java

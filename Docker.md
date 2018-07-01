@@ -14,6 +14,24 @@
   * [Docker官网解释的加速引擎][5]
   * [注册并使用阿里云镜像库][6]
 
+### 基础知识
+
+* docker-compose中的`depends_on`会依据依赖顺序启动服务,被`depends_on`的容器会先启动,但是主动`depends_on`的容器不会等到被`depends_on`,例如下面的例子:db,redis容器启动顺序要优先于web容器;当启动 web容器时会自动创建redis和db容器.不过需要注意的是,depends_on不会等到db和redis容器ready再启动,web容器仅仅等到redis和db容器启动就开始启动.具体可参考[官网启动顺序][14]了解
+
+```dockerfile
+version: '2'
+services:
+  web:
+    build: .
+    depends_on:
+      - db
+      - redis
+  redis:
+    image: redis
+  db:
+    image: postgres
+```
+
 ### 基本命令
 
 * [[/img/docker-basic-command.png|docker-basic-command]]
@@ -22,7 +40,10 @@
 * 删除所有停止/退出镜像 `docker rm $(docker ps -aq -f status=exited)` `-f` 是过滤参数
 * docker-compose 运行指定 yml 文件 `docker-compose -f docker-compose-file.yml up -d`
 * 用 docker-compose 部署的时候如果要先build一些东西的话，可以直接在 service 下面放一个 `build` 任务，部署的时候用 `docker-compose up --build` 如果没有 `--build` 的话就会引用已经存在的镜像，没有更新到
-* docker格式化ps输出 `Docker ps -format 'table {{.ID}}\t{{.Image}}\t{{.Command}}\t{{.CreatedAt}}\t{{.Status}}\t{{.Ports}}\t{{.Names}}'` 这是`docker ps`的原生输出，format后面的`table`是格式化输出成表格
+* docker格式化ps输出 `docker ps -format 'table {{.ID}}\t{{.Image}}\t{{.Command}}\t{{.CreatedAt}}\t{{.Status}}\t{{.Ports}}\t{{.Names}}'` 这是`docker ps`的原生输出，format后面的`table`是格式化输出成表格
+* docker-compose重启单个worker[How to restart a single container with docker-compose][13]: `docker-compose restart worker`可以设置时间等待杀死容器`docker-compose restart -t 30 worker`
+* docker-compose停止其中一个容器: `docker-compose stop service-name`
+* docker-compose通过scale来创建多个容器: docker-compose version 2 `docker-compose scale service_a=3; docker-compose scale service_b=3`会生成3个service_a和3个service_b, 如果docker-compose version 3的话要达到同样的效果要`docker-compose up -d --scale service_a=3 --scale service_b=3 --no-recreate`而不能单独的运行`docker-compose up -d --scale <service_name>=3`这个会只生成3个service_name容器
 
 ### 网络相关
 
@@ -66,6 +87,8 @@
 * [Docker Hub Automated Build - Tagging][10]
 * [Docker how to change repository name or rename image][11]
 * [How to force docker for clean build of an image][12]
+* [How to restart a single container with docker-compose][13]
+* [官网启动顺序][14]
 
 [1]: https://stackoverflow.com/questions/27273412/cannot-install-packages-inside-docker-ubuntu-image
 [2]: https://docs.docker.com/engine/installation/linux/linux-postinstall/
@@ -79,3 +102,5 @@
 [10]: https://stackoverflow.com/questions/25328166/docker-hub-automated-build-tagging
 [11]: https://stackoverflow.com/a/25214186/7152658
 [12]: https://stackoverflow.com/questions/35594987/how-to-force-docker-for-clean-build-of-an-image
+[13]: https://stackoverflow.com/a/31485685/7152658
+[14]: https://docs.docker.com/compose/startup-order/

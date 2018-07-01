@@ -201,11 +201,106 @@ sudo service docker restart
 
 按`F12`可以快速生成一个terminal，然后失去焦点后会自动缩进去的终端，在临时处理事情的时候非常有用`sudo apt-get guake`，[这里][12]给了一些**Guake can not init!**问题的处理方式。
 
-设置开机启动，进入**search your computer**，就是按Windows键或者ubuntu建，输入**startup**，
+设置开机启动，进入**search your computer**，就是按Windows键或者ubuntu建，输入**startup**
+
+### tmux
+
+```shell
+# 安装
+sudo apt-get install tmux
+```
+
+* 配置文件
+
+```shell
+$ cat ~/.tmux.conf
+# 默认<prefix>是Ctrl+b，如果你觉得不好按可以调整为Ctrl+a
+unbind ^b
+set -g prefix 'C-a'
+# Tmux动态载入配置而不是重启 设一个快捷键<prefix>r来重新载入配置
+bind r source-file ~/.tmux.conf \; display-message "Config reloaded"
+```
+
+* 基本使用方式
+
+tmux-concept相关概念
+
+[[tmux-concept.png|tmux-concept]]
+
+`<prefix>`指的是tmux的前缀键,所有tmux快捷键都需要先按前缀键.它的默认值是`Ctrl+b`
+
+```shell
+# 快捷键帮助列表
+<prefix>?
+
+# 新建一个session
+tmux new -s <session_name>
+# 或者新建一个无名session然后重命名
+tmux
+<prefix>$
+# unicode 显示问题 启动tmux增加参数
+tmux -u
+# detach 退出 Tmux Session，回到父级 Shell
+<prefix>d
+# 在bash查看当前tmux服务有哪些session
+tmux ls
+# 根据session名字回去该session
+tmux a -t <session_name>
+# 在tmux里面列出所有session及window的树结构 可以通过左右键展开树状结构 可以查看并切换session及windows
+<prefix>s
+# 关闭session
+tmux kill-session -t <session_name>
+
+# 新建windows
+<prefix>c
+# 切换同一session的第n个windows
+<prefix><n>
+# 关闭当前窗口
+<prefix>&
+# 切换window
+<prefix><编号>  # 切换到指定编号windows
+<prefix>p      # 切换至上一窗口
+<prefix>n      # 切换至下一窗口
+<prefix>w      # 通过window列表切换window
+# 重命名当前windows
+<prefix>,
+# 修改当前window编号
+<prefix>.
+
+# 水平分割窗口 形成两个Pane
+<prefix>%
+# 垂直分割窗口 形成两个Pane
+<prefix>\"
+# 关闭当前Pane
+<prefix>x
+# 最大化当前Pane 重复一次恢复正常
+<prefix>z
+# 显示Pane编号 在编号消失前输入对应的数字可切换到相应的Pane
+<prefix>q
+# 移动光标切换Pane
+<prefix><方向键>
+# 调整pane大小
+<prefix><ctrl+方向键>  # 以1个单元格为单位调整当前pane边缘
+<prefix><alt+方向键>  # 以5个单元格为单位调整当前pane边缘
+# 切换 Pane 布局
+<prefix><space>
+
+# 复制粘贴
+# 在Tmux中通过`<prefix>[`进入拷贝模式，按下<space>开始拷贝。然后用Vim/Emacs快捷键选择文本，按下<Enter>拷贝所选内容。然后通过`<prefix>]`进行粘贴
+```
 
 ### 迅雷
 
 通过迅雷固件制作而成的前端，需要自己编译，但是教程已经比较完整，详情查看[Ubuntu上编译安装说明][13]，安装成功启动后请看[使用说明][14]，因为有部分注意事项要遵守
+
+由于迅雷前端固件经常会报错,所以直接用 xware + [迅雷远程下载网页版][31]进行下载
+
+```shell
+docker pull zhongjiajie/docker-xware
+docker-compose up -d
+docker logs -f
+# 可以在日志中看到对应的 `THE ACTIVE CODE IS`,将
+```
 
 ## 百度网盘客户端
 
@@ -251,12 +346,16 @@ sudo passwd root
 
 ### 配置hosts文件
 
-* 微软onedrive的DNS被污染，增加两行
-
 ```shell
 $ cat /etc/hosts
+# 微软onedrive的DNS被污染，增加两行
 204.79.197.217    onedrive.live.com
 134.170.108.152   skyapi.onedrive.live.com
+
+# IntelliJ Pycharm 检测是注册url
+0.0.0.0           account.jetbrains.com
+192.168.0.253     slave.isoft
+192.168.0.252     hdp.isoft
 ```
 
 ## 更改默认shell
@@ -319,6 +418,15 @@ cat json_test.txt | jq 'has("location")'
 
 格式转换工具`pandoc`,直接通过apt安装`sudo apt-get install pandoc`,将markdown转成HTML的例子如下`pandoc -o test.html test.md`
 
+## rdesktop
+
+rdesktop is an open source client for Windows Remote Desktop Services, capable of natively speaking Remote Desktop Protocol (RDP) in order to present the user's Windows desktop.
+
+```shell
+sudo apt-get install rdesktop
+rdesktop [hostname]
+```
+
 ## Ref
 
 * [shadowsocks-qt5安装指南][3]
@@ -331,6 +439,7 @@ cat json_test.txt | jq 'has("location")'
 * [Installing Oracle SQL*Plus client on Ubuntu][28]
 * [How to install SqlPlus][29]
 * [如何使用 pv 命令监控 linux 命令的执行进度][30]
+* [迅雷远程下载网页版][31]
 
 [0]: https://mirror.tuna.tsinghua.edu.cn/help/ubuntu/
 [1]: https://pinyin.sogou.com/linux/?r=pinyin
@@ -363,3 +472,4 @@ cat json_test.txt | jq 'has("location")'
 [28]: http://webikon.com/cases/installing-oracle-sql-plus-client-on-ubuntu
 [29]: https://askubuntu.com/questions/159939/how-to-install-sqlplus
 [30]: https://linux.cn/article-6734-1.html
+[31]: http://yuancheng.xunlei.com/

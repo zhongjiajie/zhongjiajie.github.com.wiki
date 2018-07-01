@@ -2,10 +2,34 @@
 
 ## shell基础
 
+### 配置相关
+
+* 避免`删除` `复制` `移动`命令的误操作
+
+```shell
+alias rm='rm -i'
+alias cp='cp -i'
+alias mv='mv -i'
+```
+
 ### 链接
 
 `ln -s src dest`: 在dest建立src的软连接，src文件丢失会影响dest文件
 `ln src dest`: 在dest建立src的硬链接，src和dest的各项属性相同
+
+### shell脚本的特殊参数
+
+| 符号 | 含义 |
+| ------ | ------ |
+| $0 | shell脚本名称 |
+| $1 | 第一个参数 |
+| $`n` | 第n个参数 |
+| $# | 脚本的参数个数 |
+| $* | 以一个单字符串显示所有向脚本传递的参数 |
+| $$ | 脚本运行的当前进程ID号 |
+| $! | 后台运行的最后一个进程的ID号 |
+| $@ | 与$*相同，但是使用时加引号，并在引号中返回每个参数 |
+| $? | 显示最后命令的退出状态。0表示没有错误，其他任何值表明有错误 |
 
 ### if
 
@@ -23,6 +47,76 @@ shell 编程中使用到得if语句内常用的判断参数(如果是否的话,�
 * `-n` 非空串
 * `-e` 判断文件是否存在 `if [ -e filename ]`
 * `-d` 判断文件件是否存在 `if [ -d foldername ]`
+
+### case
+
+```shell
+case 值 in
+模式1)
+    command1
+    command2
+    command3
+    ;;
+模式2）
+    command1
+    command2
+    command3
+    ;;
+*)
+    command1
+    command2
+    command3
+    ;;
+esac
+```
+
+* `case`后为取值，值后为关键字`in`，接下来是匹配的各种模式，每一模式最后必须以右括号结束
+* 其中模式支持正则表达式,正则的字符对应如下:
+
+| 字符 | 代表的意义 |
+| ------ | ------ |
+| * | 任意字串 |
+| ? | 任意字元 |
+| [abc] | a, b, 或c三字元其中之一 |
+| [a-n] | 从a到n的任一字元 |
+| \| | 多重选择 |
+
+### 函数
+
+```shell
+# 没有参数的函数
+demoFun() {
+    echo "这是我的第一个 shell 函数!"
+}
+# 调用使用 `demoFun`
+
+# 有返回值 和cli交互的 函数
+funWithReturn(){
+    echo "这个函数会对输入的两个数字进行相加运算..."
+    echo "输入第一个数字: "
+    read aNum
+    echo "输入第二个数字: "
+    read anotherNum
+    echo "两个数字分别为 $aNum 和 $anotherNum !"
+    return $(($aNum+$anotherNum))
+}
+# 调用使用 funWithParam
+# 1
+# 2
+# return 3
+
+# 有参数的函数
+funWithParam(){
+    echo "第一个参数为 $1 !"
+    echo "第二个参数为 $2 !"
+    echo "第十个参数为 $10 !"
+    echo "第十个参数为 ${10} !"
+    echo "第十一个参数为 ${11} !"
+    echo "参数总数有 $# 个!"
+    echo "作为一个字符串输出所有参数 $* !"
+}
+funWithParam 1 2 3 4 5 6 7 8 9 34 73
+```
 
 ### 端口相关
 
@@ -90,7 +184,12 @@ fi
 * 跟踪日志文件
 
 ```shell
+# 查看文件倒数 100 行
+tail -100 fileName.log
+# 实时监听文件写入
 tail -f file_name.log
+# 查看文件的倒数 100 行 并实时监听
+tail -100f fileName.log
 ```
 
 * 字符串变量写入文件
@@ -147,7 +246,12 @@ ls | grep <pattern_filename> | xargs cat | grep <pattern>
 * 将上一个命令的结果作为参数放在下一个命令`| xargs`
 
 ```shell
+# 默认会跟在后一个命令的后面 如这里的`cat`命令
 ls | xargs cat
+
+# 如果想要在多个地方使用上一结果作为参数 `-I %` eg:git 删除本地和远程的tag
+git tag --list 'v1.1.*' | xrags -I % echo 'git tag -d %; git push --delete origin %' | sh
+# 启动先 echo 为了防止命令出错
 ```
 
 ## 修改相关
@@ -233,17 +337,6 @@ ssh user@ip -p port    # ssh root@127.0.0.1 -p 23
 * [Automate ssh-keygen -t rsa so it does not ask for a passphrase][10]：远程不用访问
 * 生成多个ssh key的方法:`ssh-keygen -t rsa -f ~/.ssh/id_rsa.domain -C "your@email.com"`就是生成私钥`id_rsa.domain`以及公钥`id_rsa.domain.pub`,其中用`domain`识别组织的不同
 
-## curl
-
-* curl的部分参数:
-  * `-i`: 显示全部信息
-  * `-l`: 只显示头部信息
-  * `-v`: 显示get请求全过程解析
-* curl模拟get请求: `curl -XGET 127.0.0.1/api`
-* curl模拟post请求
-  * 接收键值对参数: `curl -XPOST 127.0.0.1/api -d "param1=value1&param2=value2"`
-  * 接收json格式参数: `curl -XPOST 127.0.0.1/api -H "Content-type: application/json" -d '{"param1":"value1","param2": "value2"}'`
-
 ## 权限相关
 
 * `chmod -x file/folder`： 去除执行权限
@@ -270,6 +363,11 @@ echo $SHELL
 ```
 
 * 查看文件夹中最后修改的两个文件(2 last modified file)`ls -lt | head -n 3`
+
+## 进程
+
+* 杀死进程: `kill pid`
+* 如果遇到进程kill不死: `kill -9 pid`
 
 ## 驱动相关
 
@@ -341,6 +439,8 @@ chmod a+x exampleName.AppImage
   * 如果是通过configure然后`make & make install`，也可以直接删除；
 
 * `apt install` 或者 `apt update` 提示No space left on device,`df -h`查看机器容量时发现`/boot`盘满了,可以自动卸载`sudo apt autoremove`让软件管理器自动卸载过期的程序
+
+* **PPA源相关**: 部分软件是个人的源,安装的时候要增加ppa源`sudo add-apt-repository ppa:<ppa-repository>`,然后运行`sudo apt-get update; sudo apt-get install <soft>`就能安装相应的软件了.添加的第三方PPA源的位置在`/etc/apt/sources.list.d/*`,内置的源的位置在`/etc/apt/sources.list`, 如果想要卸载第三方的源,运行`sudo add-apt-repository --remove ppa:<ppa-repository>`,然后在`/etc/apt/sources.list.d/*`目录中删除相应的list和save
 
 ## 快捷键
 
@@ -441,7 +541,59 @@ sudo nmap 127.0.0.1
   # 改进的地方 {设置回收站的最大容量,当单个文件夹大于回收站的最大容量后直接删除文件.当到了文件积累到最大容量后删除最久的文件}
   ```
 
-* 鸟哥私房菜给 rm 起一个别名
+  * 鸟哥私房菜给 rm 起一个别名
+
+## 制作u盘启动盘
+
+```shell
+# 查看u盘挂载在哪里
+sudo fdisk -l
+# 运行写入命令
+sudo dd if=/path/to/iso of=/path/to/dev
+```
+
+## shell基本命令相关
+
+### curl
+
+* curl的部分参数:
+  * `-i`: 显示全部信息
+  * `-l`: 只显示头部信息
+  * `-v`: 显示get请求全过程解析
+* curl模拟get请求: `curl -XGET 127.0.0.1/api`
+* curl模拟post请求
+  * 接收键值对参数: `curl -XPOST 127.0.0.1/api -d "param1=value1&param2=value2"`
+  * 接收json格式参数: `curl -XPOST 127.0.0.1/api -H "Content-type: application/json" -d '{"param1":"value1","param2": "value2"}'`
+
+### ls
+
+列出当前目录下的文件及文件夹`ls`,列出指定目录的文件或文件夹`ls /path/to/folder`
+
+常用选项:
+
+* `-l`: 以长格式显示列出文件或文件夹的详细信息
+* `-S`: 按照文件由小到大排序,默认是降序排列,如果想要升序用`-rs`
+* `-h`: 将文件或文件夹的大小转换成更加易读的格式,如 K M G
+* `-t`: sort by modification time,newest first
+
+### crontab
+
+* 列出crontab任务: `crontab -l`
+* 编辑crontab任务: `crontab -e`
+* crontab任务的一般格式:
+
+  ```shell
+  {minute} {hour} {day-of-month} {month} {day-of-week} {full-path-to-shell-script}
+    minute: 区间为 0-59
+    hour: 区间为0-23
+    day-of-month: 区间为0-31
+    month: 区间为1-12. 1是1月. 12是12月.
+    day-of-week: 区间为0-7. 周日可以是0或7.
+  # 1 0 * * * /root/bin/run.sh  每天00:01运行
+  # 1 0 * * 1,2,3,4,5 /root/bin/run.sh  Mon-Fri的00:01运行
+  # 1 0 * * 1-5 /root/bin/run.sh  Mon-Fri的00:01运行
+  # */5 * * * * /root/bin/run.sh  每5分钟运行
+  ```
 
 ## Ref
 

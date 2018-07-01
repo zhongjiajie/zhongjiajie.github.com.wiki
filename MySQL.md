@@ -35,6 +35,10 @@ create table table_name(
   * 如果in和or所在列*有索引或者主键*的话，or和in没啥差别，*执行计划*和执行时间都几乎一样
   * 如果in和or所在列*没有索引*的话，性能差别就很大了,in胜出
 
+## 客户端相关设置
+
+* 想要客户端不输出表头和框框[How can I suppress column header output for a single SQL statement][10]: 链接的时候加上`-sN`参数,其中`-N is --skip-column-names -s --silent`例如:`mysql -sN -uroot -pmysql`
+
 ## 数据类型
 
 ### 整型
@@ -152,6 +156,8 @@ sh -c 'exec mysqldump test -uroot -p"$MYSQL_ROOT_PASSWORD"' \
 | gzip -c > $backupDir/$backupDate.gz
 ```
 
+## 部分sql写法
+
 * convert str to date
 
   * `str_to_date`
@@ -159,6 +165,12 @@ sh -c 'exec mysqldump test -uroot -p"$MYSQL_ROOT_PASSWORD"' \
   ```sql
   select str_to_date('2017-10-01', '%Y-%m-%d') from dual;
   ```
+
+* 监测mysql记录是否存在 best way to test if a row exists in a mysql table
+
+```sql
+select exists(select 1 from table_name where ...)
+```
 
 ## FAQ
 
@@ -233,6 +245,8 @@ sh -c 'exec mysqldump test -uroot -p"$MYSQL_ROOT_PASSWORD"' \
   select name,course,score from test1 where course='英语' order by score desc limit 2
   ```
 
+* 链接mysql时报错`MySQL无法连接[MySql Host is blocked because of many connection errors]`: 同一个ip在短时间内产生太多(超过mysql数据库max_connection_errors的最大值)中断的数据库连接而导致的阻塞,解决方法`mysqladmin flush-hosts -h192.168.1.1 -P3308 -uroot -ppassword`
+
 ## Ref
 
 * [st-How should I tackle --secure-file-priv in MySQL][1]
@@ -243,6 +257,8 @@ sh -c 'exec mysqldump test -uroot -p"$MYSQL_ROOT_PASSWORD"' \
 * [What does INT(5) in mysql mean][6]
 * [creating a random number using MYSQL][7]
 * [What is the MySQL VARCHAR max size][8]
+* [best way to test if a row exists in a mysql table][9]
+* [How can I suppress column header output for a single SQL statement][10]
 
 [1]: https://stackoverflow.com/a/40630313/7152658
 [2]: https://stackoverflow.com/a/34892718/7152658
@@ -252,3 +268,5 @@ sh -c 'exec mysqldump test -uroot -p"$MYSQL_ROOT_PASSWORD"' \
 [6]: https://stackoverflow.com/a/8892393/7152658
 [7]: https://stackoverflow.com/a/14798686/7152658
 [8]: https://stackoverflow.com/questions/13506832/what-is-the-mysql-varchar-max-size
+[9]: https://stackoverflow.com/a/1676573/7152658
+[10]: https://stackoverflow.com/a/20887040/7152658

@@ -28,12 +28,18 @@
   mongoimport -h IP --port 端口 -u 用户名 -p 密码 -d 数据库 -c 集合名 --upsert --drop 文件名
   ```
 
+## 增删改查
+
+* 实现sql的`group by sort`[MongoDB – group, count and sort example][6]
+
 ## Ref
 
 * [mongodb 备份、还原、导入、导出简单操作][5]
+* [MongoDB – group, count and sort example][6]
 
 [1]: https://docs.mongodb.com/manual/
 [2]: http://api.mongodb.com/python/current/tutorial.html
 [3]: http://www.runoob.com/mongodb/mongodb-tutorial.html
 [4]: http://www.yiibai.com/mongodb/mongodb_quick_guide.html
 [5]: https://segmentfault.com/a/1190000006236494
+[6]: https://www.mkyong.com/mongodb/mongodb-group-count-and-sort-example/
