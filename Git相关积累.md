@@ -12,6 +12,7 @@
 * windows下git bash[中文乱码][1]解决办法
 * make git print chinese: `git config --global core.quotepath false`
 * change git default editor: `git config --global core.editor vim`, ubuntu默认的editor是nano所以git merge 或者 git rebase 会跳转到nano中编辑
+* `git config credential.helper store`: 保存需要输入账户密码的链接,例如以https的方式链接的,设置了credential.helper store之后只要再输入一次账户密码就会记住了
 
 ### commit
 
@@ -84,6 +85,7 @@
 * `git diff <branch1> <branch2>` 比较两个分支上最新的提交的diff
 * `git diff --stat` 查看简单的diff结果,通过文件的方式显示
 * `git diff HEAD^ HEAD` 查看上次和上上次提交的差别
+* `git diff --no-index filename_1 filename_2`: 通过git比较linux文件的差异,不用两个文件在git的仓库中
 
 ### stash
 
@@ -146,6 +148,7 @@ Git 使用两种主要类型的标签：
     * 查看远程分支： `git branch -r`
     * 删除远程分支： `git branch -r -d <your_branch>` `git push origin :<your_branch>`
 * Git恢复所有被删除的文件 `git ls-files -d | xargs echo -e | xargs git checkout --`
+* git回复所有被修改的文件 `git ls-files -m | xargs echo -e | xargs git checkout --`
 * 合并两个不同的git
   * **merge**合并两个 git 仓库并按照 commit 的顺序排序，merge或pull refusing to merge unrelated histories （添加选项 --allow-unrelated-histories）
   * **Rebase** `git rebase patch` 会将patch的commit拼接到master后面

@@ -165,7 +165,7 @@ while(iterator.hasNext())
 
 * int的包装类是Integer
 * 将int类型转成二进制类型`Integer.toBinaryString(9)`
-* `<< >> <<<`左移运算符 右移运算符 无符号右移,移动的方式是将`int`转成二进制类型,然后在二进制的基础上进行增加或者删除一位数,两者的转换关系如下`num<<n -> num*2^n   num>>n -> num/2^n`
+* `<< >> <<<`左移运算符 右移运算符 无符号右移,移动的方式是将`int`转成二进制类型,然后在二进制的基础上进行增加或者删除一位数,两者的转换关系如下`num<<n -> num*2^n num>>n -> num/2^n`
 * 判断int对象是否相等别直接用`==`,应该用`equals`,最好直接用`import java.utils.Objects; Object.equals(v1, v2);`
 * [java类似python的range(int start, int end)方法][13]:
 
@@ -175,7 +175,14 @@ while(iterator.hasNext())
   IntStream.range(0, 10).forEach(System.out::println);
   ```
 
-* int不会为空,所以`int a = 1; if (Objects.isNull(a))`是错误的,因为int没有被初始化的时候可能是0但是不回为空,但是Integer会为空
+* int不会为空,所以`int a = 1; if (Objects.isNull(a))`是错误的,因为int没有被初始化的时候可能是0但是不回为空,但是Integer可以为空
+* `compareTo`方法对整形进行比较
+
+   ```java
+   1.compareTo(0) (return: 1)
+   1.compareTo(1) (return: 0)
+   0.comapreTo(1) (return:-1)
+   ```
 
 ### String
 
@@ -309,6 +316,15 @@ Calendar c = Calendar.getInstance();
 c.set(year, month - 1, day, 0, 0);
 ```
 
+* 比较两个日期是不是在两个时间之内
+
+```java
+Date todayDate = new Date();
+if(todayDate.after(historyDate) && todayDate.before(futureDate)) {
+    // In between
+}
+```
+
 ### Calendar
 
 * 获取一年有多少周
@@ -382,6 +398,19 @@ public class EnumDemo {
     > [关于Try，Catch的正确用法][13]8楼写得很好,用了try catch但是没有对异常进行处理,只是单纯抛出异常会导致异常的`StackTrace`信息混乱,所以如果对异常不处理一般不catch异常,如果在mvc的controller层做日志记录,可以`catch (Exception e) {log.error("接口调用异常"); throw;};`
 * `IllegalArgumentException`: 参数为空(确保参数的值不为空)[IllegalArgumentException or NullPointerException for a null parameter][12]
 * `NullPointerException`: 参数为空(正在使用一个空的变量)
+
+## 返回值
+
+* 不要在程序中返回null值,如果对象为空就返回一个空的对象
+
+  ```java
+  import java.util.Collections;
+  public List<AppCommentModel> getAppComments(Integer page, Integer size, String appId) {
+      if (null == appId || "".equals(appId)) {
+          // 应该返回一个空列表而非null
+          return Collections.emptyList();
+      }
+  ```
 
 ## 流程
 
@@ -558,6 +587,10 @@ public class Result {
   </insert>
   ```
 
+### 实现翻页功能
+
+com.github.pagehelper.PageInterceptor[PageHelper-使用方法][18]
+
 ### Mybatis SQL xml处理大于号小于号(判断处理)
 
 Mybatis需要通过xml格式处理sql语句时,经常会用到<, <=, >, >=等符号,但是会引起xml格式的错误,这样会导致后台将xml字符串转换为xml文档时报错,从而导致程序错误.我们需要将原符号改成xml中可是被且不会报错的替换符号.
@@ -702,6 +735,7 @@ public class GetterSetterExample {
 * 通过idea的`maven project -> install`将项目打包到本地的maven库中,在别的项目中配置好`pom.xml`就可以调用库中的相关依赖,不用手动打包然后放到相关项目的target文件夹中.在sc-jwy项目的dubbo中涉及了将api和service分开来的情况
 * 自动生成beans对象的`getter`和`setter``右键 -> Generate -> ConStructor -> 选择全部的的beans明细属性`
 * idea提示 **Usage of API documented as @since 1.6+** [Intellij IDEA 出现“Usage of API documented as @since 1.6+”的解决办法][10]
+* idea有一个代码质量管理的开源平台,名为 sonar,可以通过idea的插件安装,需要同时安装*SonarLint*和*SonarQube*
 
 ## FAQ
 
@@ -730,6 +764,7 @@ public class GetterSetterExample {
 * [oracle javase Map.getOrDefault][15]
 * [org.apache.commons.lang.StringUtils.leftPad][16]
 * [How can I pad a String in Java][17]
+* [PageHelper-使用方法][18]
 
 [1]: http://blog.csdn.net/bettarwang/article/details/41930949
 [2]: https://blog.csdn.net/ithomer/article/details/7669843
@@ -748,3 +783,4 @@ public class GetterSetterExample {
 [15]: https://docs.oracle.com/javase/8/docs/api/java/util/Map.html#getOrDefault-java.lang.Object-V-
 [16]: https://commons.apache.org/proper/commons-lang/javadocs/api-2.6/org/apache/commons/lang/StringUtils.html#leftPad(java.lang.String,%20int)
 [17]: https://stackoverflow.com/questions/388461/how-can-i-pad-a-string-in-java
+[18]: https://github.com/pagehelper/Mybatis-PageHelper/blob/master/wikis/zh/HowToUse.md

@@ -20,6 +20,18 @@ default-character-set=utf8
 default-character-set=utf8
 ```
 
+## 新建相关
+
+```shell
+# 新建用户并设置密码
+create user 'username'@'localhost' identified by 'password';  # 如果想要都能访问就 'username'@'%'
+# 刷新
+flush privileges;
+# 新建数据库并指定数据库编码以及字符序 CHARSET指定数据库编码 COLLATE指定字符序
+# mysql的字符序遵从命名惯例。以_ci(表示大小写不敏感)，以_cs(表示大小写敏感)，以_bin(表示用编码值进行比较)
+create database test DEFAULT CHARSET utf8 COLLATE utf8_general_ci;
+```
+
 ## 基础知识
 
 * insert 多条记录 `insert into table_name values (1),(2),(3),(4),(5);`
@@ -120,22 +132,47 @@ LOAD DATA [LOW_PRIORITY | CONCURRENT] [LOCAL] INFILE 'file_name'
     * 一个表最多只能创建一个主键，但可以创建多个唯一索引
     * 主键更适合那些不容易更改的唯一标识，如自动递增列、身份证号
     * 主键可以被其他表引用为外键，而唯一索引不能
+* 通过alter命令增加索引
 
-## 相关应用
-
-* 备份mysql
-  * 仅备份表结构
-
-  ```shell
-  # The -d option means "without data"
-  mysqldump -d -u <username> -p<password> -h <hostname> <dbname>
+  ```sql
+  -- 创建主键
+  alter table tablename add primary key (`column`);
+  -- 创建unique索引
+  alter table tablename add unique index (`key`);
+  -- 创建普通索引
+  alter table tablename add index index_name (`column`);
+  -- 创建全局索引
+  alter table tablename add fulltext (`column`);
+  -- 添加多列索引
+  alter table tablename add index index_name (`column1`, `column2`, `column3`);
+  -- 删除key键 unique索引
+  alter table tablename drop index `key`;
   ```
 
-  * 备份表结构和数据
+## 备份和恢复
 
-  ```shell
-  mysqldump -u <username> -p<password> -h <hostname> <dbname>
-  ```
+### mysqldump
+
+`mysqldump [OPTIONS] database [tables]`
+
+mysqldump的基本用法: ``mysqldump [OPTIONS] database [tables]``,其中的一些可选项**OPTIONS**为:
+
+* `-d; --no-data`: -d option means "without data", default false
+* `--comments`: Add comments to dump file, default true
+* `--create-options`: Include all MySQL-specific table options in CREATE TABLE statements, default true
+* `--where`: Dump only rows selected by given WHERE condition
+* `--compact`: Produce more compact output, default false. 让输出更加紧凑
+* `--add-drop-table`: Add DROP TABLE statement before each CREATE TABLE statement, default true 但是使用了`--compact`参数之后就不会为false
+* `--complete-insert`: Use complete INSERT statements that include column names, default false
+* `--skip-add-drop-table`: Do not add a DROP TABLE statement before each CREATE TABLE statement, default false
+* `--skip-add-locks`: Do not add locks, default false
+* `--skip-comments`: Do not add comments to dump file, default false
+* `--skip-extended-insert`: Turn off extended-insert, default false. 把多值插入改成追条插入
+* `--lock-tables`: Lock all tables before dumping them
+* `--lock-all-tables`: Lock all tables across all databases
+* `--add-drop-database`:
+
+如果想要导出全库的同时带有一个`drop database if exists <dbname>`以及`create database <dbname> if no exists`: `mysqldump --add-drop-database -uroot -pmysql --databases dbname`
 
 * 备份 docker 中的 mysql 数据
 
@@ -170,6 +207,65 @@ sh -c 'exec mysqldump test -uroot -p"$MYSQL_ROOT_PASSWORD"' \
 
 ```sql
 select exists(select 1 from table_name where ...)
+```
+
+### alter
+
+```sql
+------------------
+-- 索引相关
+------------------
+-- 创建主键
+alter table tablename add primary key (`column`);
+-- 创建unique索引
+alter table tablename add unique index (`key`);
+-- 创建普通索引
+alter table tablename add index index_name (`column`);
+-- 创建全局索引
+alter table tablename add fulltext (`column`);
+-- 添加多列索引
+alter table tablename add index index_name (`column1`, `column2`, `column3`);
+-- 删除key键 unique索引
+alter table tablename drop index `key`;
+
+------------------
+-- 表相关
+------------------
+-- 修改表名
+alter table old_tablename rename to new_tablename;
+
+------------------
+-- 字段相关
+------------------
+-- 修改字段类型 modify 只改除了字段名的别的约束
+alter table tablename modify column char(10);
+alter table tablename modify column bigint not null default 100;  -- 改变字段类型 not null约束 默认值
+-- 增加普通字段
+alter table tablename add new_column varchar(10) not null default 'defaultValue';
+-- 增加主键 增加唯一索引只需要将 primary key 改成
+alter table tablename add id int unsigned not null auto_increment primary key;
+-- 修改字段
+alter table tablename change old_column new_column int not null;
+-- 删除普通字段
+alter table tablename drop column;
+```
+
+## 程序出现了复杂sql
+
+可以将复杂sql拆分成多个简单sql进行查询,例如统计里面有部分维度是空导致统计结果缺失,第一次查询可以先查询所有的维度,然后生成一个所有维度为key,0为value的Map,第二次查询统计数据库的值,然后更新这个Map得到最后的结果.
+
+```java
+Map<String, Long> hourStatsMap = new HashMap<>();
+for (int i = 0; i <= 23; i++) {
+    hourStatsMap.put(Integer.toString(i), 0L);
+}
+
+hourStats = appMonitorService.getHourStats(year, month, day, appId);
+for (Map m : hourStats) {
+    String key = m.get("hour").toString();
+    Long count = (Long) m.get("count");
+    hourStatsMap.put(key, count);
+}
 ```
 
 ## FAQ
@@ -259,6 +355,7 @@ select exists(select 1 from table_name where ...)
 * [What is the MySQL VARCHAR max size][8]
 * [best way to test if a row exists in a mysql table][9]
 * [How can I suppress column header output for a single SQL statement][10]
+* [Mysqldump: create column names for inserts when backing up][11]
 
 [1]: https://stackoverflow.com/a/40630313/7152658
 [2]: https://stackoverflow.com/a/34892718/7152658
@@ -270,3 +367,4 @@ select exists(select 1 from table_name where ...)
 [8]: https://stackoverflow.com/questions/13506832/what-is-the-mysql-varchar-max-size
 [9]: https://stackoverflow.com/a/1676573/7152658
 [10]: https://stackoverflow.com/a/20887040/7152658
+[11]: https://stackoverflow.com/a/5467583/7152658

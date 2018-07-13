@@ -14,3 +14,10 @@
   * [personal gist - github-wiki-how-to](https://gist.github.com/subfuzion/0d3f19c4f780a7d75ba2): 介绍作者怎么应用 wiki
   * [good wiki example - Boostnote](https://github.com/BoostIO/Boostnote/wiki): Boostnote 通过自定义 sidebar 完成了 wiki 的树形结构目录
 * 代码过时了,会在源代码上面加一条横线,用两个`~`包裹 ~~Map map = new HashMap();~~
+* 怎么通过链接跳转到markdown别的标题[How to link to a named anchor in Multimarkdown][1]: `## 1.1 Hello World 要转成 [Link](#11-hello-world)`
+
+## Ref
+
+* [How to link to a named anchor in Multimarkdown][1]
+
+[1]: https://stackoverflow.com/a/38507669/7152658

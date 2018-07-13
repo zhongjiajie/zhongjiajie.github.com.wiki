@@ -92,6 +92,11 @@ JetBrains 出品的 Python IDE。一般好东西是不解释的
 
 JetBrains 出品的 Java IDE。同上不解释
 
+### 数据库管理工具
+
+* [datagrip][32]: 跨三个平台的 jetbrains 独立出来的数据库管理工具,可以除了配置指定的数据源之外,还可以配置驱动链接 hive kylin 等数据源.但是 NoSQL 还没有很好的解决方案.
+* [dbeaver][33]: 跨三个平台的数据库管理工具,天生支持 hive sparkhive neo4j Greenplum等数据库,但是不支持 mongo,同样是需要下载jar包通过jdbc进行链接
+
 ### Python
 
 #### Python虚拟环境的安装
@@ -289,6 +294,10 @@ tmux kill-session -t <session_name>
 # 在Tmux中通过`<prefix>[`进入拷贝模式，按下<space>开始拷贝。然后用Vim/Emacs快捷键选择文本，按下<Enter>拷贝所选内容。然后通过`<prefix>]`进行粘贴
 ```
 
+### Remmina远程桌面客户端
+
+ubuntu自带软件,支持多个远程协议 RDP SFTP SSH VNC
+
 ### 迅雷
 
 通过迅雷固件制作而成的前端，需要自己编译，但是教程已经比较完整，详情查看[Ubuntu上编译安装说明][13]，安装成功启动后请看[使用说明][14]，因为有部分注意事项要遵守
@@ -440,6 +449,8 @@ rdesktop [hostname]
 * [How to install SqlPlus][29]
 * [如何使用 pv 命令监控 linux 命令的执行进度][30]
 * [迅雷远程下载网页版][31]
+* [datagrip][32]
+* [dbeaver][33]
 
 [0]: https://mirror.tuna.tsinghua.edu.cn/help/ubuntu/
 [1]: https://pinyin.sogou.com/linux/?r=pinyin
@@ -473,3 +484,5 @@ rdesktop [hostname]
 [29]: https://askubuntu.com/questions/159939/how-to-install-sqlplus
 [30]: https://linux.cn/article-6734-1.html
 [31]: http://yuancheng.xunlei.com/
+[32]: https://www.jetbrains.com/datagrip/
+[33]: https://dbeaver.io/download/
