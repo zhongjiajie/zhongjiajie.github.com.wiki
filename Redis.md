@@ -9,6 +9,26 @@
 
 ## Redis基础知识
 
+* 清空命令: `flushdb`clears currently active database, `flushall`clears all the existing databases
+* `keys *`: 可以查看当前数据库的全部keys,方便但是如果key过多会导致redis锁住且cpu飙升
+
+## 危险命令及处理
+
+redis中比较危险的命令有`keys *; flushdb; flushall;`,因为`keys *`会导致redis锁住且cpu占有量飙升,`flushdb flushall`会删除当前或者全部的数据库,处理方式为在`redis.conf`的`security`部分重命名这些危险命令
+
+```shell
+# 禁用命令
+renamed-command KEYS     ""
+renamed-command FLUSHALL ""
+renamed-command FLUSHDB  ""
+renamed-command CONFIG   ""
+# 命令重命名 将下面的 xxxxxxxxxxxxxxxxxxxxxxxx 换成随机字符串
+renamed-command KEYS     "xxxxxxxxxxxxxxxxxxxxxxxx"
+renamed-command FLUSHALL "xxxxxxxxxxxxxxxxxxxxxxxx"
+renamed-command FLUSHDB  "xxxxxxxxxxxxxxxxxxxxxxxx"
+renamed-command CONFIG   "xxxxxxxxxxxxxxxxxxxxxxxx"
+```
+
 ### sentinel
 
 * [redisdoc-Sentinel][5]
@@ -83,6 +103,10 @@ redis-cli -n 0 keys pattern | xargs redis-cli -n 0 del
 ```shell
 select 0/1/2/3/4/5
 ```
+
+### 为什么单线程的redis比多线程的memcheched效率高
+
+redis完全基于内存,单线程避免了上下文切换的性能消耗,多路复用非堵塞io
 
 ## Ref
 

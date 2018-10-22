@@ -1,31 +1,80 @@
 # ubuntu常用软件安装和配置
 
+## timeline
+
+* 20180829: 将教程更新到 ubuntu 18.04
+
 ## 简介
 
 文章介绍了自己第一次接触 Linux 系统的软件安装及常用配置，作为一名应届新萌，一直不能流畅的操作服务器，所以决定逼自己一把，直接将自己的操作系统换成 ubuntu
+
+## wifi驱动缺失
+
+ubuntu18.04默认没有wifi驱动,安装成功后需要将安装介质插入,然后在里边手动安装驱动,安装过程中可能有依赖,建议此时网线联网
 
 ## ubuntu国内源
 
 在[清华大学ubuntu镜像帮助][0]页面选择对应的ubuntu版本，然后将系统原来的`/etc/apt/sources.list`进行备份，`sudo cp /etc/apt/sources.list /etc/apt/sources.list.backup`，将页面中的配置覆盖原`/etc/apt/sources.list`文件的内容，这个运行`sudo apt-get update && sudo apt-get upgrade`
 
+## 优化流程的配置
+
+### sudo免密
+
+```shell
+sudo vim /etc/sudoers
+your_user_name ALL=(ALL) NOPASSWD: ALL
+```
+
+### gnome扩展
+
+打开[gnome-extensions][35]在浏览器中添加gnome的插件,然后在terminal中添加gnome-shell
+
+```shell
+sudo apt-get install chrome-gnome-shell
+```
+
+之后就可以直接在浏览器中搜索插件并安装了
+
+* Pixel Saver: 减少最大化后的窗口标题大小
+* Dash to Dock: 将会自定折叠dock,调整dock的位置,增加屏幕的大小
+
 ## 应用程序
-
-### 搜狗输入法
-
-输入法是我下载的第一个应用，他是和计算机交流的重要途径。直接前往[搜狗for linux][1]进行下载，安装指南直接看官网的[安装指南][2]。因为我是ubuntu 16.04.LTS，所以我更新了upgrade了系统的软件后直接双击`.deb`文件就完成了安装过程。
-
-### WPS
-
-直接官网[WPS][22]下载deb包，点击安装即可，目前已经支持64位操作系统了
 
 ### shadowsocks客户端
 
-ss作为翻墙大户，自然也会在我的安装清单中，各种系统的安装请参考页面[安装指南][3]，ubuntu推荐用ppa方式安装
+外面的世界很精彩,ss自然也会在我的安装清单中,各种系统的安装请参考页面[安装指南][3].
+
+~~ubuntu推荐用ppa方式安装~~
+
+~~```shell~~
+~~sudo add-apt-repository ppa:hzwhuang/ss-qt5~~
+~~sudo apt-get update~~
+~~sudo apt-get install shadowsocks-qt5~~
+~~```~~
+
+ppa的源在ubuntu 18.04中已经不管用了,推荐直接用`sslocal`启动,安装方式如下:
 
 ```shell
-sudo add-apt-repository ppa:hzwhuang/ss-qt5
-sudo apt-get update
-sudo apt-get install shadowsocks-qt5
+sudo apt install shadowsocks
+# 创建 sslocal 本地配置文件
+mkdir ~/.sslocal
+vim ~/.sslocal/sslocal.json
+# {
+#     "server": <your_server_ip>,
+#     "server_port": <your_port>,
+#     "local_address": "127.0.0.1",
+#     "local_port": 1080,
+#     "password": <your_service_pwd>,
+#     "timeout": 300,
+#     "method": "RC4-MD5"
+# }
+sslocal -c ~/.sslocal/sslocal.json
+```
+
+设置开机启动,`crontab -e`
+
+```shell
+@reboot /usr/bin/python /usr/bin/sslocal -c /home/zhongjiajie/.sslocal/sslocal.json
 ```
 
 ss服务端可以配置多个账户登录，配置方式如下
@@ -52,161 +101,69 @@ cat /etc/shadowsocks.json
 
 ### chrome
 
-谷歌浏览器，这个没有什么比较解释，很多插件和google的app都在chrome上面，[下载方式][4]有两种，我选择了命令行下载安装包本地安装，先下载软件包`wget https://dl.google.com/linux/direct/google-chrome-stable_current_amd64.deb`，然后安装软件包`sudo dpkg -i google-chrome-stable_current_amd64.deb`
+谷歌浏览器，这个没有什么比较解释，很多插件和google的app都在chrome上面，[下载方式][4]有两种
+
+```shell
+wget -q -O - https://dl-ssl.google.com/linux/linux_signing_key.pub | sudo apt-key add
+sudo sh -c 'echo "deb http://dl.google.com/linux/chrome/deb/ stable main" >> /etc/apt/sources.list.d/google-chrome.list'
+sudo apt-get update
+sudo apt-get install google-chrome
+```
 
 安装完成后打开chrome发现及时运行了ss客户端还是没有办法翻墙，这个和windows下比较不同，ubuntu下需要手动设置代理才能翻墙，但是发现代理软件需要登陆chrome应用市场下载，后来发现[start Google Chrome with proxy command][5]可以在命令行启动chrome，于是在命令行下运行`google-chrome --proxy-server="socks5://127.0.0.1:1080"`然后chrome就能科学上网了
 
-### 钉钉
-
-平时工作交流用钉钉，所以装了个[钉钉 for linux][6]，只需要按照README文档中介绍在**relase**页面下载相应的deb包进行安装就行
-
-### 微信
-
-生活沟通必备，主要是QQ被我用烂了，不想用了。两种方式可以实现微信的安装，一种是在[chrome插件][7]里面安装，直接页面操作不多解释。另一种是第三方的安装方式[electronic-wechat][8]，如果是简单的交流肯定是用第一种方式更加简单粗暴，如果希望有更多的功能就要选择第二中方式。
-
-### 网易云音乐
-
-听歌必备神器，直接在[网易云音乐][9]下载安装点击deb包就可以安装
-
-### 有道翻译
-
-翻译软件，直接[有道翻译页面][10]下载deb然后安装，建议下载deepin版本
-
-### shutter
-
-截图软件，直接在ubuntu software搜索安装
-
-### VLC
-
-视频播放软件，直接在ubuntu software搜索安装
-
-### vscode
-
-文本编辑器，根据官网[Running VS Code on Linux][11]的介绍，建议直接下载deb包并且安装
-
-### Pycharm
-
-JetBrains 出品的 Python IDE。一般好东西是不解释的
-
-### Idea
-
-JetBrains 出品的 Java IDE。同上不解释
-
-### 数据库管理工具
-
-* [datagrip][32]: 跨三个平台的 jetbrains 独立出来的数据库管理工具,可以除了配置指定的数据源之外,还可以配置驱动链接 hive kylin 等数据源.但是 NoSQL 还没有很好的解决方案.
-* [dbeaver][33]: 跨三个平台的数据库管理工具,天生支持 hive sparkhive neo4j Greenplum等数据库,但是不支持 mongo,同样是需要下载jar包通过jdbc进行链接
-
-### Python
-
-#### Python虚拟环境的安装
-
-ubuntu 系统内置两个版本的 Python ，之前一直用py2，但是考虑到20年py2就要停止维护了，所以打算上py3， ubuntu 16.04 默认两个版本的 python 都有安装，开发的时候一般都会用虚拟环境以免 ubuntu 原生的工具被破坏
+### 修改root角色密码
 
 ```shell
-# 安装 pip3
-sudo apt-get install python-pip3
-pip3 --version
-
-# 安装 virtualenv
-pip install virtualenv
-virtualenv --version
-
-# 安装 virtualenvwrapper
-pip install virtualenvwrapper
-
-# 编辑你的 .bashrc 或者 .zshrc 在最后面添加
-VIRTUALENVWRAPPER_PYTHON='/usr/bin/python3'  # 这句一定要添加，不然会默认用python2 来解析
-export WORKON_HOME=$HOME/.virtualenvs
-source /usr/local/bin/virtualenvwrapper.sh
-
-# virtualenvwrapper 使用
-mkvirtualenv venv
-deactivate
-rmvirtualenv venv
+sudo passwd root
+# enter root password and repeat it
 ```
 
-#### pip 换国内源
-
-官方源很好，但是下载速度比较慢，所以把 pip 默认的源从官方源改成国内源提高速度，等国内源下载确实有问题时再去官方源下载，国内源用的是[清华大学pypi源][26]
-
-### java
-
-Java JDK有两个版本，一个开源版本Openjdk，还有一个oracle官方版本jdk。下面记录在Ubuntu 16.04上安装Java JDK的步骤
+### 配置hosts文件
 
 ```shell
-# 开源版openjdk
-sudo apt-get update
-sudo apt-get install openjdk-8-jdk
-java -version
+$ cat /etc/hosts
+# 微软onedrive的DNS被污染，增加两行
+204.79.197.217    onedrive.live.com
+134.170.108.152   skyapi.onedrive.live.com
 
-# oracle Java JDK
-# 安装依赖包
-sudo apt-get install python-software-properties
-# 添加仓库源
-sudo add-apt-repository ppa:webupd8team/java
-sudo apt-get update
-sudo apt-get install oracle-java8-installer
+# IntelliJ Pycharm 检测是注册url
+0.0.0.0           account.jetbrains.com
+192.168.0.253     slave.isoft
+192.168.0.252     hdp.isoft
 ```
 
-### 数据库客户端
+## zsh
 
-#### Oracle client - sqlplus
-
-安装 Oracle client 参见 [Installing Oracle SQL*Plus client on Ubuntu][28] 以及 [How to install SqlPlus][29]
-
-### docker
-
-docker 是非常好用的容器技术，可以说是改变了软件的交付和部署方式，docker 的安装如下
+zsh被称为终极shell，比ubuntu默认的bash要强大不少。根据[Installing ZSH][17]安装zsh
 
 ```shell
-# 卸载旧版本的docker
-sudo apt-get remove docker docker-engine docker.io
+sudo apt-get install zsh
+# check if installed
+zsh --version
+# check default shell in system
+echo $SHELL
 
-# docker 可选的内核模块
-sudo apt-get update
-sudo apt-get install linux-image-extra-$(uname -r) linux-image-extra-virtual
+# 下载 oh-my-zsh 项目来配置 zsh 会自动读取环境变量并且自动帮 zsh 进行设置
+wget https://github.com/robbyrussell/oh-my-zsh/raw/master/tools/install.sh -O - | sh
 
-# 使用 apt 镜像源安装
-sudo apt-get update
-sudo apt-get install apt-transport-https ca-certificates curl software-properties-common
-
-# 通过国内源安装
-curl -fsSL https://mirrors.aliyun.com/docker-ce/linux/ubuntu/gpg | sudo apt-key add -
-# 向 source.list 添加 docker 软件源
-sudo add-apt-repository "deb [arch=amd64] https://mirrors.aliyun.com/docker-ce/linux/ubuntu $(lsb_release -cs) stable"
-
-# 安装 Docker CE
-sudo apt-get update
-sudo apt-get install docker-ce
-
-# 启动 docker ce
-sudo systemctl enable docker
-sudo systemctl start docker
-
-# 建立 docker 用户组
-sudo groupadd docker
-sudo usermod -aG docker $USER
-# 重启之后可以在普通用户运行 docker
-
-# 国内镜像加速
-vim /etc/docker/daemon.json   # 输入你用的国内镜像加速器 这里以docker中国为例
-# {
-#   "registry-mirrors": ["https://registry.docker-cn.com"]
-# }
-sudo service docker restart
+# make zsh as your default shell
+chsh -s $(which zsh)
 ```
 
-其中国内镜像加速器有
-[docker中国][19]
-[阿里云][20]
-[daocloud][21]
+## thefuck
 
-### guake
+thefuck 是自动纠正上一个命令的命令行工具，经常用命令行的同学怎么可以错过
 
-按`F12`可以快速生成一个terminal，然后失去焦点后会自动缩进去的终端，在临时处理事情的时候非常有用`sudo apt-get guake`，[这里][12]给了一些**Guake can not init!**问题的处理方式。
+```shell
+sudo apt update
+sudo apt install python3-dev python3-pip
+sudo pip3 install thefuck
 
-设置开机启动，进入**search your computer**，就是按Windows键或者ubuntu建，输入**startup**
+# 修改 .zshrc 文件
+eval $(thefuck --alias fuck)
+source ~/.zshrc
+```
 
 ### tmux
 
@@ -294,6 +251,228 @@ tmux kill-session -t <session_name>
 # 在Tmux中通过`<prefix>[`进入拷贝模式，按下<space>开始拷贝。然后用Vim/Emacs快捷键选择文本，按下<Enter>拷贝所选内容。然后通过`<prefix>]`进行粘贴
 ```
 
+## jq
+
+[jq][27]是是linux下的json格式化神器
+
+```shell
+# install
+sudo apt-get install jq
+# qiuck start
+echo '{"one": 1, "two": 2, "name": "zhongjiajie"}' | jq
+# 获取key
+echo '{"one": 1, "two": 2, "name": "zhongjiajie"}' | jq '.name'
+# 嵌套解析
+cat json_test.txt | jq '.location.city'
+# 内建函数
+  # 获取所有的key
+cat json_test.txt | jq 'keys'
+  # 判断某个可以是否存在
+cat json_test.txt | jq 'has("location")'
+```
+
+### pv
+
+复制时候显示完成百分比、传输速度、剩余时间、已用时间，用法和`cp`类似: `pv src_file > dest_file`，参照[如何使用 pv 命令监控 linux 命令的执行进度][30]
+
+### guake
+
+有了tmux之后guake很少用了
+
+~~按`F12`可以快速生成一个terminal，然后失去焦点后会自动缩进去的终端，在临时处理事情的时候非常有用`sudo apt-get guake`，[这里][12]给了一些**Guake can not init!**问题的处理方式。~~
+
+### Python
+
+#### Python虚拟环境的安装
+
+ubuntu 系统内置两个版本的 Python ，之前一直用py2，但是考虑到20年py2就要停止维护了，所以打算上py3， ubuntu 16.04 默认两个版本的 python 都有安装，开发的时候一般都会用虚拟环境以免 ubuntu 原生的工具被破坏
+
+```shell
+# 安装 pip3
+sudo apt-get install python-pip3
+pip3 --version
+
+# 安装 virtualenv
+pip install virtualenv
+virtualenv --version
+
+# 安装 virtualenvwrapper
+pip install virtualenvwrapper
+
+# 编辑你的 .bashrc 或者 .zshrc 在最后面添加
+VIRTUALENVWRAPPER_PYTHON=$(which python3)    # 这句一定要添加，不然会默认用python2 来解析
+# 或者加 VIRTUALENVWRAPPER_PYTHON='/path/to/python3'
+export WORKON_HOME=$HOME/.virtualenvs
+source $(which virtualenvwrapper.sh)
+
+# virtualenvwrapper 使用
+mkvirtualenv venv
+deactivate
+rmvirtualenv venv
+```
+
+#### pip 换国内源
+
+官方源很好，但是下载速度比较慢，所以把 pip 默认的源从官方源改成国内源提高速度，等国内源下载确实有问题时再去官方源下载，国内源用的是[清华大学pypi源][26]
+
+### java
+
+Java JDK有两个版本，一个开源版本Openjdk，还有一个oracle官方版本jdk。下面记录在Ubuntu 16.04上安装Java JDK的步骤
+
+```shell
+# 开源版openjdk
+sudo apt-get update
+sudo apt-get install openjdk-8-jdk
+java -version
+
+# oracle Java JDK
+# 安装依赖包
+sudo apt-get install python-software-properties
+# 添加仓库源
+sudo add-apt-repository ppa:webupd8team/java
+sudo apt-get update
+sudo apt-get install oracle-java8-installer
+```
+
+### gradle
+
+根据[gradle-instal][38]方式,推荐手动安装,然后将安装路径的`bin`子路径放在环境变量中`vim ~/.zshrc; export PATH=$PATH:/opt/gradle/gradle-4.10.2/bin`,测试是否存在`gradle -v`
+
+### maven
+
+安装maven`sudo apt-get install mvn`,测试是否成功及版本`mvn -v`
+
+### vscode
+
+文本编辑器，根据官网[Running VS Code on Linux][11]的介绍，建议直接下载deb包并且安装
+
+### Pycharm
+
+JetBrains 出品的 Python IDE,可直接在 ubuntu software中下载
+
+### Idea
+
+JetBrains 出品的 Java IDE,可直接在 ubuntu software中下载
+
+### 数据库管理工具
+
+* [datagrip][32]: 跨三个平台的 jetbrains 独立出来的数据库管理工具,可以除了配置指定的数据源之外,还可以配置驱动链接 hive kylin 等数据源.但是 NoSQL 还没有很好的解决方案,可直接在ubuntu software中下载
+* [dbeaver][33]: 跨三个平台的数据库管理工具,天生支持 hive sparkhive neo4j Greenplum等数据库,但是不支持 mongo,同样是需要下载jar包通过jdbc进行链接
+
+### docker
+
+docker 是非常好用的容器技术，可以说是改变了软件的交付和部署方式，docker 的安装如下
+
+```shell
+# 卸载旧版本的docker
+sudo apt-get remove docker docker-engine docker.io
+
+# docker 可选的内核模块
+sudo apt-get update
+sudo apt-get install linux-image-extra-$(uname -r) linux-image-extra-virtual
+
+# 使用 apt 镜像源安装
+sudo apt-get update
+sudo apt-get install apt-transport-https ca-certificates curl software-properties-common
+
+# 通过国内源安装
+curl -fsSL https://mirrors.aliyun.com/docker-ce/linux/ubuntu/gpg | sudo apt-key add -
+# 向 source.list 添加 docker 软件源
+sudo add-apt-repository "deb [arch=amd64] https://mirrors.aliyun.com/docker-ce/linux/ubuntu $(lsb_release -cs) stable"
+
+# 安装 Docker CE
+sudo apt-get update
+sudo apt-get install docker-ce
+
+# 启动 docker ce
+sudo systemctl enable docker
+sudo systemctl start docker
+
+# 建立 docker 用户组
+sudo groupadd docker
+sudo usermod -aG docker $USER
+# 重启之后可以在普通用户运行 docker
+
+# 国内镜像加速
+vim /etc/docker/daemon.json   # 输入你用的国内镜像加速器 这里以docker中国为例
+# {
+#   "registry-mirrors": [
+#       "https://registry.docker-cn.com",
+#       "https://<your-specific-key>.mirror.aliyuncs.com"
+#   ]
+# }
+sudo service docker restart
+```
+
+其中国内镜像加速器有
+[docker中国][19]
+[阿里云][20]
+[daocloud][21]
+
+### 输入法
+
+update: 20180829,使用[rime][34]输入法替代搜狗输入法,用的是 **fcitx-rime**
+
+```shell
+sudo apt-get install fcitx-rime
+im-configsudo reboot
+fcitx-config-gtk3
+# 重启后便可
+```
+
+~~搜狗输入法是我下载的第一个应用，他是和计算机交流的重要途径。直接前往[搜狗for linux][1]进行下载，安装指南直接看官网的[安装指南][2]。因为我是ubuntu 16.04.LTS，所以我更新了upgrade了系统的软件后直接双击`.deb`文件就完成了安装过程。~~
+
+### 微信
+
+可直接在 ubuntu 18.04的 ubuntu software下载
+
+~~生活沟通必备，主要是QQ被我用烂了，不想用了。两种方式可以实现微信的安装，一种是在[chrome插件][7]里面安装，直接页面操作不多解释。另一种是第三方的安装方式[electronic-wechat][8]，如果是简单的交流肯定是用第一种方式更加简单粗暴，如果希望有更多的功能就要选择第二中方式。~~
+
+### shutter
+
+截图软件，直接在ubuntu software搜索安装
+
+* 安装之后不能在ubuntu任务栏上显示其快捷方式,[Re-enable Shutter App Icon in Ubuntu 18.04 System Tray][37]
+* 安装完了之后不能对截图进行编辑,可以按照[How to enable the Edit button in Shutter][36]的方式安装三个依赖的包然后重启电脑便可
+
+### 网易云音乐
+
+听歌必备神器，直接在[网易云音乐][9]下载安装点击deb包就可以安装
+
+### VLC
+
+视频播放软件，直接在ubuntu software搜索安装
+
+### Tweaks
+
+直接在ubuntu software安装
+
+* 配置开关在左边: windows->titlebar buttons->placement->left
+* 显示电池百分比: top bar->battery percentage
+* 不显示应用菜单: top bar->application menu
+* 调整显示时间相关: top bar
+* 桌面不显示icon: desktop->show icon
+
+### WPS
+
+先在[WPS-社区][22]下载对应的安装包,到对应的下载目录安装`sudo dpkg -i wps-office_10.1.0.5672_a21_amd64.deb`,如果此时安装出错要用`sudo apt-get install -f`.安装成功打开回提示部分字体缺失,可以到`https://pan.baidu.com/s/1eS6xIzo`下载字体,解压字体并`sudo mv wps_symbol_fonts /usr/share/fonts`移动到对应的文件夹.运行命令生成字体索引信息`sudo mkfontscale;sudo mkfontdir`更新字体缓存`sudo fc-cache`
+
+### 钉钉
+
+平时工作交流用钉钉，所以装了个[钉钉 for linux][6]，只需要按照README文档中介绍在**relase**页面下载相应的deb包进行安装就行
+
+### 有道翻译
+
+翻译软件，直接[有道翻译页面][10]下载deb然后安装，建议下载deepin版本
+
+### 数据库客户端
+
+#### Oracle client - sqlplus
+
+安装 Oracle client 参见 [Installing Oracle SQL*Plus client on Ubuntu][28] 以及 [How to install SqlPlus][29]
+
+设置开机启动，进入**search your computer**，就是按Windows键或者ubuntu建，输入**startup**
+
 ### Remmina远程桌面客户端
 
 ubuntu自带软件,支持多个远程协议 RDP SFTP SSH VNC
@@ -344,85 +523,6 @@ sudo apt-get install ultra-flat-icons
 
 安装完成后就可以启动ubuntu tweak，然后在`Tweak -> Theme`中的GTK和windows主题中选择flatabulous，icon主题中选择ultra-flat
 
-## 配置相关
-
-## 修改root角色密码
-
-```shell
-sudo passwd root
-# enter root password and repeat it
-```
-
-### 配置hosts文件
-
-```shell
-$ cat /etc/hosts
-# 微软onedrive的DNS被污染，增加两行
-204.79.197.217    onedrive.live.com
-134.170.108.152   skyapi.onedrive.live.com
-
-# IntelliJ Pycharm 检测是注册url
-0.0.0.0           account.jetbrains.com
-192.168.0.253     slave.isoft
-192.168.0.252     hdp.isoft
-```
-
-## 更改默认shell
-
-zsh被称为终极shell，比ubuntu默认的bash要强大不少。根据[Installing ZSH][17]安装zsh
-
-```shell
-sudo apt-get install zsh
-# check if installed
-zsh --version
-# check default shell in system
-echo $SHELL
-
-# 下载 oh-my-zsh 项目来配置 zsh 会自动读取环境变量并且自动帮 zsh 进行设置
-wget https://github.com/robbyrussell/oh-my-zsh/raw/master/tools/install.sh -O - | sh
-
-# make zsh as your default shell
-chsh -s $(which zsh)
-```
-
-## thefuck
-
-thefuck 是自动纠正上一个命令的命令行工具，经常用命令行的同学怎么可以错过
-
-```shell
-sudo apt update
-sudo apt install python3-dev python3-pip
-sudo pip3 install thefuck
-
-# 修改 .zshrc 文件
-eval $(thefuck --alias fuck)
-source ~/.zshrc
-```
-
-## jq
-
-[jq][27]是是linux下的json格式化神器
-
-```shell
-# install
-sudo apt-get install jq
-# qiuck start
-echo '{"one": 1, "two": 2, "name": "zhongjiajie"}' | jq
-# 获取key
-echo '{"one": 1, "two": 2, "name": "zhongjiajie"}' | jq '.name'
-# 嵌套解析
-cat json_test.txt | jq '.location.city'
-# 内建函数
-  # 获取所有的key
-cat json_test.txt | jq 'keys'
-  # 判断某个可以是否存在
-cat json_test.txt | jq 'has("location")'
-```
-
-## pv
-
-复制时候显示完成百分比、传输速度、剩余时间、已用时间，用法和`cp`类似: `pv src_file > dest_file`，参照[如何使用 pv 命令监控 linux 命令的执行进度][30]
-
 ## pandoc
 
 格式转换工具`pandoc`,直接通过apt安装`sudo apt-get install pandoc`,将markdown转成HTML的例子如下`pandoc -o test.html test.md`
@@ -451,6 +551,11 @@ rdesktop [hostname]
 * [迅雷远程下载网页版][31]
 * [datagrip][32]
 * [dbeaver][33]
+* [rime-download][34]
+* [gnome-extensions][35]
+* [How to enable the Edit button in Shutter][36]
+* [Re-enable Shutter App Icon in Ubuntu 18.04 System Tray][37]
+* [gradle-instal][38]
 
 [0]: https://mirror.tuna.tsinghua.edu.cn/help/ubuntu/
 [1]: https://pinyin.sogou.com/linux/?r=pinyin
@@ -474,7 +579,7 @@ rdesktop [hostname]
 [19]: https://docs.docker.com/registry/recipes/mirror/#use-case-the-china-registry-mirror
 [20]: https://cr.console.aliyun.com/#/accelerator
 [21]: https://www.daocloud.io/mirror#accelerator-doc
-[22]: http://wps-community.org/download.html
+[22]: http://www.wps.cn/product/wpslinux/#
 [23]: https://github.com/houtianze/bypy
 [24]: https://github.com/GangZhuo/BaiduPCS
 [25]: https://github.com/Yufeikang/bcloud
@@ -486,3 +591,8 @@ rdesktop [hostname]
 [31]: http://yuancheng.xunlei.com/
 [32]: https://www.jetbrains.com/datagrip/
 [33]: https://dbeaver.io/download/
+[34]: https://rime.im/download/
+[35]: https://extensions.gnome.org/
+[36]: https://askubuntu.com/a/1029101
+[37]: http://tipsonubuntu.com/2018/05/25/re-enable-shutter-app-icon-ubuntu-18-04-system-tray/
+[38]: https://gradle.org/install/#with-a-package-manager

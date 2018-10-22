@@ -2,6 +2,15 @@
 
 ## namedtuple
 
+自 Python 2.6 开始,namedtuple 就加入到 Python 里,用以 **只有少数属性** 但是没有方法的对象
+
+```python
+import collections
+nt = collections.namedtuple('nt', ['attr1', 'attr2'])
+# 相当于定义了一个类,类名是 nt 他有属性 attr1 attr2
+# 可以通过 i = nt(val1, val2) 对类进行实例化, 然后 i.attr1 i.attr2 访问属性
+```
+
 元组(tuple)是 Python 中常见的数据类型之一，和列表(list)相似，不同的地方在于列表是可变数组，而tuple是一个不可变的数组，你不能改变元组中的值
 
 ```python
@@ -71,6 +80,51 @@ Traceback (most recent call last):
   File "<stdin>", line 1, in <module>
 AttributeError: can't set attribute
 ```
+
+## OrderedDict
+
+有序的字典表,会根据元素插入的先后顺序保持
+
+```python
+d = collections.OrderedDict()
+d['a'] = 'A'
+d['b'] = 'B'
+d['c'] = 'C'
+d['d'] = 'D'
+d['e'] = 'E'
+
+for k, v in d.items():
+  print(k, v)
+```
+
+### OrderedDict判断是否相等
+
+除了判断内容是否相等外,还要判断顺序是否相等
+
+```python
+# 有序字典判断是否相等
+d1 = collections.OrderedDict()
+d1['a'] = 'A'
+d1['b'] = 'B'
+
+d2 = collections.OrderedDict()
+d2['b'] = 'B'
+d2['a'] = 'A'
+
+print(d1 == d2)  # False
+
+# 普通字典判断是否相等
+d1 = {}
+d1['a'] = 'A'
+d1['b'] = 'B'
+
+d2 = {}
+d2['b'] = 'B'
+d2['a'] = 'A'
+print(d1 == d2)  # True
+```
+
+## 
 
 ## Ref
 

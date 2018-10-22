@@ -89,6 +89,12 @@ HDP supports two Hive clients: the Hive CLI and Beeline. The primary difference 
 
 recommends using HiveServer2 and a JDBC client (such as Beeline) as the **primary way** to access Hive. This approach uses SQL standard-based authorization or Ranger-based authorization. However, some users may wish to **access Hive data from other applications**, such as Pig. For these use cases, use the Hive CLI and storage-based authorization.
 
+## beeline部分设置
+
+### outputformat
+
+`beeline -u jdbc:hive2://host:10000/default --outputformat=[table/vertical/csv/tsv/dsv/csv2/tsv2]`可以设置相应的outputformat,详细输出例子见[beeline-outputformat][6]
+
 ## Ref
 
 * [SQLLine CLI][1]
@@ -96,9 +102,11 @@ recommends using HiveServer2 and a JDBC client (such as Beeline) as the **primar
 * [Replacing the Implementation of Hive CLI Using Beeline][3]
 * [Comparing Beeline to the Hive CLI][4]
 * [HiveServer2 Clients][5]
+* [beeline-outputformat][6]
 
 [1]: http://sqlline.sourceforge.net/
 [2]: http://sqlline.sourceforge.net/#manual
 [3]: https://cwiki.apache.org/confluence/display/Hive/Replacing+the+Implementation+of+Hive+CLI+Using+Beeline
 [4]: https://docs.hortonworks.com/HDPDocuments/HDP2/HDP-2.3.2/bk_dataintegration/content/beeline-vs-hive-cli.html
 [5]: https://cwiki.apache.org/confluence/display/Hive/HiveServer2+Clients
+[6]: https://cwiki.apache.org/confluence/display/Hive/HiveServer2+Clients#HiveServer2Clients-Separated-ValueOutputFormats

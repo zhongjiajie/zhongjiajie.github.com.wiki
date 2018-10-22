@@ -438,6 +438,18 @@ public class EnumDemo {
 * PreparedStatement: 准备执行sql的对象
 * ResultSet: 储存`Connection.PreparedStatement.executeQuery`运行的结果
 
+## Maven
+
+todo
+
+## Gradle
+
+### 将依赖下载到本地
+
+通过在`build.gradle`中增加一个tasks完成这个操作
+
+todo
+
 ## 相关提示
 
 * java idea经常提示`local variable "xxxx" is redundant`原因是生成了不必要的变量,可能是声明了返回结果的类型[Local variable is redundant java][6]
@@ -736,6 +748,7 @@ public class GetterSetterExample {
 * 自动生成beans对象的`getter`和`setter``右键 -> Generate -> ConStructor -> 选择全部的的beans明细属性`
 * idea提示 **Usage of API documented as @since 1.6+** [Intellij IDEA 出现“Usage of API documented as @since 1.6+”的解决办法][10]
 * idea有一个代码质量管理的开源平台,名为 sonar,可以通过idea的插件安装,需要同时安装*SonarLint*和*SonarQube*
+* 一个实例打开多个窗口[IntelliJ: Working on multiple projects][19]
 
 ## FAQ
 
@@ -765,6 +778,7 @@ public class GetterSetterExample {
 * [org.apache.commons.lang.StringUtils.leftPad][16]
 * [How can I pad a String in Java][17]
 * [PageHelper-使用方法][18]
+* [IntelliJ: Working on multiple projects][19]
 
 [1]: http://blog.csdn.net/bettarwang/article/details/41930949
 [2]: https://blog.csdn.net/ithomer/article/details/7669843
@@ -784,3 +798,4 @@ public class GetterSetterExample {
 [16]: https://commons.apache.org/proper/commons-lang/javadocs/api-2.6/org/apache/commons/lang/StringUtils.html#leftPad(java.lang.String,%20int)
 [17]: https://stackoverflow.com/questions/388461/how-can-i-pad-a-string-in-java
 [18]: https://github.com/pagehelper/Mybatis-PageHelper/blob/master/wikis/zh/HowToUse.md
+[19]: https://stackoverflow.com/a/14637761/7152658

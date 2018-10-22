@@ -4,13 +4,31 @@
 
 ### 配置相关
 
-* 避免`删除` `复制` `移动`命令的误操作
+#### 避免`删除` `复制` `移动`命令的误操作
 
 ```shell
 alias rm='rm -i'
 alias cp='cp -i'
 alias mv='mv -i'
 ```
+
+#### source global definitions
+
+```shell
+if [ -f /etc/bashrc ]; then
+    . /etc/bashrc
+fi
+```
+
+#### 设置环境变量
+
+* `PATH=$PATH:/path/to/bin`: 控制台中设置，不赞成这种方式，因为他只对当前的shell 起作用，换一个shell设置就无效了
+* 修改`/etc/profile`文件`export PATH="$PATH:/NEW_PATH"`如果你的计算机仅仅作为开发使用时推存使用这种方法，因为所有用户的shell都有权使用这个环境变量，可能会给系统带来安全性问题。这里是针对所有的用户的，所有的shell
+* 修改`~/.bashrc`文件`export PATH="$PATH:/NEW_PATH"`:可以把使用这些环境变量的权限控制到用户级别，这里是针对某一特定的用户，如果你需要给某个用户权限使用这些环境变量，你只需要修改其个人用户主目录下的 .bashrc文件就可以了
+
+#### 修改主机名
+
+* centos7: `hostnamectl status`查看主机名相关命令,`sudo hostnamectl --static set-hostname <host-name>`永久修改主机名,不需要重启,注销重新登录就能看到主机名变化了
 
 ### 链接
 
@@ -19,17 +37,17 @@ alias mv='mv -i'
 
 ### shell脚本的特殊参数
 
-| 符号 | 含义 |
-| ------ | ------ |
-| $0 | shell脚本名称 |
-| $1 | 第一个参数 |
-| $`n` | 第n个参数 |
-| $# | 脚本的参数个数 |
-| $* | 以一个单字符串显示所有向脚本传递的参数 |
-| $$ | 脚本运行的当前进程ID号 |
-| $! | 后台运行的最后一个进程的ID号 |
-| $@ | 与$*相同，但是使用时加引号，并在引号中返回每个参数 |
-| $? | 显示最后命令的退出状态。0表示没有错误，其他任何值表明有错误 |
+| 符号 | 含义                                                        |
+| ---- | ----------------------------------------------------------- |
+| $0   | shell脚本名称                                               |
+| $1   | 第一个参数                                                  |
+| $`n` | 第n个参数                                                   |
+| $#   | 脚本的参数个数                                              |
+| $*   | 以一个单字符串显示所有向脚本传递的参数                      |
+| $$   | 脚本运行的当前进程ID号                                      |
+| $!   | 后台运行的最后一个进程的ID号                                |
+| $@   | 与$*相同，但是使用时加引号，并在引号中返回每个参数          |
+| $?   | 显示最后命令的退出状态。0表示没有错误，其他任何值表明有错误 |
 
 ### if
 
@@ -47,6 +65,27 @@ shell 编程中使用到得if语句内常用的判断参数(如果是否的话,�
 * `-n` 非空串
 * `-e` 判断文件是否存在 `if [ -e filename ]`
 * `-d` 判断文件件是否存在 `if [ -d foldername ]`
+
+下面是`if elif else fi`的语法
+
+```shell
+if [ "$A" = "GS" ]; then
+  echo "yes"
+elif [ "$A" = "UC" ]; then
+  echo "no"
+else
+  echo  "your are wrong"
+fi
+```
+
+如果`if`中要有判断条件
+
+```shell
+# || &&
+if [ "$option" = "Y" ] || [ "$option" = "y" ]; then
+    echo "Entered $option"
+fi
+```
 
 ### case
 
@@ -73,13 +112,13 @@ esac
 * `case`后为取值，值后为关键字`in`，接下来是匹配的各种模式，每一模式最后必须以右括号结束
 * 其中模式支持正则表达式,正则的字符对应如下:
 
-| 字符 | 代表的意义 |
-| ------ | ------ |
-| * | 任意字串 |
-| ? | 任意字元 |
+| 字符  | 代表的意义              |
+| ----- | ----------------------- |
+| *     | 任意字串                |
+| ?     | 任意字元                |
 | [abc] | a, b, 或c三字元其中之一 |
-| [a-n] | 从a到n的任一字元 |
-| \| | 多重选择 |
+| [a-n] | 从a到n的任一字元        |
+| \|    | 多重选择                |
 
 ### 函数
 
@@ -140,6 +179,90 @@ shell中的 `&&` `||` `[]` `{}` `()`
 * `()`: `(command1;command2;command3....)` 如果希望把几个命令合在一起作为`整体`执行，shell提供了两种方法。既可以在当前shell也可以在子shell中执行一组命令。一条命令需要独占一个物理行，如果需要将多条命令放在同一行，命令之间使用命令分隔符`;`分隔。执行的效果等同于多个独立的命令单独执行的效果。eg: `ls dir &> /dev/null || (cd /home; ls -lh; echo "success")`
 
 * `{}`: `{ command1;command2;command3… }` 命令将在子shell而不是当前shell中作为一个整体被执行，只有在{}中所有命令的输出作为一个整体被重定向时
+
+### 获取命令行参数
+
+[How do I parse command line arguments in Bash][13]
+
+```shell
+# 最简单的方式
+while getopts "h?vf:" opt; do
+    case "$opt" in
+    h|\?)
+        show_help
+        exit 0
+        ;;
+    v)  verbose=1
+        ;;
+    f)  output_file=$OPTARG
+        ;;
+    esac
+done
+
+# 可以自定义的获取数量方式
+case $key in
+    -e|--extension)
+    EXTENSION="$2"
+    shift # past argument
+    shift # past value
+    ;;
+    -s|--searchpath)
+    SEARCHPATH="$2"
+    shift # past argument
+    shift # past value
+    ;;
+    -l|--lib)
+    LIBPATH="$2"
+    shift # past argument
+    shift # past value
+    ;;
+    --default)
+    DEFAULT=YES
+    shift # past argument
+    ;;
+    *)    # unknown option
+    POSITIONAL+=("$1") # save it in an array for later
+    shift # past argument
+    ;;
+esac
+done
+```
+
+### 字符串
+
+#### 判断a字符串是不是b字符串的子串
+
+```shell
+# 最简单写法,但是不一定判断成功
+string='My long string'
+if [[ $string = *"My long"* ]]; then
+  echo "It's there!"
+fi
+
+# 比较法杂的写法,但是可以保证在各个平台中运行
+string='echo "My string"'
+for reqsubstr in 'o "M' 'alt' 'str';do
+  if [ -z "${string##*$reqsubstr*}" ] ;then
+      echo "String '$string' contain substring: '$reqsubstr'."
+    else
+      echo "String '$string' don't contain substring: '$reqsubstr'."
+    fi
+  done
+```
+
+### 列表
+
+```shell
+# 最简单的列表
+for i in 1 2 3; do
+    echo "$i"
+done
+# 变量方式
+listVar="1 2 3"
+for i in $listVar; do
+    echo "$i"
+done
+```
 
 ## 文件相关
 
@@ -317,6 +440,12 @@ tar -zxvf tarball.tar path/to/untar/package
 * `-x`: 对 tar 命令执行解压操作
 * `-f`: 指定解压缩的文件名
 
+#### tar.xz
+
+```shell
+tar xvJf <filename>.tar.xz
+```
+
 ## rar 包
 
 ```shell
@@ -431,7 +560,15 @@ sudo shutdown now
 
 ## 安装相关
 
-* 安装AppImage文件
+### 安装tar.gz程序
+
+* 解压文件: `tar -zxvf filename.tar.gz`或者到指定的目录中`tar -zxvf filename.tar.gz -C /path/to/folder`
+* 进入目录执行配置命令: `./configure`或者指定安装路径`./configure --prefix=/path/to`
+* 进行软件编译: `make`
+* 完成安装: `make install`
+* 清除安装临时文件: `make clean`
+
+### 安装AppImage文件
 
 关于AppImage文件
 > AppImages can be downloaded and run without installation or the need for root rights.
@@ -443,11 +580,11 @@ chmod a+x exampleName.AppImage
 ./exampleName.AppImage
 ```
 
-* 安装deb软件包
+### 安装deb软件包
   * 双击运行
   * `sudo dpkg -i package-name.deb`
 
-* 卸载软件
+### 卸载软件
   * 如果是从Ubuntu Software Center安装的，进入center，找到那个软件，很明显会有`remove`的按钮
   * 如果是**tar**、**gz**、**zip**之类解压就能用，免安装的，直接删除
   * 如果是自己下载的deb包安装，或者通过`apt-get install`安装、或者通过添加ppa安装，使用`sudo apt-get autoremove software-name`来卸载，为了一次卸干净，可以再加上一个参数`sudo apt-get autoremove --purge software-name`
@@ -687,6 +824,7 @@ grep 'pattern1\|pattern2' jvm.log
 * [Automate ssh-keygen -t rsa so it does not ask for a passphrase][10]
 * [how to count all the lines of code in a directory recursively][11]
 * [How do I run .sh files][12]
+* [How do I parse command line arguments in Bash][13]
 
 [1]: http://blog.csdn.net/mvpboss1004/article/details/55803557
 [2]: http://baijiahao.baidu.com/s?id=1567846043585095&wfr=spider&for=pc
@@ -700,3 +838,4 @@ grep 'pattern1\|pattern2' jvm.log
 [10]: https://stackoverflow.com/a/14946700/7152658
 [11]: https://stackoverflow.com/a/1358573/7152658
 [12]: https://askubuntu.com/a/38670
+[13]: https://stackoverflow.com/a/14203146/7152658

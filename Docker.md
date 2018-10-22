@@ -2,9 +2,9 @@
 
 ## 相关书籍
 
-* [Docker — 从入门到实践][3]： [[Docker从入门到实践]]
+* [Docker — 从入门到实践][3]： 读书笔记: [[Docker从入门到实践]]
 
-## docker 相关基础
+## docker相关基础
 
 ### 配置
 
@@ -32,6 +32,10 @@ services:
     image: postgres
 ```
 
+### run
+
+* 增加hosts到`/etc/hosts`文件中`docker run --add-host parameter`,如果使用docker-compose用的时`extra_hosts`关键字[How to update /etc/hosts file in Docker image during “docker build”][15]
+
 ### 基本命令
 
 * [[/img/docker-basic-command.png|docker-basic-command]]
@@ -54,6 +58,10 @@ services:
 * [docker-compose v2 + external container](https://stackoverflow.com/questions/39067295/docker-compose-external-container)
 * docker 显示容器的IP `docker inspect -f '{{range .NetworkSettings.Networks}}{{.IPAddress}}{{end}}' container_name_or_id` 参见[how to get a docker containers ip address from the host](https://stackoverflow.com/questions/17157721/how-to-get-a-docker-containers-ip-address-from-the-host)
 
+## dockerfile
+
+
+
 ## example
 
 * [MySQL Docker Containers: Understanding the basics][8]： 通过一步步部署mysql的例子说明了docker是怎么运行的，链接一个已经存在的container
@@ -67,11 +75,18 @@ services:
 * [docker Hub Automated Build with specify tag][10]
 * rename images or change name `docker tag src_img:latest myname/dest_img:latest` or `docker tag d583c3ac45fd myname/dest_img:latest` and `docker rmi src_img`,参照[Docker how to change repository name or rename image][11]
 * docker build如果上一次运行成功,下次再运行会直接使用cache,`docker build --no-cache`可以指定不使用cache,[How to force docker for clean build of an image][12]
+* docker默认的registry地址`https://index.docker.io/v1/`,可以通过`docker info | grep -i registry`得到docker中所有的信息.如果国内镜像仓库中部分镜像没有更新(例如自己编译的镜像没有及时更新),`docker pull registry.hub.docker.com/library/busybox`
 
 ## Tips
 
 * 当遇到部分 `Dockerfile` 没有办法没有正确写出来的时候，可以去 github 搜索一下 `base images + pkg_to_install`
 * 当遇到本地 `docker build` 过慢时，可以将 Dockerfile 放到 github 上，然后在 docker hub 上设置对应 `automated-build` 当提交到 github master上后就会自动 build
+* 如果从国内镜像中pull镜像失败,可以直接去dockerhub官网拉取`docker pull registry.hub.docker.com/zhongjiajie/docker-airflow`
+* centos7安装docker之后可能出现不能打开端口的情况,根据[configure Centos7 firewallD to allow docker containers free access to the host's network ports][16]
+  * `firewall-cmd --permanent --zone=trusted --change-interface=docker0`
+  * `firewall-cmd --permanent --zone=trusted --add-port=4243/tcp`
+  * `firewall-cmd --reload`
+  * `systemctl restart docker.service`
 
 ## Ref
 
@@ -89,6 +104,8 @@ services:
 * [How to force docker for clean build of an image][12]
 * [How to restart a single container with docker-compose][13]
 * [官网启动顺序][14]
+* [How to update /etc/hosts file in Docker image during “docker build”][15]
+* [configure Centos7 firewallD to allow docker containers free access to the host's network ports][16]
 
 [1]: https://stackoverflow.com/questions/27273412/cannot-install-packages-inside-docker-ubuntu-image
 [2]: https://docs.docker.com/engine/installation/linux/linux-postinstall/
@@ -104,3 +121,5 @@ services:
 [12]: https://stackoverflow.com/questions/35594987/how-to-force-docker-for-clean-build-of-an-image
 [13]: https://stackoverflow.com/a/31485685/7152658
 [14]: https://docs.docker.com/compose/startup-order/
+[15]: https://stackoverflow.com/a/38306666
+[16]: https://unix.stackexchange.com/a/225845

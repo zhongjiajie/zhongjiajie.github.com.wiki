@@ -13,6 +13,7 @@
 * make git print chinese: `git config --global core.quotepath false`
 * change git default editor: `git config --global core.editor vim`, ubuntu默认的editor是nano所以git merge 或者 git rebase 会跳转到nano中编辑
 * `git config credential.helper store`: 保存需要输入账户密码的链接,例如以https的方式链接的,设置了credential.helper store之后只要再输入一次账户密码就会记住了
+* `git config --global core.editor "vim"`: 更改git默认的编译器
 
 ### commit
 
@@ -59,6 +60,7 @@
 * `git clone -b mybranch --single-branch git://sub.domain.com/repo.git`: [Clone only one branch][13]
 * `git clone https://username:password@github.com/username/repository.git`: [git clone with username and password][14]
 * 只想获取最后一次commit的内容[Using git to get just the latest revision][23]`git clone --depth=1 <remote_repo_url>`
+* 使用https/http方式且配置上用户名和密码的clone,遇到特殊符号会报错,因为这种方式是用url的方式链接的,需要对特殊符号进行url编码,编码之后便不会报错,详见[Escape @ character in git proxy password][28]
 
 ### fetch pull
 
@@ -124,6 +126,18 @@ Git 使用两种主要类型的标签：
 * 删除远端的tag: `git push --delete origin <tagName>`
 * 删除类似的tag,如`2.0.0-*`样式的tag: `git tag --list '2.0.0-*' | xargs -I % echo "git tag -d %; git push --delete origin %" | sh`
 * checkout检出标签: 在 Git 中你并不能真的checkout一个标签,因为它们并不能像分支一样来回移动,可以使用`git checkout -b <branchname> <tagname>` 在特定的标签上创建一个新分支
+
+## clean
+
+清除某些内容
+
+-f - force
+-d - directories too
+-x - remove ignored files too ( don't use this if you don't want to remove ignored files)
+
+* `git clean -n`: 查看有什么内容会删除但是不会进行实际的删除操作
+* `git clean -fdx`: 强行删除untracked的文件及文件夹,包括ignore的文件/文件夹
+* `git clean -fdxi`: 与上面类似但是进入交互性命令行进行删除
 
 ## .gitignore
 
@@ -192,6 +206,7 @@ Git 使用两种主要类型的标签：
 * [See what's in a stash without applying it][25]
 * [How to change remote origin from Git][26]
 * [Find out which remote branch a local branch is tracking][27]
+* [Escape @ character in git proxy password][28]
 
 [1]: http://blog.csdn.net/u013068377/article/details/52168434
 [2]: https://stackoverflow.com/questions/1186535/how-to-modify-a-specified-commit-in-git
@@ -220,3 +235,4 @@ Git 使用两种主要类型的标签：
 [25]: https://stackoverflow.com/a/10726185/7152658
 [26]: https://stackoverflow.com/a/16330439/7152658
 [27]: https://stackoverflow.com/a/12538667
+[28]: https://stackoverflow.com/a/6172831/7152658
