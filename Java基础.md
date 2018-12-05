@@ -131,6 +131,7 @@ public class Test {
 * map通过get获取key对应的value时,想要key不存在就返回默认的值`map.getOrDefault(key, defaultValues)`[oracle javase map getOrDefault][15]
 * map保持插入时的顺序: 使用`LinkedHashMap`而非`HashMap`,另一个可以实现一定排序的类是`TreeMap`但是他是通过`Comparator以及natural Comparable`的内在关系来维持元素的排序的
   * Since it doesn't have to keep the elements sorted, LinkedHashMap should be faster for most cases;  TreeMap has O(log n) performance for containsKey, get, put, and remove, according to the Javadocs, while LinkedHashMap is O(1) for each.
+* 从旧map中复制值生成一个新的map`myobjectListB = new HashMap<Integer,myObject>(myobjectListA);`
 
 #### Set类
 
@@ -421,6 +422,21 @@ public class EnumDemo {
 * 如果函数返回值是一个新建对象的时候,要用`new`关键字声明一个对象`return new int[] {1,2,3};`
 * 如果像`leetcode`那样在`if`条件中有函数的返回值的话,for循环结束后再返回一个null值
 
+### 为java的函数设置默认值
+
+* [is it possible to declare default argument in java in string](https://stackoverflow.com/a/23093356/7152658)
+
+可以通过`overload`的方式限制参数的个数,从而实现默认值
+
+```java
+public void test() {
+    test("exampleText");
+}
+public void test(String name) {
+    // what actully do here
+}
+```
+
 ## java bean
 
 * 什么是JavaBean[What is a JavaBean exactly][8]
@@ -438,17 +454,68 @@ public class EnumDemo {
 * PreparedStatement: 准备执行sql的对象
 * ResultSet: 储存`Connection.PreparedStatement.executeQuery`运行的结果
 
+## 日志
+
+主要使用的日志框架有`Log4j`,`LogBack￼`,`Log4j2`等,但是根据<阿里巴巴Java开发手册>有一条强制的规范,就是*不应该直接使用日志系统(Log4j LogBack)的API,而应该使用日志框架SLF4J中的API,使用门面模式的日志框架,有利于日志的统一处理*
+
+日志门面，是门面模式的一个典型的应用.门面模式（Facade Pattern），也称之为外观模式，其核心为：外部与一个子系统的通信必须通过一个统一的外观对象进行，使得子系统更易于使用.有一句计算机的说法是*计算机科学领域的任何问题都可以通过增加一个间接的中间层来解决。而门面模式就是对于这句话的典型实践*.几种日志框架都有自己单独的API，要使用对应的框架就要使用其对应的API，这就大大的增加应用程序代码对于日志框架的耦合性.日志门面的一个比较重要的好处——解耦.
+
+### SLF4J￼
+
+Java简易日志门面（Simple Logging Facade for Java，缩写SLF4J），是一套包装Logging 框架的界面程式，以外观模式实现。可以在软件部署的时候决定要使用的 Logging 框架，目前主要支援的有Java Logging API、Log4j及logback等框架。SLF4J其实只是一个门面服务而已，他并不是真正的日志框架，真正的日志的输出相关的实现还是要依赖Log4j、logback等日志框架的。
+
+SLF4J与log4j的对比:
+
+* Log4j 提供 TRACE, DEBUG, INFO, WARN, ERROR 及 FATAL 六种纪录等级，但是 SLF4J 认为 ERROR 与 FATAL 并没有实质上的差别，所以拿掉了 FATAL 等级，只剩下其他五种。
+* 大部分人在程序里面会去写logger.error(exception),其实这个时候Log4j会去把这个exception tostring。真正的写法应该是logger(message.exception);而SLF4J就不会使得程序员犯这个错误。
+* Log4j间接的在鼓励程序员使用string相加的写法（这种写法是有性能问题的），而SLF4J就不会有这个问题 ,你可以使用logger.error(“{} is+serviceid”,serviceid);
+* 使用SLF4J可以方便的使用其提供的各种集体的实现的jar。（类似commons-logger）.从commons–logger和Log4j merge非常方便，SLF4J也提供了一个swing的tools来帮助大家完成这个merge。
+
 ## Maven
 
 todo
 
 ## Gradle
 
+### 依赖版本添加变量
+
+注意`ext`要定义在`dependencies`里面,compile中使用到变量的地方要加双引号
+
+```gradle
+dependencies {
+    ext {
+        // have to use double quotes in variable field
+        // junit
+        junitVersion = '4.12'
+        // hive udf
+        hiveExecVersion = '2.3.4'
+        calciteCoreVersion = '1.10.0'
+        pentahoVersion = '5.1.5-jhyde'
+    }
+    // junit
+    testCompile group: 'junit', name: 'junit', version: "$junitVersion"
+    // hive udf
+    compile group: 'org.apache.hive', name: 'hive-exec', version: "$hiveExecVersion"
+    compile group: 'org.pentaho', name: 'pentaho-aggdesigner', version: "$pentahoVersion"
+    compile group: 'org.apache.calcite', name: 'calcite-core', version: "$calciteCoreVersion"
+}
+```
+
 ### 将依赖下载到本地
 
 通过在`build.gradle`中增加一个tasks完成这个操作
 
-todo
+```gradle
+
+```
+
+### 设置编译的编码
+
+```gradle
+tasks.withType(JavaCompile) {
+    options.encoding  = 'UTF-8'
+}
+```
 
 ## 相关提示
 
@@ -749,6 +816,7 @@ public class GetterSetterExample {
 * idea提示 **Usage of API documented as @since 1.6+** [Intellij IDEA 出现“Usage of API documented as @since 1.6+”的解决办法][10]
 * idea有一个代码质量管理的开源平台,名为 sonar,可以通过idea的插件安装,需要同时安装*SonarLint*和*SonarQube*
 * 一个实例打开多个窗口[IntelliJ: Working on multiple projects][19]
+* `ctrl + shift + t`->`Create New Test`->`choose member to test`->`chick ok`.或者用`Navigate`->`test`->`Create New Test`
 
 ## FAQ
 

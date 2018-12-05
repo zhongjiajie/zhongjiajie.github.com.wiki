@@ -112,6 +112,7 @@ LOAD DATA [LOW_PRIORITY | CONCURRENT] [LOCAL] INFILE 'file_name'
   * 如果sql语句执行出错，事务因执行出错回滚，则last_insert_id()的值不会恢复到事务执行前的那个值
 * order by rand(): You cannot use a column with RAND() values in an ORDER BY clause, because ORDER BY would evaluate the column multiple times.
 * 日期加减相应的值: `date(date_add("date_time", INTERVAL -1 DAY))`
+* select正则字段,mysql 8.0之前不支持,如果8.0之前需要使用可以通过`length`及`location`方法合并使用`select CAST(RIGHT(url, LENGTH(url) - 3 - LOCATE('&id=', url)) from table_name`
 
 ## 索引
 
@@ -209,6 +210,15 @@ sh -c 'exec mysqldump test -uroot -p"$MYSQL_ROOT_PASSWORD"' \
 select exists(select 1 from table_name where ...)
 ```
 
+* 记录不存在insert存在update
+
+```sql
+# 指定插入的值
+insert into table_name (a,b,c) values (1,2,3) on duplicate key update c=c+1;
+# 从表中选择插入的值
+insert into table_name (a,b,c) select a,b,c from table_name_1 on duplicate key update c=c+1;
+```
+
 ### alter
 
 ```sql
@@ -248,6 +258,43 @@ alter table tablename add id int unsigned not null auto_increment primary key;
 alter table tablename change old_column new_column int not null;
 -- 删除普通字段
 alter table tablename drop column;
+```
+
+### update
+
+```sql
+# 更新单个字段
+update table_name set col = val where col1 = 123
+# 更新多个字段
+update table_name set col1 = val1, col2 = val2 where col3 = 123;
+# 多表联合更新
+update table_name_1 t1, table_name_2 t2
+set t1.col = t1.col + t2.col
+where t1.col1 = '2017-09-20'
+   and t2.col1='2017-09-19'
+   and t1.uid = t2.uid;
+
+update table_name_1 t1
+inner join table_name_2 t2
+  on t1.uid = t2.uid
+set t1.col = t1.col + t2.col
+where t1.col1 = '2017-09-20'
+   and t2.col1='2017-09-19';
+```
+
+### replace
+
+一个表建立了唯一索引,当我们再向这个表中使用已经存在的键值insert一条记录，那将会抛出一个主键冲突的错误。如果想要用新记录的值来覆盖原来的记录值。方法一是使用`delete`语句删除原先的记录，然后再使用insert新的记录。方法二是使用`replace`语句。
+
+使用`replace`插入一条记录时，如果不重复，replace就和insert的功能一样，如果有重复记录，REPLACE就使用新记录的值来替换原来的记录值。使用REPLACE的最大好处就是可以将delete和insert合二为一，形成一个原子操作。这样就可以不必考虑在同时使用DELETE和INSERT时添加事务等复杂操作了。
+
+**注意:**在使用REPLACE时，表中必须有唯一索引，而且这个索引所在的字段不能允许空值，否则REPLACE就和INSERT完全一样的
+
+```sql
+# 单条记录
+replace into users (id,name,age) values(123, '赵本山', 50);
+# 多条记录
+replace into users(id, name, age) values(123, '赵本山', 50), (134,'mary',15);
 ```
 
 ## 程序出现了复杂sql

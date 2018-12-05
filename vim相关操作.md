@@ -80,6 +80,30 @@ e     → 到下一个单词的结尾
 :set ruler
 ```
 
+## 替换
+
+替换(Substitute)`:substitute`,调用格式如下:`:[range] s/search/replace/[flags] [count]`
+
+* 默认情况下值替换当前行匹配中的内容,想要替换全部内容要使用`g(global)`命令`:%s/from/to/g`
+* 标记（flags）包括：
+  * `p（print）`,是要求打印所做的改动
+  * `c（confirm）`，是要求在做出改动以前先询问
+    * `y Yes`： 执行这个替换
+    * `n No`： 取消这个替换
+    * `a All`： 执行所有替换而不要再询问
+    * `q Quit`： 退出而不做任何改动
+    * `l Last`： 替换完当前匹配点后退出
+    * `CTRL-E`: 向上翻滚一行
+    * `CTRL-Y`: 向下翻滚一行
+  * `i（ignorecase）`，是不区分大小写
+* 替换范围
+  * `:1,$`: 全部,eg:`:1,$s/idiots/manages/g`
+  * `:.,$`: 当前行到文件尾
+  * `:.,.+8`: 当前行后续9行
+  * `:5,15`: 指定行数替换
+  * `:s/helo/hello/g4`: 当前行在内的以下4个替换单元替换
+* `:%s/Kang\|Kodos/alien/gc`: 多项替换Kang和Kodos
+
 ## 各主题相关
 
 ### 查找相关

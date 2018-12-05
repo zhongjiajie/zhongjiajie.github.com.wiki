@@ -36,8 +36,8 @@
 
 | 参数 | 含义 |
 | ------ | ------ |
-| VERB | 适当的 HTTP 方法 或 谓词 : GET`、 `POST`、 `PUT`、 `HEAD 或者 `DELETE` |
-| PROTOCOL | http 或者 https`（如果你在 Elasticsearch 前面有一个 `https 代理） |
+| VERB | 适当的 HTTP 方法 或 谓词 : `GET`、 `POST`、 `PUT`、 `HEAD` 或者 `DELETE` |
+| PROTOCOL | `http` 或者 `https`（如果你在 Elasticsearch 前面有一个 `https` 代理） |
 | HOST | Elasticsearch 集群中任意节点的主机名，或者用 localhost 代表本地机器上的节点 |
 | PORT | 运行 Elasticsearch HTTP 服务的端口号，默认是 9200 |
 | PATH | API 的终端路径（例如 _count 将返回集群中文档数量）。Path 可能包含多个组件，例如：_cluster/stats 和 _nodes/stats/jvm |
@@ -672,6 +672,11 @@ tag: `检索的概念` `分布式系统原理` `Query DSL` `集群内的原理` 
     }
   }
   ```
+
+## ES VS Mongodb
+
+* [mongoDB vs. elasticsearch query/aggregation performance comparison](https://stackoverflow.com/a/52968263)
+* [elasticsearch v.s. MongoDB for filtering application [closed]](https://stackoverflow.com/a/12733419)
 
 ## Ref
 

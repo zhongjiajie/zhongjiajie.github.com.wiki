@@ -31,15 +31,21 @@
 * [airflow][4]: Airflow is a platform to programmatically author, schedule and monitor workflows.
 * [sentry][5]: Open-source error tracking that helps developers monitor and fix crashes in real time
 
+## Excel公式
+
+[excel-values pecentage][6]: `COUNTIF($B$2:$B$16,D2)/COUNTA($B$2:$B$16)`
+
 ## Ref
 
 * [travis-ci][2]
 * [codecov][3]
 * [airlfow][4]
 * [sentry][5]
+* [excel-values pecentage][6]
 
 [1]: https://meta.stackexchange.com/questions/45597/how-can-i-link-to-a-specific-answer
 [2]: https://travis-ci.org/
 [3]: https://codecov.io/
 [4]: https://airflow.apache.org/
 [5]: https://sentry.io/welcome/
+[6]: https://www.extendoffice.com/zh-TW/documents/excel/2539-excel-countif-percentage.html

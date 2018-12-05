@@ -28,7 +28,7 @@ fi
 
 #### 修改主机名
 
-* centos7: `hostnamectl status`查看主机名相关命令,`sudo hostnamectl --static set-hostname <host-name>`永久修改主机名,不需要重启,注销重新登录就能看到主机名变化了
+* centos7 or ubuntu: `hostnamectl status`查看主机名相关命令,`sudo hostnamectl --static set-hostname <host-name>`永久修改主机名,不需要重启,注销重新登录就能看到主机名变化了
 
 ### 链接
 
@@ -230,6 +230,27 @@ done
 
 ### 字符串
 
+### [获得字符串长度](https://stackoverflow.com/a/46592486/7152658)
+
+```shell
+# 在本地完成 不依赖于expr
+echo ${#Str}  # s='abcd'; echo ${#s}
+# 与 echo ${#Str} 等价 且在大部分平台能运行
+echo -n $Str | wc -m
+# 通过表达式方式完成
+expr length $Str
+```
+
+### 字符串切割
+
+`{string:position:length}`
+
+```shell
+str="abcdefghijklm"
+echo "${str:0:5}"
+# abcde
+```
+
 #### 判断a字符串是不是b字符串的子串
 
 ```shell
@@ -428,25 +449,129 @@ Categories=Pycharm;
 
 ## 解压压缩
 
+* [What's the difference between .tar.gz and .gz, or .tar.7z and .7z][14]: windows里面归档（多个文件合成一个文件）和压缩是一起的，但是linux里面归档和压缩是分开的，tar只负责归档，gzip只负责压缩，所以要实现归档也压缩，就要先 tar 再 gzip，所以最后的文件是`.tar.gz`
+* 压缩比率排名`tar.bz2>tar.gz>zip>tar`,压缩率越高，压缩以及解压的时间也就越长
+
 ### tar包
 
+tar是linux中最常用的解压缩命令。`tar`命令可用于处理后缀名为`tar`，`tar.gz`，`tgz`，`tar.Z`，`tar.bz2`的文件.这些包的特点是都是以`tar`归档,但是创建压缩文件的方式不一样
+
 ```shell
-# 解压 tar 包
-tar -zxvf tarball.tar path/to/untar/package
+# tar所有的解压或者压缩带的f参数需要放在最后，因为它指定了压缩包名字，否则会出现解压或压缩失败
+
+# 在当前目录解压tar tar.gz
+tar -zxvf [tarball.tar.gz|tarball.tar]
+tar -Jxvf <filename>.tar.xz            # 解压tar.xz文件 其他的option和教程一样
+# 解压 tar 包 到指定目录
+tar -zxvf [tarball.tar.gz|tarball.tar] -C path/to/untar/package
+# 解压包中指定的文件
+tar -xvf test.tar.gz log/1.log         # 解压 test.tar.gz 文件中的
+tar -xvf test.tar.gz log/1.log -C test # 将1.log解压到test目录
+# 解压时不覆盖原文件
+tar -xkvf test.tar.gz                  # k不覆盖原文件
+
+# 归档tar包，不压缩
+# 这种方式不会进行压缩，仅做了归档，因此速度极快，同时占用空间也较大
+tar -cvf test.tar test1.log test2.log #归档多个文件
+tar -cvf test.tar test/* 　           #归档test目录下所有文件
+tar -cvf test.tar *.log 　            #归档所有以.log结尾的文件
+# 归档并压缩为tar.gz或tar.bz2
+tar -zcvf test.tar.gz file1 file2     #打包，并以gzip压缩
+tar -jcvf test.tar.bz2 file1 file2    #打包，并以bzip2压缩
+# 打包后删除源文件
+tar -zcvf test.tar.gz test.log --remove-files
+# 打包除指定目录或文件以外的文件  --exclude选项，支持通配符和正则表达式
+tar -zcvf test.tar.gz --exclude=test/*.log test/* #打包test目录下所有文件，排除以.log结尾的文件
+
+# 更新tar中的文件
+# 向压缩包中更新文件
+tar -tf test.tar --add-file=test      #只针对tar包
+# 向tar包中增加文件
+tar -rf test.tar testfile             #在test.tar包中增加文件，只针对tar包
+# 删除压缩包中的文件
+tar --delete -f test.tar test1        #从test.tar中删除test1文件
+
+# 查看压缩包中的文件
+tar -tvf test.tar                     #可查看test包中有哪些文件
 ```
 
 相关的 option:
 
-* `-x`: 对 tar 命令执行解压操作
-* `-f`: 指定解压缩的文件名
+* `-z, --gzip, --gunzip, --ungzip`: filter the archive through gzip
+* `-j, --bzip2`: filter the archive through bzip2
+* `-J, --xz`: filter the archive through xz
+* `-x, --extract, --get`: extract files from an archive
+* `-c, --create`: create a new archive
+* `-f`: use archive file or device ARCHIVE, 指定解压缩的文件名
+* `-v`: verbosely list files processed, 显示操作过程
+* `-C, --directory=DIR`: change to directory DIR
+* `-k, --keep-old-files`: don't replace existing files when extracting,treat them as errors
+* `-t, --list`: list the contents of an archive
+* `-r, --append`: append files to the end of an archive
+* `--remove-files`: remove files after adding them to the archive
+* `--add-file=FILE`: add given FILE to the archive (useful if its name starts with a dash)
+* `--delete`: delete from the archive (not on mag tapes!)
+* `--strip-components=NUMBER`: strip NUMBER leading components from file names on extraction,如果只想要压缩包的文件，可以去掉目录结构,但是一般不常用
 
-#### tar.xz
+### zip/unzip
+
+zip和unzip命令主要用于处理zip包
 
 ```shell
-tar xvJf <filename>.tar.xz
+# 解压
+unzip -l test.zip         # 可以看到压缩包中的文件名，日期等信息
+unzip -v test.zip         # 查看更多信息，例如crc校验信息等
+# 解压到指定目录
+unzip -o test.zip -d dir  # 将test.zip解压到dir目录 并覆盖原来存在的文件
+# 解压压缩包中的指定文件
+unzip -o test.zip "1.log" -d dir   # 解压包中的1.log文件到dir目录
+unzip -o tet.zip "*.log" -d dir    # 解压包中所有的log文件
+# 解压jar包
+unzip -o java.jar -d dir  # 解压jar包到指定目录
+
+# 压缩文件
+zip -r test.zip test/     # 打包test目录下的文件
+zip -rj test.zip test/    # 打包test目录下文件，且压缩包不带test目录
+# 指定压缩率打包文件
+zip -r8 test.zip test/*   # 数值（1-9）越大，压缩率越高，耗时越长
+
+# 向压缩包中增加或更新文件
+zip -u test.zip test2     # 向test.zip 包中增加test2文件
+# 删除压缩包的特定文件
+zip -d test.zip test      # 删除test.zip包中的test文件
+
+# 压缩时加密
+zip -r test.zip test1 test -P 66666 # 使用密码66666加密
 ```
 
-## rar 包
+相关的option:
+
+* `-r`: recurse into directories
+* `-j`: junk (`don't record`) directory names
+* `-o`: overwrite files WITHOUT prompting
+
+### gzip
+
+```shell
+# 解压
+gzip -dv test.gz
+ungzip < zipfile.gz > outputfile  # 更加通用的方法 Pass the file to gunzip as stdin
+# Use zcat (or, on older systems, gzcat)
+zcat file.gz > file
+
+# 压缩 gzip对文本的压缩率约有60%~70%
+gzip -k ./*          # 当前目录下所有文件进行压缩，每个文件一个gz包
+gzip -rkv ./*        # 递归压缩
+```
+
+相关options:
+
+* `-k, --keep`: keep (don't delete) input files, after version 1.6
+* `-d, --decompress`: decompress
+* `-r, --recursive`: operate recursively on directories
+* `-v, --verbose`: verbose mode
+
+### rar 包
 
 ```shell
 # 解压 rar 包
@@ -454,6 +579,13 @@ unrar e file_name.rar   # 直接解压文件到当前文件夹
 unrar x file_name.rar   # 解压文件夹保持原本的目录结构
 unrar x file_name.rar /path/to/extract  # 保持原本的目录结构并解压到/path/to/extract目录
 ```
+
+相关的option:
+
+* `e`: Extract files without archived paths
+* `x`: Extract files with full path
+* `v[t[a],b]`: Verbosely list archive contents [technical[all],bare]
+* `p`: Print file to stdout
 
 ## 远程
 
@@ -490,6 +622,7 @@ ssh user@ip -p port    # ssh root@127.0.0.1 -p 23
 ## 查看相关
 
 * `du -h --max-depth=1`： 查看文件夹的大小，--max-depth选项是文件树的深度
+* `du -h <folder_name>`: 查看文件夹大小
 * `tail -f filename.log`： 追踪filename.log日志文件的生成
 * 查看内存用量
   * 单独查看内存使用情况的命令：free -m
@@ -839,3 +972,4 @@ grep 'pattern1\|pattern2' jvm.log
 [11]: https://stackoverflow.com/a/1358573/7152658
 [12]: https://askubuntu.com/a/38670
 [13]: https://stackoverflow.com/a/14203146/7152658
+[14]:https://askubuntu.com/questions/122141/whats-the-difference-between-tar-gz-and-gz-or-tar-7z-and-7z

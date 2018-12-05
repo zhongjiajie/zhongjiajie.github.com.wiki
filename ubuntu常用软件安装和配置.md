@@ -253,7 +253,7 @@ tmux kill-session -t <session_name>
 
 ## jq
 
-[jq][27]是是linux下的json格式化神器
+[jq][27]是是linux下的json格式化神器,如果有安装python的情况下也可以使用`json.tool`完成.`echo '{"one": 1, "two": 2}' | python -m json.tool`
 
 ```shell
 # install
@@ -456,6 +456,10 @@ fcitx-config-gtk3
 ### WPS
 
 先在[WPS-社区][22]下载对应的安装包,到对应的下载目录安装`sudo dpkg -i wps-office_10.1.0.5672_a21_amd64.deb`,如果此时安装出错要用`sudo apt-get install -f`.安装成功打开回提示部分字体缺失,可以到`https://pan.baidu.com/s/1eS6xIzo`下载字体,解压字体并`sudo mv wps_symbol_fonts /usr/share/fonts`移动到对应的文件夹.运行命令生成字体索引信息`sudo mkfontscale;sudo mkfontdir`更新字体缓存`sudo fc-cache`
+
+### FBReader
+
+轻量级的阅读器,支持多种电子书籍格式,直接在应用中心下载
 
 ### 钉钉
 

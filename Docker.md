@@ -36,6 +36,30 @@ services:
 
 * 增加hosts到`/etc/hosts`文件中`docker run --add-host parameter`,如果使用docker-compose用的时`extra_hosts`关键字[How to update /etc/hosts file in Docker image during “docker build”][15]
 
+### cp
+
+Copy files/folders between a container and the local filesystem.
+
+* `docker cp src container:dest`: 从宿主机复制文件/文件夹到docker容器
+* `docker cp container:src dest`: 从docker容器复制文件/文件夹到宿主机
+
+### network
+
+* 清除一个network中的所有active endpoints: `docker network inspect --format='{{.range .Containers}}{{println .Name}}{{end}}' <network_name> | xargs -I % echo 'docker network disconnect <network_name> %' | sh`
+
+### inspect
+
+用于查看对象详细信息
+
+* `--format`: 详见[Format command and log output][17]
+  * `join`: concatenates a list of strings to create a single string
+  * `json`: encodes an element as a json string
+  * `lower`: transforms a string into its lowercase representation
+  * `split`: slices a string into a list of strings separated by a separator
+  * `title`: capitalizes the first character of a string
+  * `upper`: transforms a string into its uppercase representation
+  * `println`: prints each value on a new line
+
 ### 基本命令
 
 * [[/img/docker-basic-command.png|docker-basic-command]]
@@ -48,6 +72,7 @@ services:
 * docker-compose重启单个worker[How to restart a single container with docker-compose][13]: `docker-compose restart worker`可以设置时间等待杀死容器`docker-compose restart -t 30 worker`
 * docker-compose停止其中一个容器: `docker-compose stop service-name`
 * docker-compose通过scale来创建多个容器: docker-compose version 2 `docker-compose scale service_a=3; docker-compose scale service_b=3`会生成3个service_a和3个service_b, 如果docker-compose version 3的话要达到同样的效果要`docker-compose up -d --scale service_a=3 --scale service_b=3 --no-recreate`而不能单独的运行`docker-compose up -d --scale <service_name>=3`这个会只生成3个service_name容器
+* 将本机容器制作导出: `docker save IMAGE | gzip > LOCAL_IMAGE.gz`,将导出的镜像导入: `docker load -i LOCAL_IMAGE.gz`
 
 ### 网络相关
 
@@ -60,7 +85,19 @@ services:
 
 ## dockerfile
 
+## docker-compose
 
+### ulimits
+
+指定容器的 ulimits 限制值。例如，指定最大进程数为 65535，指定文件句柄数为 20000（软限制，应用可以随时修改，不能超过硬限制） 和 40000（系统硬限制，只能 root 用户提高）
+
+```dockerfile
+  ulimits:
+    nproc: 65535
+    nofile:
+      soft: 20000
+      hard: 40000
+```
 
 ## example
 
@@ -106,6 +143,7 @@ services:
 * [官网启动顺序][14]
 * [How to update /etc/hosts file in Docker image during “docker build”][15]
 * [configure Centos7 firewallD to allow docker containers free access to the host's network ports][16]
+* [Format command and log output][17]
 
 [1]: https://stackoverflow.com/questions/27273412/cannot-install-packages-inside-docker-ubuntu-image
 [2]: https://docs.docker.com/engine/installation/linux/linux-postinstall/
@@ -123,3 +161,4 @@ services:
 [14]: https://docs.docker.com/compose/startup-order/
 [15]: https://stackoverflow.com/a/38306666
 [16]: https://unix.stackexchange.com/a/225845
+[17]: https://docs.docker.com/config/formatting/#json

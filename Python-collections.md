@@ -124,7 +124,27 @@ d2['a'] = 'A'
 print(d1 == d2)  # True
 ```
 
-## 
+## ChainMap
+
+将多个dict或其他映射组合在一起以创建单个可更新视图.通过`[]`查找基础映射,直到找到key为止.如果其中一个基础映射得到更新,这些更改将反映在ChainMap中.支持所有常用的字典方法.
+
+```python
+from collections import ChainMap
+toys = {'One': 10, 'Two': 20}
+computers = {'iMac': 1000, 'ThinkPad': 800}
+clothing = {'Jeans': 40, 'T-shirt': 10}
+
+# 获取 删除
+cm = ChainMap(toys, computers, clothing)
+cm['Jeans']   # 40
+cm.get('Jeans')   # 40
+# 只能pop map[0] 中存在的元素
+cm.pop('One')   # 40
+cm.get('One')   # KeyError
+
+toys['zhongjiajie'] = 100     # 更新toys同时会更新 chainmap
+cm.get('zhongjiajie')  # 100
+```
 
 ## Ref
 

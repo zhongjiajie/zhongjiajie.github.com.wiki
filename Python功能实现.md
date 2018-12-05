@@ -53,6 +53,21 @@ class reversed(object)
 
 * list方法创建: `list("JQKA")`通过list方法创建出`["J","Q","K","A"]`列表
 * 列表解析创建: `[str(n) for n in range(2, 11)]`创建`["2","3","4","5","6","7","8","9","10"]`
+* 创建嵌套的list: 正确的创建方式应该是`l = [['_'] * 3 for i in range(3)]`,此时的标记才是正确的,如`l[1][2]='X';`l的值是`[['_', '_', '_'], ['_', '_', 'X'], ['_', '_', '_']]`.如果使用`l = [['_'] * 3] * 3`初始值可以得到与前一种方式类似的结果,但是其实际情况是创建了指向`['_', '_', '_']`的三个引用,更新值的时候会有所不同`l[1][2]='X'`,此时的l值是`[['_', '_', 'X'], ['_', '_', 'X'], ['_', '_', 'X']]`
+
+  ```python
+  # 方法一类似, 每次生成一个新对象 append 到 l 中
+  l = []
+  for i in range(3):
+      row=['_'] * 3
+      l.append(row)
+
+  # 方法二类似, 追加同一个对象 row 到 l中去
+  row = ['_'] * 3
+  l = []
+  for i in range(3):
+      l.append(row)
+  ```
 
 ### list元素拼接
 
@@ -63,7 +78,8 @@ class reversed(object)
 a = ["1", "2", "3", "test", "tmp"]
 "/".join(a)
 a = [1, 2, 3, "test", "tmp"]  # 如果有元素非str类型
-"/".join(map(str, a))
+"/".join(map(str, a)) # 或者用 列表解析 "/".join(str(i) for i in a)
+)
 # 2
 from str import join  #  更加容易理解的版本
 sentence = ['this','is','a','sentence']
@@ -110,6 +126,7 @@ z = x - y
 * `sort`: `list.sort(key=None, reverse=False)`Sort the items of the list in place (the arguments can be used for **sort customization**, see [sorted()](https://docs.python.org/3/library/functions.html#sorted) for their explanation)
 * `reverse`: `list.reverse()`Reverse the elements of the list in place
 * `copy`: `list.copy()`Return a **shallow copy** of the list. Equivalent to `a[:]`
+* `count`: `list.count(item)`item的数量
 
 ### 把list当作stack
 
@@ -164,6 +181,10 @@ queue  # ["John", "Michael", "Terry"]
     ```
 
 * 通过列表解析获取笛卡尔积`[[i, j] for i in list1 for j in list2]]`
+
+### 生成器表达式
+
+在大数据量的情况下比列表解析要更高效,内存占用率更低,因为他遵循了
 
 ### del操作
 
@@ -289,6 +310,24 @@ a = set('abracadabra')  # a = {'a','b','r','a','c','a','d','a','b','r','a'}
 * in a or b but not both: `a ^ b`
 
 和列表解析一样,支持集合解析: `a = {x for x in 'abracadabra' if x not in 'abc'}`
+
+## assert
+
+断言方法,它有助于在程序的早期发现问题,而不是等到程序后期才发现条件不符合`assert is a statement and not a function even in python3`,所以不能使用`assert(condition)`,使用的标准是`assert <condition>, "assertion failed output"`
+
+```python
+# telling the program to test that condition, and immediately trigger an error if the condition is false
+assert condition
+# equivalent
+if not condition:
+    raise AssertionError()
+```
+
+## 部分函数
+
+### ord
+
+与`chr`是想相对应操作,ord获取的是一个字符串或者unicode所代表的整数,如`ord('a')=97`及`ord('€')=8364`
 
 ## 条件运算符
 
@@ -449,6 +488,26 @@ with opne(tmpfile.name) as f:
         # do something to f
 ```
 
+### 获取文件行数
+
+```python
+# 单行代码完成统计,内存较为友好
+num_lines = sum(1 for line in open(file_path) if line.rstrip())
+# 如果要做得更好,比如open完了之后close文件,如果文件不能打开报错等
+try:
+    with open(file_path, 'r') as r:
+        num = sum(1 for _ in r)
+execpt IOError:
+    raise IOError()
+
+# 通过命令行调用shell完成,这个会比纯python快,但是牺牲了内存
+import subprocess
+
+def count_file_lines(file_path):
+    sp_output = subprocess.check_output(['wc', '-l', file_path])
+    return sp_output.split(' ')[0]
+```
+
 ## 敏感信息
 
 ### 命令行获取用户密码
@@ -474,6 +533,32 @@ warnings.filterwarnings("ignore", message="numpy.ufunc size changed")
 
 Python相比静态语言最大的特点是有一个交互式控制台(REPL)(read-eval-print loop,读取、求值、输出的循环)
 
+## 从源码编译二进制文件
+
+部分情况下需要从源码编译二进制文件,编译安装的时候可能回提示ssl错误,或者说安装成功但是在REPL中`import ssl`时特使ssl未找到,都是因为安装环境没有满足要求导致的.需要进行如下操作
+
+```shell
+# 安装必需的包
+apt-get install openssl libssl-dev
+
+# 在python编译文件下 Moudles/Setup 文件中 取消部分注释
+vim Modules/Setup
+#修改结果如下：
+# Socket module helper for socket(2)
+_socket socketmodule.c timemodule.c
+
+# Socket module helper for SSL support; you must comment out the other
+# socket line above, and possibly edit the SSL variable:
+#SSL=/usr/local/ssl
+_ssl _ssl.c \
+-DUSE_SSL -I$(SSL)/include -I$(SSL)/include/openssl \
+-L$(SSL)/lib -lssl -lcrypto
+
+# 重新编译安装
+./configure
+make && make install
+```
+
 ## Ref
 
 * [Calling an external command in Python][1]
@@ -493,3 +578,4 @@ Python相比静态语言最大的特点是有一个交互式控制台(REPL)(read
 * [6]: https://stackoverflow.com/a/18072799/7152658
 * [7]: https://stackoverflow.com/a/40846742
 * [8]: https://docs.python.org/3/tutorial/datastructures.html
+* [9]: https://stackoverflow.com/a/5142453/7152658

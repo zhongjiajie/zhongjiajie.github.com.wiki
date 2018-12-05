@@ -26,6 +26,10 @@ todo
 https://blog.csdn.net/jiangshouzhuang/article/details/51416744
 
 
+## 函数相关
+
+* `show functions;`: 显示全部已有函数
+* `desc function substr;`: 某函数的描述
 
 ## HQL编程
 

@@ -22,6 +22,7 @@
   - [[Redis]]
 
 - Big Data
+  - [[Hadoop测试环境]]
   - [[数据仓库]]
   - [[Hive]]
   - [[Elasticsearch]]
