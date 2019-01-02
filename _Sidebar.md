@@ -1,13 +1,26 @@
 [[Home]]
 
 - Python
-  - [[Python书籍视频]]
-  - [[Python基础]]
-  - [[Python进阶]]
-  - [[第三方库]]
-  - [[第三方库]]
-  - [[相关应用]]
-  - [[Python零碎]]
+  - 基础
+    - [[Python-功能实现]]
+    - [[Python-时间相关]]
+    - [[Python-魔术方法]]
+    - [[Python-装饰器]]
+    - [[Python-迭代器和生成器]]
+    - [[Python-range-and-xrange]]
+  - 内置模块
+    - [[Python-collections]]
+    - [[Python-doctest]]
+    - [[Python-functools]]
+    - [[Python-itertools]]
+    - [[Python-logging]]
+    - [[Python-math]]
+    - [[Python-os]]
+    - [[Python-random]]
+    - [[Python-tempfile]]
+    - [[Python-unittest]]
+  - FAQ
+    - [[Python-FAQ]]
 
 - Java
   - [[Java书籍视频]]

@@ -3,7 +3,7 @@
 ## sub page
 
 * [[github写作指南]]
-* [[Pycharm使用指南]]
+* [[Jetbrains ide使用指南]]
 * [[Shadowsocks]]
 * [[vscode]]
 * [[zookeeper]]

@@ -1,12 +1,94 @@
 # Python功能实现
 
+## tmp
+
+* python一些值得研究的模块:
+  * [python-pexpect](https://github.com/pexpect/pexpect): Pexpect is a Pure Python Expect-like module
+  * [python-paramiko](https://github.com/paramiko/paramiko): Python SSH module
+
 ## 如何调用python解释器
 
 * 直接使用python关键字进入终端设备(tty)
 * `python -c command [arg] ...`: 将`-c`后面的代码交给python解释器运行
 * `python -m module [arg] ...`: 将python中的部分模块按照指定的参数运行
 
+## 字符串 str
+
+### 格式化字符串
+
+The f in *f-strings* may as well stand for *fast*:f-strings are faster than both `%`-formatting and `str.format()`. As you already saw, f-strings are expressions evaluated at runtime rather than constant values. Here’s an excerpt from the docs
+
+> “F-strings provide a way to embed expressions inside string literals, using a minimal syntax. It should be noted that an f-string is really an expression evaluated at run time, not a constant value. In Python source code, an f-string is a literal string, prefixed with f, which contains expressions inside braces. The expressions are replaced with their values.” ([Source](https://www.python.org/dev/peps/pep-0498/#abstract))
+
+* "Old Style" String Formatting (`%` Operator):
+  * `'Hello, %s' % name`: format string value
+  * `'%x' % errno`:  use the `%x` format specifier to convert an *int* value to a *string*
+  * `'Hey %(name)s, there is a 0x%(errno)x error!' % {"name": name, "errno": errno }`: `%` format with dict
+* "New Style" String Formatting (`str.format`)(坏处是如果有大量的元素要赋值要写多个赋值符号,此时可以生成一个*dict*然后unpackage这个dict, 或者升级python用*f-string*)
+  * `"Hello, {}. You are {}.".format(name, age)`: replace fields are marked by curly braces
+  * `"Hello, {1}. You are {0}.".format(age, name)`: reference variables by their index
+  * with param assignment
+    ```python
+    person = {'name': 'Eric', 'age': 74}
+    "Hello, {name}. You are {age}.".format(name=person['name'], age=person['age'])
+    ```
+  * unpackage with dict
+    ```python
+    person = {'name': 'Eric', 'age': 74}
+    "Hello, {name}. You are {age}.".format(**person)
+    ```
+* *f-Strings*: A New and Improved Way to Format Strings in Python 3.6
+  * similar to the `str.format()` but less verbose
+    ```python
+    name = "Eric"
+    age = 74
+    f"Hello, {name}. You are {age}."
+    ```
+  * Arbitrary Expressions: Because f-strings are *evaluated at runtime*, you can put any and all valid Python expressions in them. This allows you to do some nifty things
+    * `f"{2 * 37}"`: return '74'
+    * `name = "Eric Idle"; f"{name.lower()} is funny."`: lower the str, return 'eric idle is funny.'
+    * user defind function
+      ```python
+      def to_lowercase(input):
+          return input.lower()
+      name = "Eric Idle"
+      f"{to_lowercase(name)} is funny."
+      # 'eric idle is funny.'
+      ```
+
+*format*可以扩展很多格式
+
+* `^ < >`: 分别表示居中 左对齐 右对齐 后面带宽度
+* `:` 号后面带填充的字符 只能是一个字符 不指定则默认是用空格填充
+* `+`: 表示在正数前显示*+* 负数前显示 *-*  （空格）表示在正数前加空格
+* `b d o x`: 分别是二进制(Binary system) 十进制(Decimal system) 八进制(Octal number system) 十六进制(Hexadecimal)
+* `{}`: 使用大括号 {} 来转义大括号
+
+相关例子如下:
+*f* stand for *float*, *d* stand for *decimal*
+
+* `{:.2f}`: 保留小数点后两位 `"{:.2f}".format(3.1415926); "3.14"`
+* `{:+.2f}`: 带符号保留小数点后两位 `"{:.2f}".format(3.1415926); "+3.14"`
+* `{:.0f}`: 不带小数
+* `{:0>2d}`: 数字补零 (填充左边, 宽度为2) `"{:0>2d}".format(5); "05"`
+* `{:x<4d}`: 数字补x (填充右边, 宽度为4) `"{:x<4d}".format(5); 5xxx`
+* `{:,}`: 以逗号分隔的数字格式 `"{:,}".format(1000000); 1,000,000`
+* `{:.2%}`: 两位小数百分比格式 `"{:.2%}".format(0.256); 25.60%`
+* `{:10d}`: 右对齐(默认) 宽度为10 `"{:10d}".format(13); "        13"`
+* `{:<10d}`: 左对齐宽度为10 `"{:<10d}".format(13); "13        "`
+* `{:^10d}`: 中间对齐 宽度为10 `"{:^10d}".format(13); "    13   "`
+
+## 数字 number
+
+### 进制转换
+
+* 获取3进制的int20: `int('20', base=3)`结果是6, 相当于`20 / 10 * 3 = 6`
+
 ## 序列
+
+### 排序
+
+* [sorting how to](https://docs.python.org/3/howto/sorting.html)
 
 ### 序列的比较
 
@@ -341,6 +423,21 @@ if not condition:
 
 * `math.pow(x, y)`: x的y次方,等价与`x**y`
 
+## bisect
+
+管理已排序的序列
+
+* `bisect.bisect(seq, needle)`: 查看needle中对应有序序列list的index,然后通过`seq.insert(index, needle)`完成插入
+* `bisect.insort(seq, needle)`: 将needle直接插入有序序列list中,完成了`bisect.bisect(seq, needle); seq.insert(index, needle)`中的操作
+
+bisect 可以用来建立一个用数字作为索引的查询表格,比如说把分数和成绩
+
+```python
+def grade(score, breakpoints=[60, 70, 80, 90], grades='FDCBA'):
+    i = bisect.bisect(breakpoints, score)
+    return grades[i]
+```
+
 ## open simple http server, get method only
 
 ```shell
@@ -517,6 +614,8 @@ import getpass
 pswd = getpass.getpass('Password:')
 ```
 
+* [Make python enter password when running a csh script][10]: 在需要输入密码的时候输入
+
 ## 库
 
 ### warnings
@@ -569,6 +668,7 @@ make && make install
 * [List comprehension on a nested list][6]
 * [RuntimeWarning: numpy.dtype size changed, may indicate binary incompatibility][6]
 * [Data Structures][8]
+* [Make python enter password when running a csh script][10]
 
 * [1]: https://stackoverflow.com/questions/89228/calling-an-external-command-in-python
 * [2]: https://stackoverflow.com/a/30218825/7152658
@@ -579,3 +679,4 @@ make && make install
 * [7]: https://stackoverflow.com/a/40846742
 * [8]: https://docs.python.org/3/tutorial/datastructures.html
 * [9]: https://stackoverflow.com/a/5142453/7152658
+* [10]: https://stackoverflow.com/a/230986/7152658

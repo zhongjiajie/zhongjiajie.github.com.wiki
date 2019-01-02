@@ -43,6 +43,10 @@ https://github.com/limegurutech/spark-udf-java/blob/master/src/main/java/com/lim
 * `list jar`:显示已经添加到**classpath**的变量
 * ``:删除已经添加到classpath的jar包
 
+### spark on yarn
+
+* yarn-client vs yarn-cluster: https://stackoverflow.com/a/21000653
+
 ### tmp
 
 add jar /home/zhongjiajie/Documents/project/UDF/build/libs/UDF.jar;

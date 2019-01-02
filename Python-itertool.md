@@ -1,4 +1,4 @@
-# Python进阶
+# Python-itertools
 
 ## itertools
 
@@ -17,7 +17,3 @@ for element in itertools.product(list1, list2, list3):
 ```python
 [[i, j] for i in list1 for j in list2]
 ```
-
-## tmp
-
-* [Python3之 contextlib实现上下文管理](http://www.cnblogs.com/wang-yc/p/6640873.html)

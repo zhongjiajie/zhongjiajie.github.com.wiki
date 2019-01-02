@@ -12,6 +12,15 @@
 * 清空命令: `flushdb`clears currently active database, `flushall`clears all the existing databases
 * `keys *`: 可以查看当前数据库的全部keys,方便但是如果key过多会导致redis锁住且cpu飙升
 
+### 查看内部信息相关
+
+* `type <key>`: 查看key的类型
+* `ttl <key>`: Returns the remaining time(*seconds*) to live of a key that has a timeout,*Time complexity: O(1)*
+  * 返回非`-1`或者`-2`的值,代表key还剩下的时间*seconds*
+  * The command returns `-2` if the key does not exist.(Starting with Redis 2.8)
+  * The command returns `-1` if the key exists but has no associated expire.(Starting with Redis 2.8)
+* `pttl <key>`: Returns the remaining time(*milliseconds*) to live of a key that has a timeout,*Time complexity: O(1)*,其他的和`ttl`类似
+
 ## 危险命令及处理
 
 redis中比较危险的命令有`keys *; flushdb; flushall;`,因为`keys *`会导致redis锁住且cpu占有量飙升,`flushdb flushall`会删除当前或者全部的数据库,处理方式为在`redis.conf`的`security`部分重命名这些危险命令
@@ -68,6 +77,12 @@ renamed-command CONFIG   "xxxxxxxxxxxxxxxxxxxxxxxx"
 * [Redis Clustering With Redis Sentinel On Docker][16]： 参照阿里云容器团队实现
 
 ## FAQ
+
+### 编码
+
+* `redis-cli --raw`: 解决redis客户端中文编码显示问题
+
+### 常用命令
 
 * redis关闭、重启、开启
 

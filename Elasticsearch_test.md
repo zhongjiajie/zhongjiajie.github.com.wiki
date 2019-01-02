@@ -214,6 +214,44 @@ curl -X GET "localhost:9200/bank/_search" -H 'Content-Type: application/json' -d
 }
 '
 
+## mapping
+
+create mapping
+
+```json
+curl -X PUT "localhost:9200/test?pretty" -H 'Content-Type: application/json' -d'
+{
+  "mappings": {
+    "_doc": {
+      "properties": {
+        "id": {
+          "type": "keyword"
+        },
+        "location": {
+          "type": "geo_point",
+          "ignore_malformed": true
+        }
+      }
+    }
+  }
+}
+'
+```
+
+update mapping
+
+```json
+curl -X PUT "localhost:9200/twitter/_mapping/_doc" -H 'Content-Type: application/json' -d'
+{
+  "properties": {
+    "email": {
+      "type": "keyword"
+    }
+  }
+}
+'
+```
+
 ## score
 
 In the previous section, we skipped over a little detail called the document score (_score field in the search results). The score is a numeric value that is a relative measure of how well the document matches the search query that we specified. The higher the score, the more relevant the document is, the lower the score, the less relevant the document is
@@ -241,6 +279,23 @@ curl -X GET "localhost:9200/bank/_search" -H 'Content-Type: application/json' -d
   }
 }
 '
+
+## reindex
+
+The most basic form of `_reindex` just copies documents from one index to another. This will copy documents from the twitter index into the new_twitter index:
+
+```json
+curl -X POST "localhost:9200/_reindex" -H 'Content-Type: application/json' -d'
+{
+  "source": {
+    "index": "people_route_1"
+  },
+  "dest": {
+    "index": "people_route"
+  }
+}
+'
+```
 
 ## https://www.elastic.co/guide/en/elasticsearch/reference/current/_executing_aggregations.html
 
@@ -352,6 +407,85 @@ curl -X GET "localhost:9200/bank/_search" -H 'Content-Type: application/json' -d
   }
 }
 '
+curl -X DELETE "localhost:9200/test?pretty"
+curl -X GET "localhost:9200/_cat/indices?v"
+curl -X PUT "localhost:9200/test?pretty" -H 'Content-Type: application/json' -d'
+{
+  "mappings": {
+    "_doc": {
+      "properties": {
+        "id": {
+          "type": "keyword"
+        },
+        "location": {
+          "type": "geo_point",
+          "ignore_malformed": true
+        }
+      }
+    }
+  }
+}
+'
+curl -X PUT "localhost:9200/test/_doc/1?pretty" -H 'Content-Type: application/json' -d'
+{
+  "id": "John Doe",
+  "location": "23.45,103.65"
+}
+'
+curl -X PUT "localhost:9200/test/_doc/2?pretty" -H 'Content-Type: application/json' -d'
+{
+  "id": "John Doe",
+  "location": ""
+}
+'
+curl -X PUT "localhost:9200/test/_doc/3?pretty" -H 'Content-Type: application/json' -d'
+{
+  "id": "John Doe",
+  "location": null
+}
+'
+curl -X GET "localhost:9200/test/_doc/_search?pretty" -H 'Content-Type: application/json' -d'
+{
+  "size": 1,
+  "query": {
+    "match_all" : {}
+  }
+}
+'
+curl -X POST "localhost:9200/_snapshot/my_backup" -H 'Content-Type: application/json' -d'
+{
+  "type": "fs",
+  "settings": {
+    "location": "/tmp/snapshots"
+  }
+}
+'
+curl -XPUT "localhost:9200/_snapshot/my_backup/snapshot_test" -H 'Content-Type: application/json' -d '
+{
+  "indices": "test"
+}
+'
+curl -XGET "localhost:9200/_snapshot/my_backup/snapshot_test?pretty"
+curl -X POST "localhost:9200/_snapshot/drug_monitor_backup?pretty" -H 'Content-Type: application/json' -d'
+{
+  "type": "fs",
+  "settings": {
+    "location": "/tmp/srv/snapshots"
+  }
+}
+'
+
+-- backup and restore
+curl -X GET "localhost:9200/_snapshot/drug_monitor_backup/people_route?pretty"
+curl -X GET "localhost:9200/_snapshot?pretty"
+curl -X GET "localhost:9200/_snapshot/my_backup?pretty"
+curl -XPOST "localhost:9200/_snapshot/my_backup/people_route/_restore" -H 'Content-Type: application/json' -d '
+{
+  "indices": "people_route",
+  "rename_replacement": "people_route"
+}
+'
+
 
 ## https://www.elastic.co/guide/en/elasticsearch/reference/current/docker.html#_notes_for_production_use_and_defaults
 
@@ -362,3 +496,650 @@ curl -X GET "localhost:9200/bank/_search" -H 'Content-Type: application/json' -d
 * `?pretty`: pretty_results, eturned will be pretty formatted (use it for debugging only!).
 * `?human=false`: This makes sense when the stats results are being consumed by a monitoring tool, rather than intended for human consumption. The default for the human flag is false
 * `filter_path`: 通过限制字段限制返回reduce the response returned by Elasticsearch.
+
+docker run --name elasticsearch -d -p 9200:9200 -p 9300:9300 -e "discovery.type=single-node" -e "path.repo=/tmp" -e "http.host=0.0.0.0" -e "transport.host=0.0.0.0" -e "xpack.security.enabled=false" elasticsearch:6.5.1
+docker run -p 9400:9200 -p 9401:9300 -e "http.host=0.0.0.0" -e "transport.host=0.0.0.0" -e "xpack.security.enabled=false" docker.elastic.co/elasticsearch/elasticsearch:5.2.2
+
+Unsatisfied dependency expressed through field 'peopleRouteRepository'; nested exception is org.springframework.beans.factory.BeanCreationException: Error creating bean with name 'peopleRouteRepository': 
+Invocation of init method failed; nested exception is org.springframework.data.mapping.model.MappingException: Attempt to add id property private java.lang.String com.ly.entity.trailAna.PeopleRoute.id but already have property private java.lang.String com.ly.entity.trailAna.PeopleRoute._id registered as id
+
+
+## elasticsearch script
+
+要先通过if防止NPE
+
+curl -X POST "localhost:9200/people_route/_update_by_query?pretty" -H 'Content-Type: application/json' -d'
+{
+  "script": {
+    "source": "if(ctx._source.station != null) {ctx._source.district = ctx._source.station.substring(0, 6)}"
+  },
+  "query": {
+    "match_all": {}
+  }
+}
+'
+
+
+curl -X GET "localhost:9200/people_route/_doc/_search?pretty" -H 'Content-Type: application/json' -d '
+{
+  "size": 0,
+  "aggs": {
+      "group_by_date": {
+          "range": {
+              "field": "starttime",
+              "format": "yyyyMMdd",
+              "ranges": [
+                  {
+                      "from": "20170101",
+                      "to": "20180101"
+                  },
+                  {
+                      "from": "20180101",
+                      "to": "20190101"
+                  }
+              ]
+          },
+          "aggs": {
+              "group_by_district": {
+                  "terms": {
+                      "field": "district",
+                      "size": 100
+                  }
+              }
+          }
+      }
+  }
+}
+'
+
+curl -X GET "localhost:9200/people_route/_search" -H 'Content-Type: application/json' -d'
+{
+  "size": 0,
+  "aggs": {
+    "group_by_district": {
+      "terms": {
+        "field": "district_zh",
+        "size": 100
+      }
+    }
+  }
+}
+'
+curl -X POST "localhost:9200/people_route/_delete_by_query" -H 'Content-Type: application/json' -d'
+{
+  "query" : {
+    "bool" : {
+      "filter" : {
+        "terms" : {
+          "district_zh" : ["白云", "天河", "海珠", "黄埔", "花都", "南沙", "番禺", "从化", "增城"]
+        }
+      }
+    }
+  }
+}
+'
+curl -X POST "localhost:9200/people_route/_delete_by_query" -H 'Content-Type: application/json' -d'
+curl -X GET "localhost:9200/people_route/_search" -H 'Content-Type: application/json' -d'
+{
+    "query": {
+        "range" : {
+            "starttime" : {
+                "format": "yyyyMMdd",
+                "gte" : "20170101",
+                "lt" :  "20180101"
+            }
+        }
+    }
+}
+'
+
+curl -X GET "localhost:9200/my_index/_mapping?pretty"
+curl -X DELETE "localhost:9200/my_index?pretty"
+curl -X PUT "localhost:9200/my_index?pretty" -H 'Content-Type: application/json' -d'
+{
+    "mappings": {
+        "_doc": {
+            "properties": {
+                "group": {
+                    "type": "keyword"
+                },
+                "user": {
+                    "type": "nested"
+                }
+            }
+        }
+    }
+}
+'
+curl -X GET "localhost:9200/my_index/_search?pretty" -H 'Content-Type: application/json' -d'
+{
+  "query": {
+      "match_all": {}
+  }
+}
+'
+
+curl -X POST "localhost:9200/my_index/_doc?pretty" -H 'Content-Type: application/json' -d'
+{
+  "group" : "fans",
+  "user" : [{
+      "first" : "John",
+      "last" :  "Smith"
+    }]
+}
+'
+curl -X GET "localhost:9200/my_index/_search?pretty" -H 'Content-Type: application/json' -d'
+{
+    "query": {
+        "bool": {
+            "must":  [
+                {"match": {"user.first": "John"}}
+            ]
+        }
+    }
+}
+'
+
+curl -X GET "localhost:9200/my_index/_search?pretty" -H 'Content-Type: application/json' -d'
+{
+    "query": {
+        "bool": {
+            "must":  [
+                {
+                    "nested": {
+                        "path": "user",
+                        "query": {
+                            "bool": {
+                                "must": [
+                                    { "match": { "user.first": "John" }}
+                                ]
+                            }
+                        }
+                    }
+                }
+            ]
+        }
+    }
+}
+'
+
+# people测试用的people_route
+curl -X GET "localhost:9200/people_route/_search?pretty" -H 'Content-Type: application/json' -d'
+{
+  "size": 1,
+  "query": {
+      "bool": {
+          "must": {
+              "term": {
+                  "district": "440111"
+              }
+          }
+      }
+  },
+  "aggs": {
+      "groupByStation": {
+          "terms": {
+              "field": "station"
+          }
+      }
+  }
+}
+'
+
+curl -X GET "localhost:9200/people_route/_search?pretty" -H 'Content-Type: application/json' -d'
+{
+  "size": 1,
+  "query": {
+      "match_all": {}
+  }
+}
+'
+
+curl -X POST "localhost:9200/cars/_search?size=0" -H 'Content-Type: application/json' -d'
+{
+    "aggs" : {
+        "type_count" : {
+            "cardinality" : {
+                "field" : "type"
+            }
+        }
+    }
+}
+'
+
+
+curl -X GET "localhost:9200/people_route/_doc/_search?pretty" -H 'Content-Type: application/json' -d'
+{
+  "size": 0,
+  "aggs": {
+      "groupByDistrict": {
+          "terms": {
+              "field": "district_zh"
+          }
+      },
+      "distinctTotal": {
+          "cardinality": {
+              "field": "id"
+          }
+      }
+  }
+}
+'
+
+curl -X GET "localhost:9200/people_route/_search?pretty" -H 'Content-Type: application/json' -d'
+{
+  "aggs": {
+      "groupByDate": {
+          "range": {
+              "field": "starttime",
+              "format": "yyyyMMdd",
+              "ranges": [
+                  {
+                      "from": "20160101",
+                      "to": "20170101"
+                  },
+                  {
+                      "from": "20170101",
+                      "to": "20180101"
+                  }
+              ]
+          },
+          "aggs": {
+              "groupByDistrict": {
+                  "terms": {
+                      "field": "district_zh"
+                  },
+                  "aggs": {
+                      "distinctTotal": {
+                          "cardinality": {
+                              "filed": "district_zh"
+                          }
+                      }
+                  }
+              }
+          }
+      }
+  }
+}
+'
+
+curl -X GET "localhost:9200/people_route/_search?pretty" -H 'Content-Type: application/json' -d'
+{
+  "size": 11,
+  "query": {
+      "bool": {
+          "must": [
+              {
+                  "bool": {
+                      "should": [
+                          {
+                              "term": {
+                                  "drug_type": "涉毒"
+                              }
+                          },
+                          {
+                              "term": {
+                                  "drug_type": "吸毒"
+                              }
+                          }
+                      ]
+                  }
+              },
+              {
+                  "nested": {
+                      "query": {
+                          "bool": {
+                              "must": [
+                                  {
+                                      "term": {
+                                          "id_attr.sex": "M"
+                                      }
+                                  },
+                                  {
+                                      "bool": {
+                                          "should": [
+                                              {
+                                                  "term": {
+                                                      "id_attr.province": "62"
+                                                  }
+                                              },
+                                              {
+                                                  "term": {
+                                                      "id_attr.province": "43"
+                                                  }
+                                              }
+                                          ]
+                                      }
+                                  },
+                                  {
+                                      "range": {
+                                          "id_attr.birthday": {
+                                              "from": "19500101",
+                                              "to": "1990101",
+                                              "format": "yyyyMMdd",
+                                              "include_lower": true,
+                                              "include_upper": true
+                                          }
+                                      }
+                                  }
+                              ]
+                          }
+                      },
+                      "path": "id_attr"
+                  }
+              }
+          ]
+      }
+  },
+  "aggs": {
+      "groupByDate": {
+          "range": {
+              "field": "starttime",
+              "format": "yyyyMMdd",
+              "ranges": [
+                  {
+                      "from": "20160101",
+                      "to": "20170101"
+                  },
+                  {
+                      "from": "20170101",
+                      "to": "20180101"
+                  }
+              ]
+          },
+          "aggs": {
+              "groupByDistrict": {
+                  "terms": {
+                      "field": "district_zh"
+                  }
+              },
+              "distinctTotal": {
+                  "cardinality": {
+                      "field": "id",
+                      "precision_threshold": 40000
+                  }
+              }
+          }
+      }
+  }
+}
+'
+
+// for test reason
+curl -X GET "localhost:9200/people_route/_search?pretty" -H 'Content-Type: application/json' -d'
+{
+  "size": 0,
+  "query": {
+      "bool": {
+          "must": [
+              {
+                  "bool": {
+                      "should": [
+                          {
+                              "term": {
+                                  "drug_type": "吸毒"
+                              }
+                          },
+                          {
+                              "term": {
+                                  "drug_type": "涉毒"
+                              }
+                          },
+                          {
+                              "term": {
+                                  "drug_type": "NIS"
+                              }
+                          }
+                      ]
+                  }
+              },
+              {
+                  "nested": {
+                      "query": {
+                          "bool": {
+                              "must": [
+                                  {
+                                      "term": {
+                                          "id_attr.sex": "M"
+                                      }
+                                  },
+                                  {
+                                      "bool": {
+                                          "should": [
+                                              {
+                                                  "term": {
+                                                      "id_attr.province": "43"
+                                                  }
+                                              },
+                                              {
+                                                  "term": {
+                                                      "id_attr.province": "62"
+                                                  }
+                                              }
+                                          ]
+                                      }
+                                  },
+                                  {
+                                      "range": {
+                                          "id_attr.birthday": {
+                                              "from": "19700101",
+                                              "to": "20180101",
+                                              "format": "yyyyMMdd",
+                                              "include_lower": true,
+                                              "include_upper": true
+                                          }
+                                      }
+                                  }
+                              ]
+                          }
+                      },
+                      "path": "id_attr"
+                  }
+              }
+          ]
+      }
+  },
+  "aggs": {
+      "groupByDistrict": {
+          "terms": {
+              "field": "district_zh"
+          }
+      },
+      "groupByid": {
+          "cardinality": {
+              "field": "id"
+          }
+      }
+  }
+}
+'
+
+curl -X PUT "localhost:9200/test?pretty" -H 'Content-Type: application/json' -d'
+{
+  "mappings": {
+    "_doc": {
+      "properties": {
+        "id": {
+          "type": "keyword"
+        },
+        "location": {
+          "type": "geo_point",
+          "ignore_malformed": true
+        }
+      }
+    }
+  }
+}
+'
+
+curl -X PUT "localhost:9200/people_route?pretty" -H 'Content-Type: application/json' -d'
+{
+    "mappings": {
+        "_doc": {
+            "properties": {
+                "district": {
+                    "type": "keyword"
+                },
+                "district_zh": {
+                    "type": "keyword"
+                },
+                "drug_type": {
+                    "type": "keyword"
+                },
+                "endtime": {
+                    "type": "date",
+                    "format": "yyyy-MM-dd||strict_date_time"
+                },
+                "id": {
+                    "type": "keyword"
+                },
+                "id_attr": {
+                    "type": "nested",
+                    "properties": {
+                        "birthday": {
+                            "type": "date",
+                            "format": "yyyy-MM-dd"
+                        },
+                        "city": {
+                            "type": "keyword"
+                        },
+                        "district": {
+                            "type": "keyword"
+                        },
+                        "province": {
+                            "type": "keyword"
+                        },
+                        "sex": {
+                            "type": "keyword"
+                        }
+                    }
+                },
+                "intime": {
+                    "type": "date",
+                    "format": "yyyy-MM-dd||strict_date_time"
+                },
+                "location": {
+                    "type": "geo_point",
+                    "ignore_malformed": true
+                },
+                "name": {
+                    "type": "text"
+                },
+                "outtime": {
+                    "type": "date",
+                    "format": "yyyy-MM-dd||strict_date_time"
+                },
+                "route_addr": {
+                    "type": "text"
+                },
+                "route_id": {
+                    "type": "keyword"
+                },
+                "route_name": {
+                    "type": "text",
+                    "fields": {
+                        "keyword": {
+                            "type": "keyword"
+                        }
+                    }
+                },
+                "route_type": {
+                    "type": "keyword"
+                },
+                "starttime": {
+                    "type": "date",
+                    "format": "yyyy-MM-dd||strict_date_time"
+                },
+                "station": {
+                    "type": "keyword"
+                },
+                "station_zh": {
+                    "type": "keyword"
+                }
+            }
+        }
+    }
+}
+'
+
+curl -X POST "localhost:9200/my_index/_doc?pretty" -H 'Content-Type: application/json' -d'
+{
+  "group" : "fans",
+  "user" : [{
+      "first" : "John",
+      "last" :  "Smith"
+    }]
+}
+'
+
+curl -X POST "localhost:9200/people_route_1/_doc?pretty" -H 'Content-Type: application/json' -d'
+{
+    "intime": "2013-08-27T11:44:39.000+08:00",
+    "route_id": "4401120150",
+    "route_name": "广州市黄埔区科尔酒店",
+    "outtime": "9999-12-31T00:00:00.000+08:00",
+    "district_zh": "黄埔区",
+    "endtime": "2018-01-01T20:51:00.000+08:00",
+    "starttime": "2017-12-31T21:19:00.000+08:00",
+    "id_attr": {
+        "birthday": "1992-10-02",
+        "province": "44",
+        "city": "4409",
+        "district": "440902",
+        "sex": "F"
+    },
+    "drug_type": [
+        "",
+        "吸毒NIS"
+    ],
+    "route_type": "酒店",
+    "district": "440112",
+    "name": "郑秀香",
+    "station": "440112540000",
+    "station_zh": "南岗派出所",
+    "route_addr": "广州市黄埔区黄埔东路2943号之五",
+    "location": "23.09054,113.52518",
+    "id": "440902199210023724"
+}
+'
+
+
+curl -X POST "localhost:9200/_reindex" -H 'Content-Type: application/json' -d'
+{
+  "source": {
+    "index": "people_route_1"
+  },
+  "dest": {
+    "index": "people_route"
+  }
+}
+'
+
+curl -X GET "localhost:9200/people_route/_doc/_search?pretty" -H 'Content-Type: application/json' -d'
+{
+  "size": 1,
+  "query": {
+    "match_all" : {}
+  }
+}
+'
+
+curl -X DELETE 'http://localhost:9200/people_route_1/_search?pretty' -H 'Content-Type: application/json' -d '
+{
+    "size": 1,
+    "query": {
+        "bool": {
+            "must": [
+                {
+                    "range": {
+                        "starttime": {
+                            "format": "yyyyMMdd",
+                            "gt": "20170101"
+                        }
+                    }
+                }
+            ]
+        }
+    }
+}
+'
