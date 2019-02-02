@@ -120,6 +120,29 @@ esac
 | [a-n] | 从a到n的任一字元        |
 | \|    | 多重选择                |
 
+### 变量替换
+
+linux bash shell之变量替换语法: `:-` `-` `:=` `=` `:?` `?` `:+` `+` =?句法,详见[Parameter Expansion][15]
+
+* `${parameter:-word}`: **Use Default Values**. If parameter is unset or null, the expansion of *word* shall be substituted; otherwise, the value of parameter shall be substituted.(这里使用substituted是因为最后是对表达式的求值)
+* `${parameter:=word}`: **Assign Default Values**. If parameter is unset or null, the expansion of *word* shall be assigned to parameter. In all cases, the final value of parameter shall be substituted. Only *variables*, not positional parameters or special parameters, can be assigned in this way.
+* `${parameter:?[word]}`: **Indicate(提示) Error if Null or Unset**. If parameter is unset or null, the expansion of *word* (or a message indicating it is unset if *word* is omitted) shall be written to standard error and the shell exits with a non-zero exit status. Otherwise, the value of parameter shall be substituted. An interactive shell need not exit.
+* `${parameter:+word}`: **Use Alternative Value**. If parameter is unset or null, *null* shall be substituted; otherwise, the expansion of *word* shall be substituted.
+
+|  | parameter | parameter | parameter |
+| ------ | ------ | ------ | ------ |
+|  | Set and Not Null | Set But Null | Unset |
+| ${parameter:-word} | substitute parameter | substitute word | substitute word |
+| ${parameter-word} | substitute parameter | substitute null | substitute word |
+| ${parameter:=word} | substitute parameter | assign word | assign word |
+| ${parameter=word} | substitute parameter | substitute null | assign word |
+| ${parameter:?word} | substitute parameter | error, exit | error, exit |
+| ${parameter?word} | substitute parameter | substitute null | error, exit |
+| ${parameter:+word} | substitute word | substitute null | substitute null |
+| ${parameter+word} | substitute word | substitute word | substitute null |
+
+In all cases shown with "substitute", the expression is replaced with the value shown. In all cases shown with "assign", parameter is assigned that value, which also replaces the expression.
+
 ### 函数
 
 ```shell
@@ -714,14 +737,16 @@ chmod a+x exampleName.AppImage
 ```
 
 ### 安装deb软件包
-  * 双击运行
-  * `sudo dpkg -i package-name.deb`
+
+* 双击运行
+* `sudo dpkg -i package-name.deb`
 
 ### 卸载软件
-  * 如果是从Ubuntu Software Center安装的，进入center，找到那个软件，很明显会有`remove`的按钮
-  * 如果是**tar**、**gz**、**zip**之类解压就能用，免安装的，直接删除
-  * 如果是自己下载的deb包安装，或者通过`apt-get install`安装、或者通过添加ppa安装，使用`sudo apt-get autoremove software-name`来卸载，为了一次卸干净，可以再加上一个参数`sudo apt-get autoremove --purge software-name`
-  * 如果是通过configure然后`make & make install`，也可以直接删除；
+
+* 如果是从Ubuntu Software Center安装的，进入center，找到那个软件，很明显会有`remove`的按钮
+* 如果是**tar**、**gz**、**zip**之类解压就能用，免安装的，直接删除
+* 如果是自己下载的deb包安装，或者通过`apt-get install`安装、或者通过添加ppa安装，使用`sudo apt-get autoremove software-name`来卸载，为了一次卸干净，可以再加上一个参数`sudo apt-get autoremove --purge software-name`
+* 如果是通过configure然后`make & make install`，也可以直接删除；
 
 * `apt install` 或者 `apt update` 提示No space left on device,`df -h`查看机器容量时发现`/boot`盘满了,可以自动卸载`sudo apt autoremove`让软件管理器自动卸载过期的程序
 
@@ -958,6 +983,7 @@ grep 'pattern1\|pattern2' jvm.log
 * [how to count all the lines of code in a directory recursively][11]
 * [How do I run .sh files][12]
 * [How do I parse command line arguments in Bash][13]
+* [Parameter Expansion][15]
 
 [1]: http://blog.csdn.net/mvpboss1004/article/details/55803557
 [2]: http://baijiahao.baidu.com/s?id=1567846043585095&wfr=spider&for=pc
@@ -972,4 +998,5 @@ grep 'pattern1\|pattern2' jvm.log
 [11]: https://stackoverflow.com/a/1358573/7152658
 [12]: https://askubuntu.com/a/38670
 [13]: https://stackoverflow.com/a/14203146/7152658
-[14]:https://askubuntu.com/questions/122141/whats-the-difference-between-tar-gz-and-gz-or-tar-7z-and-7z
+[14]: https://askubuntu.com/questions/122141/whats-the-difference-between-tar-gz-and-gz-or-tar-7z-and-7z
+[15]: http://pubs.opengroup.org/onlinepubs/009695399/utilities/xcu_chap02.html#tag_02_06_02

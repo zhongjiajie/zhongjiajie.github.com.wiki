@@ -6,9 +6,11 @@
 * [Hexo-theme-NexT官方介绍][2]
 * [手把手教你使用Hexo Github Pages搭建个人独立博客][3]： 搭建博客遇到的坑及相应的解决办法
 * [阅读次数统计][4]： 使用了leancloud
+  * 使用[hexo-leancloud-counter-security][19]修复安全漏洞,统计数量时,会出现`Counter not initialized! See more at console err msg`提示,详见这个[issue][20]因为该插件需要deploy才能在leancloud数据库中新建记录,所以新的文章要先部署.
+  * 如果一篇文章已经同步到了leancloud数据库中,再次`hexo d`的时候就不会再新建,因为他会在本地生成一个`<<blog directory>>/source/leancloud.memo`文件用于记录数据库中有的文章,所以想要重复部署或者其他的就要删除`leancloud.memo`这个文件
+  * hexo-leancloud-counter-security的模式实际上是做了限制:限制了新建记录的用户;限制了每次增加的次数;限定了只能在绑定的域名发起的请求改变数据
+    * 如果有要手动增加的阅读次数,需要先将`云引擎->部署`中的生产脚本删除掉或者设置内容为空
 * [Hexo添加畅言][5]： 使用搜狐畅言
-* [阅读次数统计][4]：
-* [Hexo添加畅言][5]：
 * [Hexo博客图片][6]
 * [hexo博客安装RSS插件][7]： hexo配置和主题配置都要有
 * [Hexo博客添加站内搜索][8]： 站内搜索、sitemap、RSS
@@ -30,6 +32,40 @@
 [wuchong][14]
 [浮生志][15]
 
+## 个人github page相关备忘
+
+### 博客环境恢复
+
+```shell
+# 安装 hexo
+npm install hexo-cli -g
+# 从 github clone 博客项目
+git clone git@github.com:zhongjiajie/zhongjiajie.github.com.git
+# 切换到源目录分支
+cd zhongjiajie.github.com
+git checkout source
+# 安装hexo相关依赖
+npm install
+# 配置 hexo-next 主题 这个方法获取next最后的release版本
+mkdir themes/next
+curl -s https://api.github.com/repos/theme-next/hexo-theme-next/releases/latest | grep tarball_url | cut -d '"' -f 4 | wget -i - -O- | tar -zx -C themes/next --strip-components=1
+# 查看hexo能否成功运行
+hexo server
+```
+
+### 编写文章流程
+
+```shell
+# 创建一篇新的文章
+hexo new "My New Post"
+# 运行查看文章详情
+hexo server
+# 将文章内容生成静态文件
+hexo generate
+# 将文章部署到github page
+hexo deploy
+```
+
 ## Ref
 
 * [Hexo 官网][1]
@@ -47,6 +83,8 @@
 * [如何不处理source目录下某个子目录的所有文件，仅仅是将其copy到public目录中对应目录][13]
 * [在博客上写LaTex数学公式][16]
 * [利用github-pages建立个人博客][18]
+* [hexo-leancloud-counter-security][19]
+* [hexo-leancloud-counter-ISSUE-Counter not initialized! See more at console err msg][20]
 
 [1]: https://hexo.io/zh-cn/
 [2]: http://theme-next.iissnan.com/
@@ -66,3 +104,5 @@
 [16]: http://wuchong.me/blog/2014/03/14/use-latex-in-blog/
 [17]: http://www.fangr.tk/install-jekyll-locally
 [18]: https://www.ezlippi.com/blog/2015/03/github-pages-blog.html
+[19]: https://github.com/theme-next/hexo-leancloud-counter-security
+[20]: https://github.com/theme-next/hexo-leancloud-counter-security/issues/5

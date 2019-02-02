@@ -1,9 +1,34 @@
 # Python - logging Moudle
 
+The logging library takes a modular approach and offers several categories of components: loggers, handlers, filters, and formatters.
+
+* `Loggers`: expose the interface that application code directly uses.
+* `Handlers`: send the log records (created by loggers) to the appropriate destination.
+* `Filters`: provide a finer grained facility for determining which log records to output.
+* `Formatters`: specify the layout of log records in the final output.
+
+Log event information is passed between loggers, handlers, filters and formatters in a LogRecord instance.
+
+## logging flow
+
+![logging-flow](https://docs.python.org/3/_images/logging_flow.png)
+
+## config logger
+
+Programmers can configure logging in three ways:
+
+* Creating loggers, handlers, and formatters explicitly using Python code that calls the configuration methods listed above.
+* Creating a logging config file and reading it using the fileConfig() function.
+* Creating a dictionary of configuration information and passing it to the dictConfig() function.[logging-config.dictConfig][4]
+
 ## Ref
 
 [logging official: Dictionary Schema Details][1]
 [How to create daily log folder in python logging][2]
+[python-HOWTO-logging][3]
+[logging-config.dictConfig][4]
 
 [1]: https://docs.python.org/3/library/logging.config.html#dictionary-schema-details
 [2]: https://stackoverflow.com/questions/30228370/how-to-create-daily-log-folder-in-python-logging
+[3]: https://docs.python.org/3/howto/logging.html
+[4]: https://docs.python.org/3/library/logging.config.html#logging.config.dictConfig

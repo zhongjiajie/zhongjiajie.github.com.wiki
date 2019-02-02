@@ -75,14 +75,14 @@ $ cat HelloWorld.java
 
 八种基本类型:六种数字类型（四种整数型，两种浮点型），一种字符类型，还有一种布尔型
 
-* byte(-2^7 - 2^7-1)
-* short(-2^15 - 2^15-1)
-* int(-2^31 - 2^31-1)
-* long
-* float
-* double
-* boolean
-* char
+* byte(-2^7 - 2^7-1): 占1字节
+* boolean: 占1字节
+* short(-2^15 - 2^15-1): 占2字节
+* char: 占2字节
+* int(-2^31 - 2^31-1): 占4字节
+* float: 占4字节
+* long: 占8字节
+* double: 占8字节
 
 注意事项
 

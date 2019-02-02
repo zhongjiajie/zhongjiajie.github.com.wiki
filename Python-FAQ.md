@@ -30,11 +30,29 @@ timeit.timeit('"-".join([str(n) for n in range(100)])', number = 10000)
 timeit.timeit('def timeit_add(a, b): return a + b; timeit_add(1 ,3)', number = 10000)
 ```
 
+## 查看变量或者属性是否存在
+
+[SO-How do I check if a variable exists][5]
+
+```python
+# To check the existence of a local variable
+if 'myVar' in locals():
+    # myVar exists.
+# To check the existence of a global variable
+if 'myVar' in globals():
+    # myVar exists.
+# To check if an object has an attribute:
+if hasattr(obj, 'attr_name'):
+    # obj.attr_name exists.
+```
+
 ## ref
 
 * [Upgrading all packages with pip][2]
 * [Cannot install package from wheel format][3]
+* [SO-How do I check if a variable exists][5]
 
 [2]: https://stackoverflow.com/a/3452888/7152658
 [3]: https://stackoverflow.com/a/28111899/7152658
 [4]: https://www.cnblogs.com/nice-forever/p/5371906.html
+[5]: https://stackoverflow.com/a/843293/7152658

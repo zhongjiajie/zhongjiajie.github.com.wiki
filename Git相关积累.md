@@ -22,7 +22,10 @@
 ### remote
 
 * 删除remote: `git remote rm <your_remote_name>`
-* 增加远程仓库: `git remote add origin git@server-name:path/repo-name.git`origin为默认远程仓库名,可以自定义,多个远程仓库类似github上fork了原仓库同时要追踪原仓库的变化时,可以增加一个`upstream`分支,定期更新该分支并合并`origin`对应的分支
+* 增加远程仓库: `git remote add origin git@server-name:path/repo-name.git`origin为默认远程仓库名,可以自定义,多个远程仓库类似github上fork了原仓库同时要追踪原仓库的变化时,可以增加一个`upstream`分支,定期更新该分支并合并`origin`对应的分支,[github Collaborating - Configuring a remote for a fork][29]
+* 同步upstream内容到origin[github Collaborating - Syncing a fork][30]
+  * fetch from upstream: `git fetch upstream`
+  * merge to master: `git checkout master; git merge upstream/master`,这个操作会将fork/master内容同步成upstream/master的情况,**且不会losing本地的commit**,如果fork的master区别于upstream/master的commit,会使用fast-forward
 * 修改已经创建的分支地址[How to change remote origin from Git][26]: `git remote set-url origin git://<new.url.here>`
 
 ### branch
@@ -31,7 +34,9 @@
 * 新建分支: `git branch newBranch srcBranch`从srcBranch创建一个新的分支newBranch
 * 新建分支同时切换分支: `git checkout -b newBranch srcBranch`
 * 删除分支: 本地分支`git branch -d <branchName>` 强行删除没有合并的分支`git branch -D <branchName>` 远程分支`git push oririn :<branchName>`或者`git push --delete origin <branchName>`(`--delete`可改成`-d`)
+* 正确的删除远端的本地分支的操作是: 先删除远端分支`git push origin --delete <branch>`,然后删除本地分支`git branch -D <branch>`
 * 查看本地分支对应的远程分支[Find out which remote branch a local branch is tracking][27]: `git branch -vv`
+* 远程分支已经删除,但是本地查看全部分支的时候还有远端删除了的分支,[类似这个][33]: `git pull -p`或者`git fetch -p`,也可以使用`git remote prune origin`.但是如果你只想弄掉特点的分支`git branch -d -r origin/<branch>`
 
 ### change commit
 
@@ -88,6 +93,9 @@
 * `git diff --stat` 查看简单的diff结果,通过文件的方式显示
 * `git diff HEAD^ HEAD` 查看上次和上上次提交的差别
 * `git diff --no-index filename_1 filename_2`: 通过git比较linux文件的差异,不用两个文件在git的仓库中
+* 查看两个分支的不同:
+  * [查看修改了什么文件][32]: `git diff --name-status <BRANCH_ONE>..<BRANCH_TWO>`,如果是当前分支和master`git diff --name-status master`
+  * [查看具体修改的文件内容][31]: `git diff <BRANCH_ONE>..<BRANCH_TWO>`
 
 ### stash
 
@@ -207,6 +215,10 @@ Git 使用两种主要类型的标签：
 * [How to change remote origin from Git][26]
 * [Find out which remote branch a local branch is tracking][27]
 * [Escape @ character in git proxy password][28]
+* [github Collaborating - Configuring a remote for a fork][29]
+* [github Collaborating - Syncing a fork][30]
+* [SO-Comparing two branches in Git][31]
+* [SO-Showing which files have changed between two revisions][32]
 
 [1]: http://blog.csdn.net/u013068377/article/details/52168434
 [2]: https://stackoverflow.com/questions/1186535/how-to-modify-a-specified-commit-in-git
@@ -236,3 +248,8 @@ Git 使用两种主要类型的标签：
 [26]: https://stackoverflow.com/a/16330439/7152658
 [27]: https://stackoverflow.com/a/12538667
 [28]: https://stackoverflow.com/a/6172831/7152658
+[29]: https://help.github.com/articles/configuring-a-remote-for-a-fork/
+[30]: https://help.github.com/articles/syncing-a-fork/
+[31]: https://stackoverflow.com/a/9834872/7152658
+[32]: https://stackoverflow.com/a/822859/7152658
+[33]: https://stackoverflow.com/a/5096739/7152658

@@ -1,0 +1,59 @@
+https://www.jianshu.com/p/1a3625a71118
+https://deepsense.ai/optimize-spark-with-distribute-by-and-cluster-by/
+https://stackoverflow.com/questions/22279368/exporting-data-from-hive-table-to-local-machine-file-system
+
+## spark
+
+### insert overwrite table table_name partition(ds)
+
+* 如果要动态分区,要在select到的结果中最后一个字段为分区字段ds
+* 要实现动态分区,要加`set hive.exec.dynamic.partition.mode=nonstrict`
+* 考虑最后记录要到不同的分区(文件夹),应该根据分区情况加上`distribute by ds`防止在shuffe阶段内存溢出
+* 动态分区数最好是shuffe的数量,这样可以直接插入相应的分区
+
+## todo
+
+stars差airflow-luigi:
+```shell
+airflow=$(curl --silent 'https://api.github.com/repos/apache/airflow' | jq '.watchers_count')
+luigi=$(curl --silent 'https://api.github.com/repos/spotify/luigi' | jq '.watchers_count')
+echo $(expr "$airflow" - "$luigi")
+```
+
+echo `$((curl --silent 'https://api.github.com/repos/apache/airflow' | jq '.watchers_count') - (curl --silent 'https://api.github.com/repos/spotify/luigi' | jq '.watchers_count'))`
+
+* [ ] wiki的内容合一版,看看能不能加文件夹的功能
+
+## Airflow
+
+有时候会出现`models.py:1329 dependencies not met for <TaskInstance...[running]>, dependency 'Task Instance State' FAILED: task is in then running state which is not a valid state for execution. teh task must be cleared in order to be run` and `task instance not already running failed: task i salready running` and `task i not able to be run`
+
+itertools  上下文管理器
+pycharm 远程docker 调试
+自己感觉四大基础书籍，数据结构与算法，计算机组成原理，计算机网络，计算机操作系统
+数据科学导论、概率论、机器学习、深度学习、大数据分析及应用、统计推断、凸优化、线形代数、数据结构、算法导论
+数据结构、机器学习/统计学习、深度学习、数据分析etc 这些吧
+
+dag无法初始化（页面展示但是dag is not avaiable）针对1.80
+
+1.dag文件本身有问题
+python 执行dag的python文件,看下能不能执行
+
+
+2.dag目录下有两个同dagid的dag文件
+临床表现为一下可以执行一下不可以执行，这种情况下如果删除了其中一个dag。会导致调度器不能使用。（1.8.0的bug）
+解决：删除一个dag文件后重启scheduler，数据库删除dag_run和dag对应dag_id的数据
+
+
+3.dag的begin_date比当前的系统事件晚
+因为airflow的执行时间会比dag的调度时间晚一个周期，也就是说如果begin_date+一个周期》系统当前时间，那么这个dag会初始化失败
+解决方法:调节任务开始时间（begin_data）
+
+
+4.元数据库数据数据没更新
+给一个旧的dag做了更新，旧dag的任务数据和调度数据有问题，虽然更新了dag，但是元数据数据没更新就会导致新的dag初始化失败
+解决方法：去元数据库删除dag_run和dag对应dag_id的数据
+
+## python
+
+* unittest mock用于单元测试的方法

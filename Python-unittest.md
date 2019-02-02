@@ -151,6 +151,22 @@ python -m unittest discover <test_directory>
 python -m unittest discover -s <directory> -p '*_test.py'
 ```
 
+## FAQ
+
+* 如果单元测试是对可选库的测试,应该要验证库是否存在,如果不存在则跳过该单元测试,例如[这个review][6]
+
+    ```python
+    import unittest
+    try:
+        import cx_Oracle
+    except ImportError:
+        cx_Oracle = None
+
+    @unittest.skipIf(cx_Oracle is None, 'cx_Oracle package not present')
+    class Test...(unittest.TestCase):
+        ...
+    ```
+
 ## Ref
 
 * [提高你的Python能力：理解单元测试][1]
@@ -164,3 +180,4 @@ python -m unittest discover -s <directory> -p '*_test.py'
 [3]: https://stackoverflow.com/a/15630454/7152658
 [4]: https://docs.python.org/3.6/library/unittest.html#unittest-test-discovery
 [5]: https://huilansame.github.io/huilansame.github.io/archivers/python-unittest
+[6]: https://github.com/apache/airflow/pull/4584#discussion_r250979887

@@ -15,6 +15,7 @@
   * [good wiki example - Boostnote](https://github.com/BoostIO/Boostnote/wiki): Boostnote 通过自定义 sidebar 完成了 wiki 的树形结构目录
 * 代码过时了,会在源代码上面加一条横线,用两个`~`包裹 ~~Map map = new HashMap();~~
 * 怎么通过链接跳转到markdown别的标题[How to link to a named anchor in Multimarkdown][1]: `## 1.1 Hello World 要转成 [Link](#11-hello-world)`
+* 引用github中文件的内容,只节选部分内容.如果是单行`#L<line-number>`如果是多行`#L<from-line-number>-L<to-line-number>`
 
 ## Ref
 

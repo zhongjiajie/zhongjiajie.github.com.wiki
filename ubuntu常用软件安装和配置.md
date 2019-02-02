@@ -251,6 +251,21 @@ tmux kill-session -t <session_name>
 # 在Tmux中通过`<prefix>[`进入拷贝模式，按下<space>开始拷贝。然后用Vim/Emacs快捷键选择文本，按下<Enter>拷贝所选内容。然后通过`<prefix>]`进行粘贴
 ```
 
+## indicator-sysmonitor
+
+indicator-sysmonitor是资源监控的小工具,会常年在任务栏中显示当前资源消耗.一般indicator-sysmonitor的设置为`cpu: {cpu} mem: {mem}`
+
+```shell
+# 安装
+sudo add-apt-repository ppa:fossfreedom/indicator-sysmonitor
+sudo apt-get update
+sudo apt-get install indicator-sysmonitor
+# 启动
+indicator-sysmonitor &
+# 设置开机启动
+# 点击任务栏indicator-sysmonitor -> Preferences -> General -> run on startup
+```
+
 ## jq
 
 [jq][27]是是linux下的json格式化神器,如果有安装python的情况下也可以使用`json.tool`完成.`echo '{"one": 1, "two": 2}' | python -m json.tool`
@@ -277,7 +292,7 @@ cat json_test.txt | jq 'has("location")'
 
 ### guake
 
-有了tmux之后guake很少用了
+update at 201812-03:有了tmux之后guake很少用了
 
 ~~按`F12`可以快速生成一个terminal，然后失去焦点后会自动缩进去的终端，在临时处理事情的时候非常有用`sudo apt-get guake`，[这里][12]给了一些**Guake can not init!**问题的处理方式。~~
 
