@@ -19,6 +19,10 @@
 * 通过`macros.ds_add`将内置时间进行计算`'{{ macros.ds_add(ds, 1) }}'`
 * 获取运行日期同时改变成特殊的时间`some_command.sh {{ execution_date.replace(day=1) }}`,通过`replace`完成
 
+## 将创建connection variables pool持续化到DAG中
+
+目前创建connection variables pool只能通过命令行一个个参数传值,或者通过UI界面进行创建(后续可能会提交PR).有一个方式是用过DAG创建[类似于][18]
+
 ## NOTE
 
 * 了解airflow内部的变量,以免自定义函数中变量名和内置变量名冲突,如同[ariflow date error][2]中的原因,就是因为子自定义的Operator中定义了一个`start_date`变量,并把变量声明成`template_fields`,会导致错误
@@ -110,3 +114,4 @@ exit()
 [15]: https://github.com/apache/airflow/pull/4584
 [16]: https://github.com/apache/airflow/pull/4584#discussion_r250979010
 [17]: https://github.com/apache/airflow/pull/4747#issuecomment-465920636
+[18]: https://github.com/puckel/docker-airflow/issues/323
