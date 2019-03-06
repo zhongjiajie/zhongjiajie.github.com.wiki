@@ -167,6 +167,35 @@ python -m unittest discover -s <directory> -p '*_test.py'
         ...
     ```
 
+* 如果需要对日志进行测试,或者测试的变量在日志中,可以使用[unittest.Testcase.assertLogs][7]
+
+    ```python
+    with self.assertLogs('foo', level='INFO') as cm:
+        logging.getLogger('foo').info('first message')
+        logging.getLogger('foo.bar').error('second message')
+    self.assertEqual(cm.output, ['INFO:foo:first message',
+                                'ERROR:foo.bar:second message'])
+    # 如果是很长的,而且是非原生的log,可以使用assertIn
+    self.assertIn('INFO:foo:first message', cm.output)
+    ```
+
+* unittest怎么判断list是否相等
+
+    使用[如果判断两个列表是否相等][8]+`assertEqual`
+
+    ```py
+    l1 = [a,b]
+    l2 = [b,a]
+    # python >= 3.0
+    self.assertCountEqual(l1, l2)
+    # python >= 2.7
+    self.assertItemsEqual(l1, l2)
+
+    # both py2 and py3
+    import six
+    six.assertCountEqual(self, l1, l2)
+    ```
+
 ## Ref
 
 * [提高你的Python能力：理解单元测试][1]
@@ -174,6 +203,7 @@ python -m unittest discover -s <directory> -p '*_test.py'
 * [how do i run all python unittests in a directory][3]
 * [unittest-test-discovery][4]
 * [Python必会的单元测试框架——unittest][5]
+* [测试日志内容][7]
 
 [1]: http://blog.jobbole.com/55180/
 [2]: https://docs.python.org/2.7/library/unittest.html
@@ -181,3 +211,5 @@ python -m unittest discover -s <directory> -p '*_test.py'
 [4]: https://docs.python.org/3.6/library/unittest.html#unittest-test-discovery
 [5]: https://huilansame.github.io/huilansame.github.io/archivers/python-unittest
 [6]: https://github.com/apache/airflow/pull/4584#discussion_r250979887
+[7]: https://docs.python.org/3.5/library/unittest.html#unittest.TestCase.assertLogs
+[8]: https://stackoverflow.com/a/7829388

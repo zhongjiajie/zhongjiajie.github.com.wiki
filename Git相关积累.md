@@ -19,6 +19,11 @@
 
 * git想要提交不加提交信息`git commit -a --allow-empty-message -m ''`,或者配置全局别名`git config --global alias.nmcommit 'commit -a --allow-empty-message -m ""'`[Git commit with no commit message][22]
 
+#### 修改commit信息
+
+* 修改上一次提交的作者信息[Change commit author at one specific commit][3] `git commit --amend --author="Author Name <email@address.com>"`
+* 增加文件到上一个commit: `git add [file]; git commit --amend --no-edit`增加`--no-edit`表示不修改上一次提交的commit信息
+
 ### remote
 
 * 删除remote: `git remote rm <your_remote_name>`
@@ -33,15 +38,21 @@
 * 列出分支: 本地分支`git branch` 全部分支`git branch -a`
 * 新建分支: `git branch newBranch srcBranch`从srcBranch创建一个新的分支newBranch
 * 新建分支同时切换分支: `git checkout -b newBranch srcBranch`
-* 删除分支: 本地分支`git branch -d <branchName>` 强行删除没有合并的分支`git branch -D <branchName>` 远程分支`git push oririn :<branchName>`或者`git push --delete origin <branchName>`(`--delete`可改成`-d`)
-* 正确的删除远端的本地分支的操作是: 先删除远端分支`git push origin --delete <branch>`,然后删除本地分支`git branch -D <branch>`
+* 删除分支:
+  * 本地分支`git branch -d <branchName>`
+  * 强行删除没有合并的分支`git branch -D <branchName>`
+  * 远程分支`git push oririn :<branchName>`或者`git push --delete origin <branchName>`推荐使用后者(`--delete`可改成`-d`)
+* 正确的删除远端的本地分支的操作是:
+  * 先删除远端分支`git push origin --delete <branch>`
+  * 然后删除本地分支`git branch -D <branch>`
+* 远程分支已删除但是本地还有`remote/[origin|upstream]/<branch>`暂存在本地的远程分支,[类似这个][33]: `git pull -p`或者`git fetch -p`,`-p`是`prune`的缩写,所以也可以直接使用`git pull/fetch prune`
+* 远程分支没有删除,本地分支有`remote/<origin|upstream>/<branch>`,但是想要删除这部份分支:
+  * `git branch --delete --remoets <remote|upstream>/<branch>`,或者使用缩写命令`git branch -dr <remote>/<branch>` # Delete a local remote-tracking branch
 * 查看本地分支对应的远程分支[Find out which remote branch a local branch is tracking][27]: `git branch -vv`
-* 远程分支已经删除,但是本地查看全部分支的时候还有远端删除了的分支,[类似这个][33]: `git pull -p`或者`git fetch -p`,也可以使用`git remote prune origin`.但是如果你只想弄掉特点的分支`git branch -d -r origin/<branch>`
 
 ### change commit
 
 * [How to modify a specified commit in git][2] `git rebase -i sha-1` `modify pick to edit` `git rebase --continue`
-* [Change commit author at one specific commit][3] `git commit --amend --author="Author Name <email@address.com>"`
 
 ### log
 
@@ -57,6 +68,10 @@
 
 ### rebase
 
+* `git rebase <master|upstream/master>`: 当前的bug或者featrue分支完成开发,rebase到master|upstream/master做好向远端提交的准备
+* `git rebase -i HEAD^`: 发现上一个提交错了,或者review了代码后需要修改,可以rebase上一个commit,会保留之前的修改和commite message.完成后使用`git add.; git rebase --continue`.但是部分社区不喜欢rebase,喜欢根据review新建一个commit提交到对branch,从而避免重复review
+* `git rebase --abort`
+* `git rebase --skip`: rebase过程中解决了conflict发现和上一个rebase内容一样(即完全舍弃了来自conflict分支的内容),这时使用`git rebase --skip`进去下一步
 * [Change first commit of project with Git? [duplicate]][6] `git rebase -i --root`
 
 ### clone
@@ -71,6 +86,7 @@
 
 * [Git fork 项目后，上游项目更新了][7]，更新自己的项目，先新建一个上游分支，再拉去分支内容 `git remote upstream` `git fetch upstream` `git merge upstream/master` `git push origin master`
 * [Git fetch和git pull区别][8]: fetch 只拉取远程commit数据，改变了remote里面的commit id，不会自动合并；pull拉取最新commit并将其merge
+* 项目成员新建了一个PR,你想要吧这个PR从远端拉到本地review: `git fetch origin/upstream pull/ID/head:BRANCHNAME`
 
 ### push
 
@@ -111,6 +127,7 @@ stash的存储方式是stack,所以最新的暂存信息会存储在最上面,`s
 * `git stash clear` 清空stash
 * 推荐的回复存储方式是`git stash apply`查看是否正确后,再`git stash drop`
 * 在从stash恢复前查看stash里面和本地的不同[See what's in a stash without applying it][25]: 显示最新stash内容的区别`git stash show -p` 显示指定stash内容的区别`git stash show -p stash@{2}`
+* `git stash drop <stash@{N}>`: 删除指定的git stash
 
 ## reset
 

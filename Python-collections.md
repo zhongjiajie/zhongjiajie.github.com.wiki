@@ -124,6 +124,18 @@ d2['a'] = 'A'
 print(d1 == d2)  # True
 ```
 
+## Counter(todo)
+
+使用方法是`collections.Counter([iterable-or-mapping])`
+
+```py
+>>> c = Counter()                           # a new, empty counter
+>>> c = Counter('gallahad')                 # a new counter from an iterable
+# Counter({'g': 1, 'a': 3, 'l': 2, 'h': 1, 'd': 1})
+>>> c = Counter({'red': 4, 'blue': 2})      # a new counter from a mapping
+>>> c = Counter(cats=4, dogs=8)             # a new counter from keyword args
+```
+
 ## ChainMap
 
 将多个dict或其他映射组合在一起以创建单个可更新视图.通过`[]`查找基础映射,直到找到key为止.如果其中一个基础映射得到更新,这些更改将反映在ChainMap中.支持所有常用的字典方法.
@@ -146,7 +158,7 @@ toys['zhongjiajie'] = 100     # 更新toys同时会更新 chainmap
 cm.get('zhongjiajie')  # 100
 ```
 
-## Ref
+---
 
 * [什么时候使用 namedtuple][1]
 

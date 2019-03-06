@@ -1,13 +1,15 @@
-# airflow
+# Airflow
 
 ## 依赖关系
 
 * 最原始的方式`task.set_upstream(task1); task.set_downstream(task2)`
 * 位操作方式,airflow1.8之后`task >> task1; task << task1; task >> task1 << task2`
 * `chain`链接方式`from airflow.utils.helpers import chain; chain(task, task1, task2)`
-* 一对多的链接关系:`group = [task1, task2, task3]; task.set_downstream(group)`
+* 一对多的链接关系:`group = [task1, task2, task3]; task.set_downstream(group);`
 * 多对一的链接关系:`group = [task1, task2, task3]; task.set_upstream(group)`
+  * DAG的位操作符号可以提供更多的功能: `t1 >> [t2, t3] >> t4`已经能被支持了
 * 多对多的笛卡尔积:`import itertools;import airflow.utils.helper.chain;group_a=[task1, task2, task3];group_b=[task4, task5];for pair in itertools.product(group_a, group_b): chain(*pair)`
+  * `airflow.utils.helper.cross_downstream([t1, t2, t3], [t4, t5, t6])`
 * 通过列表解析生成task并通过chain进行链接:`ds_true = [DummyOperator(task_id='true_' + str(i), dag=dag) for i in [1, 2]];airflow.utils.helpers.chain(cond_true, *ds_true)`
 * 使用`BranchPythonOperator`算子,如果有一个任务无论那一个branch运行之后总要运行一个的,可以通过`TriggerRule.ONE_SUCCESS`设置实现.例如[例子][11]A是`BranchPythonOperator`,一个分支运行B,另一个分支运行C,同时B->C,这时可以在C中设置`TriggerRule.ONE_SUCCESS`.以前我总认为一个该[这样][12]实现,会多个两个算子
 
@@ -54,6 +56,7 @@
 * up to 2019-01-28,CI test还是会无缘无故的报错,[目前还没有人有空解决这个问题][14]
 * 新建PR写代码的时候应该参照相似的模块的写法,但是也要理解这个写法的目的,不能为了仿照而仿照,如[这个][15]这多设计的不合理是应该更早的时候发现的,不要submit之后浪费PMC成员的时间
 * 在PR的过程中如果遇到了一个新的bug,就要考虑能不能把这个bug放在同一个PR里面,如果不能就要单独起一个jira ticket和PR完成[这个操作][16]
+* 如果只是修改文档,可以在commit信息加入`[ci skip]`帮助ASF省钱[这个PR][17]中有相关的解答
 
 ## tmp
 
@@ -106,3 +109,4 @@ exit()
 [14]: https://github.com/apache/airflow/pull/4584#issuecomment-457566616
 [15]: https://github.com/apache/airflow/pull/4584
 [16]: https://github.com/apache/airflow/pull/4584#discussion_r250979010
+[17]: https://github.com/apache/airflow/pull/4747#issuecomment-465920636

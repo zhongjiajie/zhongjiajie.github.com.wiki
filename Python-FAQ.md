@@ -46,6 +46,32 @@ if hasattr(obj, 'attr_name'):
     # obj.attr_name exists.
 ```
 
+## 判断两个list是否相等
+
+[判断两个list是否相等][6]
+
+```py
+# a & b should be considered equal, because they have exactly the same elements, only in different order.
+a = [1, 2, 3, 1, 2, 3]
+b = [3, 2, 1, 3, 2, 1]
+
+# O(n): The `Counter()` method is best (if your objects are hashable)
+def compare(s, t):
+    return Counter(s) == Counter(t)
+# O(n log n): The `sorted()` method is next best (if your objects are orderable):
+def compare(s, t):
+    return sorted(s) == sorted(t)
+# O(n * n): If the objects are neither hashable, nor orderable, you can use equality
+def compare(s, t):
+    t = list(t)   # make a mutable copy
+    try:
+        for elem in s:
+            t.remove(elem)
+    except ValueError:
+        return False
+    return not t
+```
+
 ## ref
 
 * [Upgrading all packages with pip][2]
@@ -56,3 +82,4 @@ if hasattr(obj, 'attr_name'):
 [3]: https://stackoverflow.com/a/28111899/7152658
 [4]: https://www.cnblogs.com/nice-forever/p/5371906.html
 [5]: https://stackoverflow.com/a/843293/7152658
+[6]: https://stackoverflow.com/a/7829388

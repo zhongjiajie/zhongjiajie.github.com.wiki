@@ -57,3 +57,25 @@ python 执行dag的python文件,看下能不能执行
 ## python
 
 * unittest mock用于单元测试的方法
+
+## r-base
+
+https://github.com/apache/airflow-ci
+https://rpy2.readthedocs.io/en/version_2.8.x/overview.html#installation
+https://cran.r-project.org/
+https://github.com/rocker-org/rocker/blob/a7ecee9111f3b5dde35555d338a0e30401f5c095/r-base/Dockerfile
+
+```shell
+    Complete output from command python setup.py egg_info:
+    Error: Tried to guess R's HOME but no command 'R' in the PATH.
+```
+
+## booking-sort
+
+https://github.com/vinta/awesome-python
+https://github.com/avelino/awesome-go
+https://docs.codeclimate.com/
+
+
+* [ ] 增加airflow的dingdingwebhook,就像SlackWebhookHook的实现方式一样,blog中有提到了http://yangcongchufang.com/airflow/airflow-dingding-bot-plugin.html https://github.com/apache/airflow/pull/2539/files
+  * [ ] https://open-doc.dingtalk.com/docs/doc.htm?spm=a219a.7629140.0.0.4a1b4a97HbtFke&treeId=257&articleId=105735&docType=1

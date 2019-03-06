@@ -17,6 +17,19 @@
 * 我的错: my bad, my fault
 * jira相关的ISSUE: create jira ticket
 * 深入进去挖掘原因: dig in to find out why
+* 次要的,小的: minor
+* 我们思考一下: thoughts
+* 我的意见: my two cents, 通常用法是please find me two cents
+* 重构: refactor .vs. refactoring
+* 并发: concurrent
+* 根据你的建议修改: updated code base on your recommendation
+* 别的建议: additional advice
+* jira中关于issue的分类有: improvement bug
+* Good catch: 形容找得非常好
+* alphabetical: 按照字母排序
+* I couldn't disagree more: 我非常同意
+* overwriting variables: 覆盖变量名
+* Cheers: 表赞叹
 
 ### 流行的缩写
 
@@ -28,6 +41,10 @@
 * **WDYT**: what do you think, 你认为怎么样
 * **thx**: thanks,感谢
 * **PS**: post scrpit,后记
+
+## emoji表情
+
+[emoji表情][5]
 
 ## 搜索项目
 
@@ -69,3 +86,4 @@
 [2]: https://help.github.com/categories/collaborating-with-issues-and-pull-requests/
 [3]: https://help.github.com/articles/reviewing-proposed-changes-in-a-pull-request/
 [4]: https://help.github.com/articles/creating-a-permanent-link-to-a-code-snippet/?from=singlemessage&isappinstalled=0
+[5]: https://www.webfx.com/tools/emoji-cheat-sheet/

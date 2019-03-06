@@ -12,7 +12,7 @@
 * `python -c command [arg] ...`: 将`-c`后面的代码交给python解释器运行
 * `python -m module [arg] ...`: 将python中的部分模块按照指定的参数运行
 
-## 字符串 str
+## str
 
 ### 格式化字符串
 
@@ -28,22 +28,28 @@ The f in *f-strings* may as well stand for *fast*:f-strings are faster than both
   * `"Hello, {}. You are {}.".format(name, age)`: replace fields are marked by curly braces
   * `"Hello, {1}. You are {0}.".format(age, name)`: reference variables by their index
   * with param assignment
+
     ```python
     person = {'name': 'Eric', 'age': 74}
     "Hello, {name}. You are {age}.".format(name=person['name'], age=person['age'])
     ```
+
   * unpackage with dict
+
     ```python
     person = {'name': 'Eric', 'age': 74}
     "Hello, {name}. You are {age}.".format(**person)
     ```
+
 * *f-Strings*: A New and Improved Way to Format Strings in Python 3.6
   * similar to the `str.format()` but less verbose
+
     ```python
     name = "Eric"
     age = 74
     f"Hello, {name}. You are {age}."
     ```
+
   * Arbitrary Expressions: Because f-strings are *evaluated at runtime*, you can put any and all valid Python expressions in them. This allows you to do some nifty things
     * `f"{2 * 37}"`: return '74'
     * `name = "Eric Idle"; f"{name.lower()} is funny."`: lower the str, return 'eric idle is funny.'
@@ -293,6 +299,7 @@ queue  # ["John", "Michael", "Terry"]
 * 通过大括号: `d = {'one': 1, 'two': 2}`
 * 通过`dict`+赋值表达式方法创建: `dict(one=1, two=2)`,注意此时string不用加引号(值适合key全部是string的时候)
 * 通过`dict`+有键值对的序列创建: `dict([('one', 1), ('two', 2)])`,此时的string要加上引号
+* `d = dict.fromkeys('k1', 'k2', 'k3')`: 根据key创建只有
 
 ### 转化成kv对
 
@@ -410,6 +417,11 @@ if not condition:
 ### ord
 
 与`chr`是想相对应操作,ord获取的是一个字符串或者unicode所代表的整数,如`ord('a')=97`及`ord('€')=8364`
+
+### isinstance
+
+* `isinstance(obj, list)`: 判断obj是不是`list`实例
+* `isinstance(obj, (list,tuple))`: 判断obj是不是`list`实例或者`tuple`实例
 
 ## 条件运算符
 
