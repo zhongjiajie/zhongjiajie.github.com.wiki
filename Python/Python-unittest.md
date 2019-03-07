@@ -28,7 +28,7 @@ unittest中最核心的四个概念是：`test case`, `test suite`, `test runner
 
 Basic example
 
-```python
+```py
 import unittest
 
 class TestStringMethods(unittest.TestCase):
@@ -95,7 +95,7 @@ TestCase **specific checks**
 
 further example
 
-```python
+```py
 import unittest
 
 class WidgetTestCase(unittest.TestCase):
@@ -155,7 +155,7 @@ python -m unittest discover -s <directory> -p '*_test.py'
 
 * 如果单元测试是对可选库的测试,应该要验证库是否存在,如果不存在则跳过该单元测试,例如[这个review][6]
 
-    ```python
+    ```py
     import unittest
     try:
         import cx_Oracle
@@ -169,7 +169,7 @@ python -m unittest discover -s <directory> -p '*_test.py'
 
 * 如果需要对日志进行测试,或者测试的变量在日志中,可以使用[unittest.Testcase.assertLogs][7]
 
-    ```python
+    ```py
     with self.assertLogs('foo', level='INFO') as cm:
         logging.getLogger('foo').info('first message')
         logging.getLogger('foo.bar').error('second message')
@@ -194,6 +194,16 @@ python -m unittest discover -s <directory> -p '*_test.py'
     # both py2 and py3
     import six
     six.assertCountEqual(self, l1, l2)
+    ```
+
+* `unittest.TestCase.assertRaises`,测试某个可能出现的异常
+
+    ```py
+    import mymod
+
+    class MyTestCase(unittest.TestCase):
+        def test_myfunc_raise(self):
+            self.assertRaises(SomeCoolException, mymod.myfunc)
     ```
 
 ## Ref

@@ -4,7 +4,7 @@
 
 python内置的装饰器,主要用于修饰装饰器,将原函数的元信息拷贝到装饰器里面的函数中,保证装饰器功能不会影响原函数的功能,例如有些依赖函数签名的代码执行就会出错
 
-```python
+```py
 # 没有用 functools.wraps 之前
 def logged(func):
     def with_logging(*args, **kwargs):

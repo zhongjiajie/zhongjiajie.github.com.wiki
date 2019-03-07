@@ -13,7 +13,7 @@ The doctest module searches for pieces of text that look like interactive Python
 
 定义一个python文件
 
-```python
+```py
 """
 This is the "example" module.
 
@@ -72,7 +72,7 @@ if __name__ == "__main__":
 
 然后运行该文件
 
-```python
+```py
 python example.py     # 如果test没有错误情况下默认不输出内容 如果错误会在最后一行输出错误的行数
 python example.py -v  # 选择用 `-v` 参数强行让代码输出内容
 ```

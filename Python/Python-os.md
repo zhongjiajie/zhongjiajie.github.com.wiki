@@ -8,7 +8,7 @@
 
 切换当前工作路径,如果有时候你只需要临时切换路径然后回来的,可以使用上下文管理器切换去目标路径然后回来
 
-```python
+```py
 from contextlib import contextmanager
 import os
 

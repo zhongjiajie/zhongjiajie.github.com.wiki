@@ -4,7 +4,7 @@
 
 自 Python 2.6 开始,namedtuple 就加入到 Python 里,用以 **只有少数属性** 但是没有方法的对象
 
-```python
+```py
 import collections
 nt = collections.namedtuple('nt', ['attr1', 'attr2'])
 # 相当于定义了一个类,类名是 nt 他有属性 attr1 attr2
@@ -13,7 +13,7 @@ nt = collections.namedtuple('nt', ['attr1', 'attr2'])
 
 元组(tuple)是 Python 中常见的数据类型之一，和列表(list)相似，不同的地方在于列表是可变数组，而tuple是一个不可变的数组，你不能改变元组中的值
 
-```python
+```py
 >>> bar = ("bob", 10)
 >>> bar[1] = 11
 Traceback (most recent call last):
@@ -25,7 +25,7 @@ TypeError: 'tuple' object does not support item assignment
 
 元组除了可以看做是不可变的列表之外，还可以当做没有字段名的记录(record)。比如从一个数据库的用户表中查询出一条记录包含有：姓名、性别、身高、体重这四个字段的值，用元组来表示这条记录是：
 
-```python
+```py
 name, gender, height, weight = ("jack", "female", 170, 120)
 ```
 
@@ -33,7 +33,7 @@ name, gender, height, weight = ("jack", "female", 170, 120)
 
 这时就可以用一种更加高级的元组叫 `namedtuple` ，《流畅的Python》上把它翻译为**具名元组**，取值时不再需要通过下标索引的方式来获取了
 
-```python
+```py
 from collections import namedtuple
 # 定义namedtuple类
 User = namedtuple("User", 'name gender height weight')
@@ -50,7 +50,7 @@ user.gender   #'female'
 
 定义 namedtuple 时，第一个参数就是元组的名字，这里很像我们自定义类中的类名，第二个参数是用空格隔开的字符串（也可以是字符串组成的列表），代表元组中的4个字段，相当于类中的4个属性。初始化方式和类的实例对象是一样的，如果用普通类来定义可表示为：
 
-```python
+```py
 class User:
 
     def __init__(self, name, gender, height, weight):
@@ -68,7 +68,7 @@ user.name  #'jack'
 
 namedtuple 其实是继承 tuple 的一个子类，它保留了 tuple 的特性，比如通过索引获取元素，切片功能，同样地，字段不能重新赋值
 
-```python
+```py
 >>> user[1:3]
 ('female', 170)
 
@@ -85,7 +85,7 @@ AttributeError: can't set attribute
 
 有序的字典表,会根据元素插入的先后顺序保持
 
-```python
+```py
 d = collections.OrderedDict()
 d['a'] = 'A'
 d['b'] = 'B'
@@ -101,7 +101,7 @@ for k, v in d.items():
 
 除了判断内容是否相等外,还要判断顺序是否相等
 
-```python
+```py
 # 有序字典判断是否相等
 d1 = collections.OrderedDict()
 d1['a'] = 'A'
@@ -140,7 +140,7 @@ print(d1 == d2)  # True
 
 将多个dict或其他映射组合在一起以创建单个可更新视图.通过`[]`查找基础映射,直到找到key为止.如果其中一个基础映射得到更新,这些更改将反映在ChainMap中.支持所有常用的字典方法.
 
-```python
+```py
 from collections import ChainMap
 toys = {'One': 10, 'Two': 20}
 computers = {'iMac': 1000, 'ThinkPad': 800}

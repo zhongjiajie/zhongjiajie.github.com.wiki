@@ -2,7 +2,7 @@
 
 ## 获取指定时区的时间
 
-```python
+```py
 from datetime import datetime
 from pytz import timezone
 

@@ -8,7 +8,7 @@ todo https://docs.python.org/3.7/library/operator.html
 
 这样做的好处是用户直接调用运算符,不需要了解`operator`的操作,程序打日志可以直接打印运算符的类型,如果传`operator`对象,会就比较难打印运算符类型了.
 
-```python
+```py
 import operator
 
 def get_operator_fn(op):

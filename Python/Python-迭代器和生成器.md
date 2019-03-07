@@ -12,7 +12,7 @@
 
 这两个方法是迭代器最基本的方法，一个用来获得迭代器对象，一个用来获取容器中的下一个元素。对于可迭代对象，可以使用内建函数`iter()`来获取它的迭代器对象
 
-```python
+```py
 #!/usr/bin/env python3
 l = [1, 2, 3]
 it = iter(l)
@@ -26,7 +26,7 @@ print(it.__next__())
 
 迭代器协议之后，就可以自定义迭代器了。实现了一个MyRange的类型，这个类型中实现了__iter__()方法，通过这个方法返回对象本身作为迭代器对象；同时，实现了next()方法用来获取容器中的下一个元素，当没有可访问元素后，就抛出StopIteration异常。
 
-```python
+```py
 class MyRange(object):
     def __init__(self, n):
         self.idx = 0
@@ -54,7 +54,7 @@ for i in myRange:
 
 在上面的例子中，myRange这个对象就是一个可迭代对象，同时它本身也是一个迭代器对象。看下面的代码，对于一个可迭代对象，如果它本身又是一个迭代器对象，就会有下面的问题，就没有办法支持多次迭代
 
-```python
+```py
 myRange = MyRange(3)
 
 print(myRange is iter(myRange))  # True 对象本身既是迭代器又是可迭代对象
@@ -64,7 +64,7 @@ print([i for i in myRange])      # [] 多次从开始迭代可迭代对象 初�
 
 为了解决上面的问题，可以分别定义可迭代类型对象和迭代器类型对象；然后可迭代类型对象的`__iter__()`方法可以获得一个迭代器类型的对象
 
-```python
+```py
 class Zrange:
     def __init__(self, n):
         self.n = n
@@ -97,7 +97,7 @@ print([i for i in myZrange])        # [0, 1, 2]
 
 其实，通过下面代码可以看出，list类型也是按照上面的方式，list本身是一个可迭代对象，通过iter()方法可以获得list的迭代器对象
 
-```python
+```py
 l = [1, 2, 3]
 
 print(l is iter(l))
@@ -110,7 +110,7 @@ print('__next__' in dir(iter(l)))
 
 在Python中，使用生成器可以很方便的支持迭代器协议。生成器通过生成器函数产生，生成器函数可以通过常规的def语句来定义，但是不用return返回，而是用`yield`一次返回一个结果，在每个结果之间挂起和继续它们的状态，来自动实现迭代协议。也就是说，**yield是一个语法糖**，内部实现支持了迭代器协议，同时yield内部是一个状态机，维护着挂起和继续的状态
 
-```python
+```py
 def zrange(n):
     i = 0
     while i < n:
@@ -128,7 +128,7 @@ print([i for i in zrange])
 
 从上面的例子也可以看到，生成器函数跟普通的函数是有很大差别的。结合上面的例子我们加入一些打印信息，进一步看看生成器的执行流程
 
-```python
+```py
 def zrange(n):
     print('begin do zrange')
     i = 0
@@ -164,7 +164,7 @@ print(zrange.__next__()
 
 在开始介绍生成器表达式之前，先看看我们比较熟悉的列表解析(List comprehensions)，列表解析一般都是下面的形式
 
-```python
+```py
 [expr for iter_var in iterable if cond_expr]
 ```
 
@@ -172,13 +172,13 @@ print(zrange.__next__()
 
 生成器表达式是在python2.4中引入的，当序列过长， 而每次只需要获取一个元素时，应当考虑使用生成器表达式而不是列表解析。生成器表达式的语法和列表解析一样，只不过生成器表达式是被()括起来的，而不是[]，如下
 
-```python
+```py
 (expr for iter_var in iterable if cond_expr)
 ```
 
 生成器表达式并不是创建一个列表，而是返回一个生成器，这个生成器在每次计算出一个条目后，把这个条目 yield 出来。 生成器表达式使用了"惰性计算"（lazy evaluation），只有在检索时才被赋值（evaluated），所以在列表比较长的情况下使用内存上更有效，如下：
 
-```python
+```py
 gen = (i for i in range(50) if i % 2 == 0)
 print(gen)
 print([i for i in gen])
@@ -186,7 +186,7 @@ print([i for i in gen])
 
 生成器表达式产生的生成器，它自身是一个可迭代对象，同时也是迭代器本身，如下：
 
-```python
+```py
 gen = (i for i in range(50) if i % 2 == 0)
 print('__iter__' in dir(gen))          # True
 print('__next__' in dir(gen))          # True
@@ -209,7 +209,7 @@ Python2.5中，yield语句变成了yield表达式，也就是说yield可以有�
 `close()`:
 这个方法用于**关闭**生成器，对关闭的生成器后再次调用next或send将抛出StopIteration异常
 
-```python
+```py
 def zrange(n):
     i = 0
     while i < n:

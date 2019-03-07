@@ -11,7 +11,7 @@ The method `seed([x])` sets the *integer starting value* used in generating rand
 
 [random-seed-what-does-it-do][1]:设定了seed,随机数生成序列都会确定,如果不提供会议当前时间为seed(保证了每次都是不用的random值)
 
-```python
+```py
 import random
 random.seed(3)  # set seed before other random method
 print "Random number with seed 3 : ", random.random() # will generate a random number
@@ -36,7 +36,7 @@ why need generate same random sequence
 
 从非空列表中随机抽取一个元素
 
-```python
+```py
 from random import choice
 choice(sequence)
 ```

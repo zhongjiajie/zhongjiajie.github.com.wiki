@@ -66,7 +66,7 @@
 
 * airflow创建用户
 
-```python
+```py
 import airflow
 from airflow import models, settings
 from airflow.contrib.auth.backends.password_auth import PasswordUser

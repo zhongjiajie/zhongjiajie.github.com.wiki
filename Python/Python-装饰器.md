@@ -6,7 +6,7 @@
 
 **入门主要以python之禅的教程**,谈装饰器前，还要先要明白一件事，Python 中的函数和 Java、C++不太一样，Python 中的函数可以像普通变量一样当做参数传递给另外一个函数
 
-```python
+```py
 def foo():
     print("foo")
 
@@ -18,7 +18,7 @@ bar(foo)
 
 装饰器本质上是一个 Python **函数或类**，它可以让其他函数或类在不需要做任何代码修改的前提下增加额外功能，装饰器的返回值也是一个函数/类对象。它经常用于**有切面需求的场景**，比如：插入日志、性能测试、事务处理、缓存、权限校验等场景，装饰器是解决这类问题的绝佳设计。有了装饰器，我们就可以抽离出大量与函数功能本身无关的雷同代码到装饰器中并继续重用。概括的讲，装饰器的作用就是为已经存在的对象添加额外的功能
 
-```python
+```py
 # 打印日志为例子
 def use_logging(func):
     logging.warn("%s is running" % func.__name__)
@@ -30,7 +30,7 @@ def foo():
 use_logging(foo)
 ```
 
-```python
+```py
 def use_logging(func):
 
     def wrapper():
@@ -51,7 +51,7 @@ use_logging 就是一个装饰器，它一个普通的函数，它把执行真�
 
 此时会发现还是要为程序多添加一句`foo = use_logging(foo)`,python提供了`@`的语法糖,用于省略`foo = use_logging(foo)`这样的赋值功能
 
-```python
+```py
 def use_logging(func):
     def wrapper():
         logging.warn("%s is running" % func.__name__)
@@ -65,7 +65,7 @@ foo()
 
 ### 装饰有参数的函数
 
-```python
+```py
 # 相当于 foo = use_logging(foo) 返回的是一个 wrapper 函数, 然后调用 wrapper(name, age=None, height=None)
 def use_logging(func):
     def wrapper(*args, **kwargs):
@@ -82,7 +82,7 @@ def foo(name, age=None, height=None):
 
 装饰器还有更大的灵活性，例如带参数的装饰器。装饰器的语法允许我们在调用时，提供其它参数，比如@decorator(a)。这样，就为装饰器的编写和使用提供了更大的灵活性。比如，我们可以在装饰器中指定日志的等级，因为不同业务函数可能需要的日志级别是不一样的
 
-```python
+```py
 def use_logging(level):
     def decorator(func):
         def wrapper(*args, **kwargs):
@@ -103,7 +103,7 @@ foo()
 
 相比函数装饰器，类装饰器具有灵活度大、高内聚、封装性 可继承性(详见[Python进阶-装饰器][3])等优点。使用类装饰器主要依靠类的`__call__`方法，当使用 @ 形式将装饰器附加到函数上时，就会调用此方法。
 
-```python
+```py
 class Foo(object):
     def __init__(self, func):
         self._func = func
@@ -120,7 +120,7 @@ bar()
 
 ### functools.wraps 找回被装饰函数的元信息
 
-```python
+```py
 from functools import wraps
 def logged(func):
     @wraps(func)  # with_logging = wraps(with_logging)
@@ -138,7 +138,7 @@ def f(x):
 
 ### 多个装饰器
 
-```python
+```py
 @a
 @b
 @c

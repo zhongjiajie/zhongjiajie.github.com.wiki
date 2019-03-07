@@ -20,7 +20,7 @@
     - [[Python-tempfile]]
     - [[Python-unittest]]
   - FAQ
-    - [[Python-FAQ]]
+    - [[Python/Python-FAQ]]
 
 - Java
   - [[Java书籍视频]]

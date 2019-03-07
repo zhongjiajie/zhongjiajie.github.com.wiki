@@ -20,7 +20,7 @@
 
 ### timeit
 
-```python
+```py
 import timeit
 def timeit_add(a, b):
     return a + b
@@ -34,7 +34,7 @@ timeit.timeit('def timeit_add(a, b): return a + b; timeit_add(1 ,3)', number = 1
 
 [SO-How do I check if a variable exists][5]
 
-```python
+```py
 # To check the existence of a local variable
 if 'myVar' in locals():
     # myVar exists.

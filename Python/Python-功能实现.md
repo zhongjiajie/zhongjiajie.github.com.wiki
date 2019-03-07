@@ -29,14 +29,14 @@ The f in *f-strings* may as well stand for *fast*:f-strings are faster than both
   * `"Hello, {1}. You are {0}.".format(age, name)`: reference variables by their index
   * with param assignment
 
-    ```python
+    ```py
     person = {'name': 'Eric', 'age': 74}
     "Hello, {name}. You are {age}.".format(name=person['name'], age=person['age'])
     ```
 
   * unpackage with dict
 
-    ```python
+    ```py
     person = {'name': 'Eric', 'age': 74}
     "Hello, {name}. You are {age}.".format(**person)
     ```
@@ -44,7 +44,7 @@ The f in *f-strings* may as well stand for *fast*:f-strings are faster than both
 * *f-Strings*: A New and Improved Way to Format Strings in Python 3.6
   * similar to the `str.format()` but less verbose
 
-    ```python
+    ```py
     name = "Eric"
     age = 74
     f"Hello, {name}. You are {age}."
@@ -54,7 +54,7 @@ The f in *f-strings* may as well stand for *fast*:f-strings are faster than both
     * `f"{2 * 37}"`: return '74'
     * `name = "Eric Idle"; f"{name.lower()} is funny."`: lower the str, return 'eric idle is funny.'
     * user defind function
-      ```python
+      ```py
       def to_lowercase(input):
           return input.lower()
       name = "Eric Idle"
@@ -143,7 +143,7 @@ class reversed(object)
 * 列表解析创建: `[str(n) for n in range(2, 11)]`创建`["2","3","4","5","6","7","8","9","10"]`
 * 创建嵌套的list: 正确的创建方式应该是`l = [['_'] * 3 for i in range(3)]`,此时的标记才是正确的,如`l[1][2]='X';`l的值是`[['_', '_', '_'], ['_', '_', 'X'], ['_', '_', '_']]`.如果使用`l = [['_'] * 3] * 3`初始值可以得到与前一种方式类似的结果,但是其实际情况是创建了指向`['_', '_', '_']`的三个引用,更新值的时候会有所不同`l[1][2]='X'`,此时的l值是`[['_', '_', 'X'], ['_', '_', 'X'], ['_', '_', 'X']]`
 
-  ```python
+  ```py
   # 方法一类似, 每次生成一个新对象 append 到 l 中
   l = []
   for i in range(3):
@@ -161,7 +161,7 @@ class reversed(object)
 
 * 列表通过符号拼接成字符串
 
-```python
+```py
 # 1
 a = ["1", "2", "3", "test", "tmp"]
 "/".join(a)
@@ -182,7 +182,7 @@ os.path.join(*map(str, a)  # 只能时路径分隔符,但是会自动合并多�
 
 ### 实现两个列表相减
 
-```python
+```py
 # list1 - list2
 [i for i in list1 if i not in list2]
 # 或者新建一个类对减法进行重载
@@ -228,7 +228,7 @@ z = x - y
 
 list本身可以通过`append`以及`pop(index)`完成一些列的操作,但是在`pop`或者在头部`insert(0, e)`的时候由于要移动移动整个列表的全部元素,所以会很慢,如果想要实现队列的功能,最好使用`collections.deque`,他专门用于在列表的两边进行快速插入和弹出
 
-```python
+```py
 from collections import deque
 queue = deque(["Eric", "John", "Michael"])
 queue.append("Terry")
@@ -244,7 +244,7 @@ queue  # ["John", "Michael", "Terry"]
 * 简单的列表解析: `[x**2 for x in range(10)]`得到的是`0-9`的平方列表,相当于`for x in range(10): x**2`
 * 复杂点的列表解析: `[(x, y) for x in [1,2,3] for y in [3,1,4] if x != y]`拥有多个`for`或者`if`的列表解析,相当于
 
-   ```python
+   ```py
    combs = []
    for x in [1,2,3]:
        for y in [3,1,4]:
@@ -255,7 +255,7 @@ queue  # ["John", "Michael", "Terry"]
 * 递进处理列表解析数据: `vec = [[1,2,3], [4,5,6], [7,8,9]];[num for elem in vec for num in elem];`得到的是`[1, 2, 3, 4, 5, 6, 7, 8, 9]`
 * 嵌套列表
 
-    ```python
+    ```py
     matrix = [[1, 2, 3, 4],[5, 6, 7, 8],[9, 10, 11, 12]]
     [[row[i] for row in matrix] for i in range(4)]
     # [[1, 5, 9], [2, 6, 10], [3, 7, 11], [4, 8, 12]]
@@ -303,7 +303,7 @@ queue  # ["John", "Michael", "Terry"]
 
 ### 转化成kv对
 
-```python
+```py
 d = {
     "key1": "val1",
     "key2": "val2"
@@ -314,7 +314,7 @@ pair = ["{0}={1}".format(k, v) for k, v in d.items()]
 
 ### 过滤已有字典部分值
 
-```python
+```py
 # 用字典解析
 # py2
 res = dict((k,v) for k,v in kwargs.iteritems() if v is not None)
@@ -324,7 +324,7 @@ res = {k:v for k,v in kwargs.items() if v is not None}
 
 * 检测 Pyhton 版本，py2还是py3
 
-```python
+```py
 import sys
 
 if sys.version_info[0] < 3:
@@ -350,7 +350,7 @@ for i, v in enumerate(list, 1):
 
 * 嵌套列表解析
 
-```python
+```py
 l = [['40', '20', '10', '30'], ['20', '20', '20', '20', '20', '30', '20']]
 [[float(y) for y in x] for x in l]
 ```
@@ -362,7 +362,7 @@ tuple和list看起来非常类似,但是他们有明显不同的使用情况和�
 * tuple是不可变对象,通常用来存放异构数据,然后通过unpack或者index来访问里面的内容,或者通过`collections.nametuple`的属性来访问
 * list是可变对象,通常存放同类型的数据,然后通过遍历的方式访问元素
 
-```python
+```py
 # 一般tuple的定义和赋值
 t = 12345, 54321, 'hello!' # (12345, 54321, 'hello!')
 t[0]  # 12345
@@ -382,7 +382,7 @@ singleton = 'hello',  # 声明一个元素的tuple,注意最后的逗号, 或者
 
 set是一个无序集合,没有重复元素,能实现快速检测元素是否存在及元素去重.创建集合使用`set`或者`{}`,其中如果要创建空集合只能使用`set()`,因为`{}`会默认创建一个新字典
 
-```python
+```py
 basket = {'apple', 'orange', 'apple', 'pear', 'orange', 'banana'} # {'orange', 'banana', 'pear', 'apple'}
 # fast membership testing
 'orange' in basket  # True
@@ -404,7 +404,7 @@ a = set('abracadabra')  # a = {'a','b','r','a','c','a','d','a','b','r','a'}
 
 断言方法,它有助于在程序的早期发现问题,而不是等到程序后期才发现条件不符合`assert is a statement and not a function even in python3`,所以不能使用`assert(condition)`,使用的标准是`assert <condition>, "assertion failed output"`
 
-```python
+```py
 # telling the program to test that condition, and immediately trigger an error if the condition is false
 assert condition
 # equivalent
@@ -444,7 +444,7 @@ if not condition:
 
 bisect 可以用来建立一个用数字作为索引的查询表格,比如说把分数和成绩
 
-```python
+```py
 def grade(score, breakpoints=[60, 70, 80, 90], grades='FDCBA'):
     i = bisect.bisect(breakpoints, score)
     return grades[i]
@@ -463,7 +463,7 @@ python3 -m http.server
 
   * 通过`os.system`模块
 
-    ```python
+    ```py
     import os
 
     bash_commnad = 'ls -al'
@@ -472,7 +472,7 @@ python3 -m http.server
 
   * 推荐用法：通过`subprocess`模块，参考[Calling an external command in Python][1]
 
-    ```python
+    ```py
     import subprocess
 
     p = subprocess.Popen('ls', shell=True, stdout=subprocess.PIPE, stderr=subprocess.STDOUT)
@@ -484,7 +484,7 @@ python3 -m http.server
 
 * python日期处理
 
-```python
+```py
 from datetime import datetime, timedelta
 
 # 今天日期
@@ -520,7 +520,7 @@ print(datetime.datetime.fromtimestamp(int("1284101485")).strftime('%Y-%m-%d %H:%
 
 * 获取父目录名 [这里][2]
 
-```python
+```py
 # python2
 # 目录结构的父目录
 import os
@@ -536,7 +536,7 @@ print(pathlib.Path(__file__).parent.parent)
 
 * 类处理中`__init__`部分默认值为None，如果没有话的化为列表
 
-```python
+```py
 class tmp(object):
     def __init__(self, a, b=None):
         self.a = a
@@ -545,7 +545,7 @@ class tmp(object):
 
 * 切割字符串
 
-```python
+```py
 test = 'abc|def;gh'
 # 普通切割
 test.split('|')
@@ -558,7 +558,7 @@ re.split('\||;', test)
 
 ### 生成临时文件夹
 
-```python
+```py
 import errno
 import shutil
 from tempfile import mkdtemp
@@ -580,7 +580,7 @@ def TemporaryDirectory(suffix='', prefix=None, dir=None):
 
 ### Python使用临时文件存储内容
 
-```python
+```py
 from tempfile import NamedTemporaryFile
 
 tmpfile = NamedTemporaryFile()
@@ -599,7 +599,7 @@ with opne(tmpfile.name) as f:
 
 ### 获取文件行数
 
-```python
+```py
 # 单行代码完成统计,内存较为友好
 num_lines = sum(1 for line in open(file_path) if line.rstrip())
 # 如果要做得更好,比如open完了之后close文件,如果文件不能打开报错等
@@ -621,7 +621,7 @@ def count_file_lines(file_path):
 
 ### 命令行获取用户密码
 
-```python
+```py
 import getpass
 pswd = getpass.getpass('Password:')
 ```
@@ -634,7 +634,7 @@ pswd = getpass.getpass('Password:')
 
 numpy提示`numpy.dtype size changed`[RuntimeWarning: numpy.dtype size changed, may indicate binary incompatibility][6]
 
-```python
+```py
 import warnings
 warnings.filterwarnings("ignore", message="numpy.dtype size changed")
 warnings.filterwarnings("ignore", message="numpy.ufunc size changed")

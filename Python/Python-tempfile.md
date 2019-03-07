@@ -4,7 +4,7 @@
 
 最常用的方法,生成一个有名称的临时文件
 
-```python
+```py
 import tempfile
 
 # create a temporary file and write some data to it
@@ -28,7 +28,7 @@ with tempfile.TemporaryFile() as fp:
 
 * 不删除临时文件的方法
 
-```python
+```py
 f = tempfile.NamedTemporaryFile(delete=False)
 f.name
 f.write(b"Hello World!\n")
@@ -42,7 +42,7 @@ os.path.exists(f.name)  # False
 
 有名称的临时文件夹,**New in version 3.2**
 
-```python
+```py
 with tempfile.TemporaryDirectory() as tmpdirname:
     print('created temporary directory', tmpdirname)
 # directory and contents have been removed
@@ -50,7 +50,7 @@ with tempfile.TemporaryDirectory() as tmpdirname:
 
 如果想要在python3.2之前使用临时文件夹的功能,可以自己用上下文管理器写一个
 
-```python
+```py
 import errno
 import shutil
 from tempfile import mkdtemp
