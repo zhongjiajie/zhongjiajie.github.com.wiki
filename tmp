@@ -14,7 +14,7 @@ https://stackoverflow.com/questions/22279368/exporting-data-from-hive-table-to-l
 ## todo
 
 stars差airflow-luigi:
-```shell
+```sh
 airflow=$(curl --silent 'https://api.github.com/repos/apache/airflow' | jq '.watchers_count')
 luigi=$(curl --silent 'https://api.github.com/repos/spotify/luigi' | jq '.watchers_count')
 echo $(expr "$airflow" - "$luigi")
@@ -65,7 +65,7 @@ https://rpy2.readthedocs.io/en/version_2.8.x/overview.html#installation
 https://cran.r-project.org/
 https://github.com/rocker-org/rocker/blob/a7ecee9111f3b5dde35555d338a0e30401f5c095/r-base/Dockerfile
 
-```shell
+```sh
     Complete output from command python setup.py egg_info:
     Error: Tried to guess R's HOME but no command 'R' in the PATH.
 ```

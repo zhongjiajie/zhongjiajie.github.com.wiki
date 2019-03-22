@@ -1,1 +1,1 @@
-zhongjiajie's wiki is a place to take my usual note.
+zhongjiajie's wiki is a site share my personal note.

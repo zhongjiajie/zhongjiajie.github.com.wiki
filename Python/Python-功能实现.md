@@ -54,6 +54,7 @@ The f in *f-strings* may as well stand for *fast*:f-strings are faster than both
     * `f"{2 * 37}"`: return '74'
     * `name = "Eric Idle"; f"{name.lower()} is funny."`: lower the str, return 'eric idle is funny.'
     * user defind function
+
       ```py
       def to_lowercase(input):
           return input.lower()
@@ -109,7 +110,7 @@ The f in *f-strings* may as well stand for *fast*:f-strings are faster than both
 
 对序列进行排序,可指定排序的key及是否倒序
 
-```shell
+```sh
 sorted(iterable, /, *, key=None, reverse=False)
    Return a new list containing all items from the iterable in ascending order.
    A custom key function can be supplied to customize the sort order, and the
@@ -122,7 +123,7 @@ sorted(iterable, /, *, key=None, reverse=False)
 
 调转序列顺序
 
-```shell
+```sh
 class reversed(object)
   reversed(sequence) -> reverse iterator over values of the sequence
   Return a reverse iterator
@@ -342,7 +343,7 @@ else:
 * 列表
 * 循环列表带上序号
 
-```shell
+```sh
 # 指定序号从1开始，不然默认从零开始
 for i, v in enumerate(list, 1):
     print(i, v)
@@ -452,7 +453,7 @@ def grade(score, breakpoints=[60, 70, 80, 90], grades='FDCBA'):
 
 ## open simple http server, get method only
 
-```shell
+```sh
 # python 2
 python2 -m SimpleHTTPSerer
 # python 3
@@ -648,7 +649,7 @@ Python相比静态语言最大的特点是有一个交互式控制台(REPL)(read
 
 部分情况下需要从源码编译二进制文件,编译安装的时候可能回提示ssl错误,或者说安装成功但是在REPL中`import ssl`时特使ssl未找到,都是因为安装环境没有满足要求导致的.需要进行如下操作
 
-```shell
+```sh
 # 安装必需的包
 apt-get install openssl libssl-dev
 

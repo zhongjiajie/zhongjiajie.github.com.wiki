@@ -1,22 +1,58 @@
 # Airflow-contrib
 
+You need to take care of when you contribution to Apache Airflow.
+
+## 项目相关
+
+* 建议: 设置邮箱收件形式,以对话形式显示邮件列表
+* 如果涉及较大的代码改动,应该想发邮箱给社区讨论,讨论成功后再进行代码修改
+* 如果改动不大,就要先想之前的人为什么要这样写,在项目和使用者的角度考虑这个更改会带来什么样弊端影响[PR-4933][10]
+* 别人review了代码之后,如果有suggest可以将suggest接受,Airflow允许`git push -f`
+* 如果Jira ticket重复了,应该使用较早之前的作为PR的依据并关掉新建的ticket(减少维护者的压力),因为别人可能一直在等到修复这个工作(或者这个feature)
+
 ## code
 
-* 对于Fix任何代码,尽量都要增加单元测试,为了让别人重构时能够更好的测试,连[log都可以增加测试][2]
-* 写代码时候要和项目尽量统一,但是不能一味和别人一样,要知道这样写的原因,看看有没有改进的空间,不然会出现[类似这样][3]的低级代码
-* 增加功能或者修复bug的时候要看看是否缺少单元测试和文档,如果缺少则需要补充相应的
-* Operator的模板字段使用的是[Sphinx-generated documentation][4],使用`[START translate_template_fields]`以及`[END translate_template_fields]`完成文档内容的生成,而不是无用的注释
-* 如果引用了extra package,在单元测试的时候可以使用`try/except ImportError`以及作用在class上的`@unittest.skipIf`跳过单元测试
-* 如果文档引用了大段代码,应该将代码放到example,然后在文档中用链接的方式引用代码
+### 全局
 
-## pipline
-
-* 别人review了代码之后,如果有suggest可以将suggest接受,Airflow允许`git push -f`
-
-## project
-
-* 设置邮箱收件形式,以对话形式显示邮件列表
 * [minor changes no need for JIRA ticket][1]: just doc change or python docstring change
+* 日志使用`self.log('%s', var)`而不是`format`或者`f-string`: [PR-3980][6]
+* 不建议在constructor中写`get_connection`,会带来性能问题: [comment-PR-4903][7]
+* 想要实现一个功能尽量使用一个方式.如果有很多不同的途径实现同一个功能可能会引起不必要的疑问: [Support list tasks as upstream in chain][8]
+* 对于Fix任何代码,尽量都要增加单元测试,为了让别人重构时能够更好的测试,连[log都可以增加测试][2]
+* 如果文档引用了大段代码,应该将代码放到example,然后在文档中用链接的方式引用代码
+* 写代码时候要和项目尽量统一,但是不能一味和别人一样,要知道这样写的原因,看看有没有改进的空间,不然会出现[类似这样][3]的低级代码
+* 函数/方法`remove`和`deprecated`的不同,`remove`是将函数从代码中移除,`deprecated`是函数还在代码中存在,但是调用的时候给使用者一个`warning`
+
+### doc
+
+* 如果有新加的hook/operator,需要在`airflow/docs/code.rst`对应的位置增加说明,让API文档自动生成.最好也要在`airflow/docs/howto`中增加该hook/operator的说明
+* 对于`UPDATING.md`的修改,只记录在`## master`section后面就行,不要写明具体的update版本,因为release是PMC/committer通过cherry-pick到release分支的.[PR-4940][9]
+
+### test
+
+* 如果引用了extra package,在单元测试的时候可以使用`try/except ImportError`以及作用在class上的`@unittest.skipIf`跳过单元测试
+* 增加功能或者修复bug的时候要看看是否缺少单元测试和文档,如果缺少则需要补充相应的
+
+### bin
+
+### hook/operator
+
+* Operator的模板字段使用的是[PR][4],使用`[START translate_template_fields]`以及`[END translate_template_fields]`完成文档内容的生成,而不是无用的注释
+
+### webserver
+
+### scheduler
+
+### executor
+
+## dev
+
+* 安装Airflow的时候,需要安装`apache-airflow[devl]`,如果zsh会报错,需要更正的命令是`pip install 'apache-airflow[devel]'`
+* 在本地使用`airflow webserver -p 8080`可能会报`FileNotFoundError: [Errno 2] No such file or directory: 'gunicorn'`这是因为airflow webserver启动时会调用subprocess.Popen创建子进程,webserver使用gunicorn,需要将`gunicorn`加入到`$PATH`中: `export PATH=${PATH}:/home/admin/python3.6/bin`或者建立软链接`ln –fs /home/admin/python3.6/bin/gunicorn/bin/gunicorn /bin/gunicorn`(如果使用virtualenv,需要找到virtualenv的路径)
+
+## 疑问(to be delete)
+
+* hook是怎么使用的,如果初始化后存在是会继续保留的么,那对`self.var`赋值之后可以继续使用?[这里][100]
 
 ---
 
@@ -25,3 +61,11 @@
 [3]: https://github.com/apache/airflow/pull/4584#discussion_r250978334
 [4]: https://github.com/apache/airflow/pull/4755#discussion_r259823609
 [5]: https://github.com/apache/airflow/pull/4584#discussion_r250979887
+[6]: https://github.com/apache/airflow/pull/4804
+[7]: https://github.com/apache/airflow/pull/4903#discussion_r264924298
+[8]: https://github.com/apache/airflow/pull/4779#issuecomment-473930751
+[9]: https://github.com/apache/airflow/pull/4940#discussion_r266737217
+[10]: https://github.com/apache/airflow/pull/4933#issuecomment-473927612
+[11]: https://github.com/apache/airflow/pull/4940#discussion_r267827256
+
+[100]: https://github.com/apache/airflow/pull/4903#discussion_r264949505

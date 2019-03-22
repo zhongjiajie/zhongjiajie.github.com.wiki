@@ -1,56 +1,96 @@
 [[Home]]
 
+- Apache
+  - Airflow
+    - [[Airflow-contrib]]
+    - [[Airflow-dev]]
+    - [[Airflow-user]]
+    - [[How-to-join-airflow-slack-china]]
+  - Hadoop
+    - [[Hadoop测试环境]]
+  - Hive
+    - [[Beeline教程]]
+    - [[HIVE-ddl]]
+    - [[HIVE-dml]]
+    - [[Hive]]
+    - [[HiveSQL功能实现]]
+    - [[Hive之UDF及MR]]
+  - Spark
+  - [[Apache指南]]
+  - [[Yarn]]
+  - [[Zookeeper]]
+  - [[如何贡献代码]]
+- Book
+  - [[SQL必知必会]]
+- CS-else
+  - [[DM书籍视频]]
+  - [[Shadowsocks]]
+  - [[Tool]]
+  - [[Windows]]
+  - [[数据结构与算法]]
+  - [[机器学习]]
+  - [[架构相关]]
+  - [[计算机基础]]
+  - [[面试相关]]
+- Container
+  - [[Docker]]
+  - [[Docker从入门到实践]]
+- DBS
+  - [[Elasticsearch]]
+  - [[Elasticsearch_test]]
+  - [[MongoDB]]
+  - [[MySQL]]
+  - [[Oracle]]
+  - [[Redis]]
+  - [[SQL]]
+  - [[数据仓库]]
+- Git
+  - [[Git]]
+  - [[Github page相关]]
+  - [[Github-help]]
+  - [[Github写作指南]]
+  - [[Git教程-廖雪峰]]
+  - [[Git相关积累]]
+- IDE
+  - [[Jetbrains ide使用指南]]
+  - [[vscode]]
+- Java
+  - [[Java基础]]
+  - [[Java基础学习笔记]]
+- Linux
+  - [[Linux]]
+  - [[Linux书籍视频]]
+  - [[Linux疑难排错]]
+  - [[Linux相关概念]]
+  - [[The-Linux-Command-Line]]
+  - [[shell命令汇总]]
+  - [[ubuntu常用软件安装和配置]]
+  - [[vim相关操作]]
 - Python
-  - 基础
-    - [[Python-功能实现]]
-    - [[Python-时间相关]]
-    - [[Python-魔术方法]]
-    - [[Python-装饰器]]
-    - [[Python-迭代器和生成器]]
-    - [[Python-range-and-xrange]]
-  - 内置模块
+  - Standard-Library
     - [[Python-collections]]
-    - [[Python-doctest]]
+    - [[Python-flake8]]
     - [[Python-functools]]
-    - [[Python-itertools]]
+    - [[Python-itertool]]
     - [[Python-logging]]
     - [[Python-math]]
+    - [[Python-operator]]
     - [[Python-os]]
     - [[Python-random]]
     - [[Python-tempfile]]
     - [[Python-unittest]]
-  - FAQ
-    - [[Python-FAQ]]
-
-- Java
-  - [[Java书籍视频]]
-  - [[Java基础学习笔记]]
-  - [[Java基础]]
-
-- Database
-  - [[MySQL]]
-  - [[Oracle]]
-  - [[MongoDB]]
-  - [[sqlite]]
-  - [[Redis]]
-
-- Big Data
-  - [[Hadoop测试环境]]
-  - [[数据仓库]]
-  - [[Hive]]
-  - [[Elasticsearch]]
-
-- Data mining
-  - [[DM书籍视频]]
-  - [[统计数学]]
-  - [[数据结构]]
-  - [[机器学习]]
-  - [[深度学习]]
-
-- CS
-  - [[计算机基础]]
-  - [[Linux]]
-  - [[Windows]]
-  - [[Docker]]
-  - [[Git]]
-  - [[Tool]]
+  - Thrid-Part
+    - [[Python-doctest]]
+    - [[Python-zope.deprecation]]
+  - [[Python-FAQ]]
+  - [[Python-pip]]
+  - [[Python-range-and-xrange]]
+  - [[Python-功能实现]]
+  - [[Python-异常]]
+  - [[Python-时间相关]]
+  - [[Python-装饰器]]
+  - [[Python-迭代器和生成器]]
+  - [[Python-魔术方法]]
+- Web
+  - [[Restful_api]]
+- [[TODO]]
