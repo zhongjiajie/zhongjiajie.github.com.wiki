@@ -1,5 +1,3 @@
-[[Home]]
-
 - Apache
   - Airflow
     - [[Airflow-contrib]]
@@ -58,16 +56,19 @@
   - [[Java基础]]
   - [[Java基础学习笔记]]
 - Linux
-  - [[Linux]]
-  - [[Linux书籍视频]]
-  - [[Linux疑难排错]]
-  - [[Linux相关概念]]
+  - [[Linux系统相关]]
   - [[The-Linux-Command-Line]]
-  - [[shell命令汇总]]
+  - [[shell命令-按关键字]]
+  - [[shell命令-按功能]]
   - [[ubuntu常用软件安装和配置]]
   - [[vim相关操作]]
 - Python
-  - Standard-Library
+  - Python-数据结构
+    - [[Python-dict]]
+    - [[Python-list]]
+    - [[Python-set]]
+    - [[Python-str]]
+  - Python-标准库
     - [[Python-collections]]
     - [[Python-flake8]]
     - [[Python-functools]]
@@ -79,7 +80,7 @@
     - [[Python-random]]
     - [[Python-tempfile]]
     - [[Python-unittest]]
-  - Thrid-Part
+  - Python-第三方库
     - [[Python-doctest]]
     - [[Python-zope.deprecation]]
   - [[Python-FAQ]]
