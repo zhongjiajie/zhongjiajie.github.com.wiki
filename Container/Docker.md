@@ -13,6 +13,7 @@
   * [Docker 中国官方镜像加速][4]
   * [Docker官网解释的加速引擎][5]
   * [注册并使用阿里云镜像库][6]
+* 配置指定Docker运行的文件夹(放置images container),通过修改`daemon.json`增加`data-root`来指定非默认目录,如果已经运行了一段时间,还需要将之前的数据通过`rsync`同步到新的目录.[so-docker image installation directory][19],[详细步骤][20]
 
 ### 基础知识
 
@@ -32,9 +33,17 @@ services:
     image: postgres
 ```
 
+## 基础命令
+
 ### run
 
 * 增加hosts到`/etc/hosts`文件中`docker run --add-host parameter`,如果使用docker-compose用的时`extra_hosts`关键字[How to update /etc/hosts file in Docker image during “docker build”][15]
+
+### ps
+
+* `docker ps`: 查看正在运行的容器
+* `docker ps -a`: 查看全部容器包括已经退出的容器
+* `docker ps -s`: 查看正在运行的容器信息(**包括大小**)
 
 ### cp
 
@@ -61,6 +70,15 @@ Copy files/folders between a container and the local filesystem.
   * `upper`: transforms a string into its uppercase representation
   * `println`: prints each value on a new line
 
+### system
+
+* `docker system prune`: clean up all images, containers, networks, volumes not used,[offical-system][18]
+* `docker system prune -a --volumes`: clear all including volumes, **只要是没有container使用的volumes都会被清除,这可能会带来关键数据丢失的问题,使用前请注意**
+
+### tag
+
+* `docker tag SRC:TAG DEST:TAG`或者使用images id`docker tag d583c3ac45fd DEST:TAG` and `docker rmi SRC:TAG/IMAGE-ID`,参照[Docker how to change repository name or rename image][11]
+
 ### 基本命令
 
 * [[/img/docker-basic-command.png|docker-basic-command]]
@@ -84,7 +102,7 @@ Copy files/folders between a container and the local filesystem.
 * [docker-compose v2 + external container](https://stackoverflow.com/questions/39067295/docker-compose-external-container)
 * docker 显示容器的IP `docker inspect -f '{{range .NetworkSettings.Networks}}{{.IPAddress}}{{end}}' container_name_or_id` 参见[how to get a docker containers ip address from the host](https://stackoverflow.com/questions/17157721/how-to-get-a-docker-containers-ip-address-from-the-host)
 
-## dockerfile
+## Dockerfile
 
 ## docker-compose
 
@@ -111,7 +129,6 @@ Copy files/folders between a container and the local filesystem.
 * docker-mysql用数据卷自定义配置之后connect mysql会变慢，可以在自定义配置文件section **mysqld**增加`skip-name-resolve`选项
 * docker-mysql自定义文件编码section **mysql**&**client** default-character-set=utf8 并且 section **mysqld** `character-set-server=utf8`
 * [docker Hub Automated Build with specify tag][10]
-* rename images or change name `docker tag src_img:latest myname/dest_img:latest` or `docker tag d583c3ac45fd myname/dest_img:latest` and `docker rmi src_img`,参照[Docker how to change repository name or rename image][11]
 * docker build如果上一次运行成功,下次再运行会直接使用cache,`docker build --no-cache`可以指定不使用cache,[How to force docker for clean build of an image][12]
 * docker默认的registry地址`https://index.docker.io/v1/`,可以通过`docker info | grep -i registry`得到docker中所有的信息.如果国内镜像仓库中部分镜像没有更新(例如自己编译的镜像没有及时更新),`docker pull registry.hub.docker.com/library/busybox`
 
@@ -163,3 +180,6 @@ Copy files/folders between a container and the local filesystem.
 [15]: https://stackoverflow.com/a/38306666
 [16]: https://unix.stackexchange.com/a/225845
 [17]: https://docs.docker.com/config/formatting/#json
+[18]: https://docs.docker.com/engine/reference/commandline/system_prune
+[19]: https://stackoverflow.com/a/50217666/7152658
+[20]: https://blog.adriel.co.nz/2018/01/25/change-docker-data-directory-in-debian-jessie

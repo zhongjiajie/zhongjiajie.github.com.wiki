@@ -18,6 +18,9 @@
 
 ```py
 for root, dirs, files in os.walk(PATH):
+    # 可以在这里进行一些必要的操作
+    # 如过滤文件夹 dirs[:] = [d for d in dirs if d not in exclude]
+    # 文件夹排序 dirs.sort()
     print(root, dirs, files)
     print("---> start next walk.")
 ```

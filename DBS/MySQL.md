@@ -1,5 +1,7 @@
 # MySQL
 
+[MySQL Reference Manual - latest]
+
 ## 配置相关
 
 * 通过conf文件[配置编码][2]
@@ -22,6 +24,8 @@ default-character-set=utf8
 
 ## 新建相关
 
+### 用户及数据库
+
 ```sh
 # 新建用户并设置密码
 create user 'username'@'localhost' identified by 'password';  # 如果想要都能访问就 'username'@'%'
@@ -30,6 +34,18 @@ flush privileges;
 # 新建数据库并指定数据库编码以及字符序 CHARSET指定数据库编码 COLLATE指定字符序
 # mysql的字符序遵从命名惯例。以_ci(表示大小写不敏感)，以_cs(表示大小写敏感)，以_bin(表示用编码值进行比较)
 create database test DEFAULT CHARSET utf8 COLLATE utf8_general_ci;
+```
+
+### 表
+
+#### 创建表
+
+```sql
+CREATE TABLE person (
+  number INT(11),
+  name VARCHAR(255),
+  birthday DATE
+);
 ```
 
 ## 基础知识
@@ -323,13 +339,16 @@ for (Map m : hourStats) {
 * 查看mysql的警告： `show warnings;`
 * 求表里分组的最大值的记录: [SQL select only rows with max value on a column][4]
   * 如果要求的只有两列数据
+
     ```sql
     select id
          , max(rev)
     from yourtable
     group by id
     ```
+
   * 如果除了分组列和值列还有别的列
+
     ```sql
     select a.id
          , a.rev
@@ -377,6 +396,7 @@ for (Map m : hourStats) {
         and a.score < b.score
     );
     ```
+
 * 查看表里的`top n`条记录,[MySQL获取分组后的TOP 1和TOP N记录][5]
 
   ```sql
@@ -415,3 +435,4 @@ for (Map m : hourStats) {
 [9]: https://stackoverflow.com/a/1676573/7152658
 [10]: https://stackoverflow.com/a/20887040/7152658
 [11]: https://stackoverflow.com/a/5467583/7152658
+[12]: https://dev.mysql.com/doc/refman/8.0/en

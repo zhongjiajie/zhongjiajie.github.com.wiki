@@ -62,7 +62,7 @@ You need to take care of when you use Apache Airflow in daily work.
 * up to 2019-01-28,CI test还是会无缘无故的报错,[目前还没有人有空解决这个问题][14]
 * 新建PR写代码的时候应该参照相似的模块的写法,但是也要理解这个写法的目的,不能为了仿照而仿照,如[这个][15]这多设计的不合理是应该更早的时候发现的,不要submit之后浪费PMC成员的时间
 * 在PR的过程中如果遇到了一个新的bug,就要考虑能不能把这个bug放在同一个PR里面,如果不能就要单独起一个jira ticket和PR完成[这个操作][16]
-* 如果只是修改文档,可以在commit信息加入`[ci skip]`帮助ASF省钱[这个PR][17]中有相关的解答
+
 
 ## tmp
 

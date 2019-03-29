@@ -33,6 +33,9 @@
 * provide: 提供
 * I would like to hear yours opinion
 * inherit: 继承
+* appropriate: 合适
+* Thanks XXX for the clarification: 感谢XXX的澄清说明
+* flaky test: 片状测试(单元测试/容易错误的测试?)[PR-4457][6]
 
 ### 流行的缩写
 
@@ -90,3 +93,4 @@
 [3]: https://help.github.com/articles/reviewing-proposed-changes-in-a-pull-request/
 [4]: https://help.github.com/articles/creating-a-permanent-link-to-a-code-snippet/?from=singlemessage&isappinstalled=0
 [5]: https://www.webfx.com/tools/emoji-cheat-sheet/
+[6]: https://github.com/apache/airflow/pull/4457
