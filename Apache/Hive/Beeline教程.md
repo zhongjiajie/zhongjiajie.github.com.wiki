@@ -1,5 +1,7 @@
 # beeline教程
 
+beeline是hiveserver2推荐的命令行工具
+
 ## brief introduction
 
 **HiveServer2** supports a command shell **Beeline** that works with HiveServer2. It's a JDBC client that is based on the [SQLLine CLI][1]. There’s detailed [SQLLine CLI - documentation][2] of SQLLine which is applicable to Beeline as well.
@@ -32,23 +34,30 @@ The Beeline shell works in both **embedded mode** as well as **remote mode**. In
 
   * Embedded Client
   Use the following syntax to connect to Hive from Beeline in embedded mode:
+
   ```sh
   !connect jdbc:hive2://
   ```
+
   * Remote Client with HiveServer2 TCP Transport Mode and SASL Authentication
   Use the following syntax to connect to HiveServer2 in TCP mode from a remote Beeline client:
+
   ```sh
   !connect jdbc:hive2://<host>:<port>/<db>
   ```
+
   The default port for HiveServer2 in TCP mode is 10000, and db is the name of the database to which you want to connect.
   * Remote Client with HiveServer2 TCP Transport Mode and NoSASL Authentication
   Clients must explicitly specify the authentication mode in their connection string when HiveServer2 runs in NoSASL mode:
+
   ```sh
   !connect jdbc:hive2://<host>:<port>/<db>;auth=noSasl hiveuser pass org.apache.hive.jdbc.HiveDriver
   ```
+
     If users forget to include auth=noSasl in the JDBC connection string, the JDBC client API attempts to make an SASL connection to HiveServer2. This causes an open connection that eventually results in the client crashing with an Out Of Memory error.
   * Remote Client with HiveServer2 HTTP Transport Mode
   Use the following syntax to connect to HiveServer2 in HTTP mode from a remote Beeline client:
+
   ```sh
   !connect jdbc:hive2://<host>:<port>/<db>;hive.server2.transport.mode=http;hive.server2.thrift.http.path=<http_endpoint>
   ```
@@ -64,7 +73,7 @@ beeline> !connect jdbc:hive2://localhost:10000 username password
 0: jdbc:hive2://localhost:10000> show tables;
 
 # function two
-# means you can find the command with the connection string from your UNIX shell history. 
+# means you can find the command with the connection string from your UNIX shell history.
 beeline -u jdbc:hive2://localhost:10000/default -n username -w password
 
 # function three : Beeline with NoSASL connection

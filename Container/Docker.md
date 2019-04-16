@@ -143,6 +143,29 @@ Copy files/folders between a container and the local filesystem.
   * `firewall-cmd --reload`
   * `systemctl restart docker.service`
 
+## script
+
+一些docker相关的shell脚本
+
+* 删除dangling镜像和停止的容器
+
+  ```sh
+  echo "remove dangling images"
+  if [[ ! -z $(docker images -f dangling=true -aq) ]]; then
+    docker rmi $(docker images -f dangling=true -aq)
+  fi
+  echo "remove extied container"
+  if [[ ! -z $(docker ps -aq -f status=exited) ]]; then
+    docker rm -f $(docker ps -aq -f status=exited)
+  fi
+  ```
+
+* 备份非dangling的容器
+
+  ```sh
+  echo "backup not dangling images"
+  ```
+
 ## Ref
 
 * [docker-Post-installation steps for Linux][2]
@@ -162,6 +185,8 @@ Copy files/folders between a container and the local filesystem.
 * [How to update /etc/hosts file in Docker image during “docker build”][15]
 * [configure Centos7 firewallD to allow docker containers free access to the host's network ports][16]
 * [Format command and log output][17]
+
+---
 
 [1]: https://stackoverflow.com/questions/27273412/cannot-install-packages-inside-docker-ubuntu-image
 [2]: https://docs.docker.com/engine/installation/linux/linux-postinstall/

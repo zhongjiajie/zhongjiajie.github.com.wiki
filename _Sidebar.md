@@ -5,23 +5,25 @@
     - [[Airflow-user]]
     - [[How-to-join-airflow-slack-china]]
   - Hadoop
+    - [[HDFS]]
     - [[Hadoop测试环境]]
+    - [[MapReduce]]
   - Hive
     - [[Beeline教程]]
     - [[HIVE-ddl]]
     - [[HIVE-dml]]
-    - [[Hive]]
-    - [[HiveSQL功能实现]]
+    - [[HIVE基础]]
     - [[Hive之UDF及MR]]
   - Spark
+    - [[spark-on-yarn]]
   - [[Apache指南]]
+  - [[Parquet]]
   - [[Yarn]]
   - [[Zookeeper]]
-  - [[如何贡献代码]]
+  - [[本地测试环境启动备忘]]
 - Book
   - [[SQL必知必会]]
 - CS-else
-  - [[DM书籍视频]]
   - [[Shadowsocks]]
   - [[Tool]]
   - [[Windows]]
@@ -34,8 +36,6 @@
   - [[Docker]]
   - [[Docker从入门到实践]]
 - DBS
-  - [[Elasticsearch]]
-  - [[Elasticsearch_test]]
   - [[MongoDB]]
   - [[MySQL]]
   - [[Oracle]]
@@ -50,7 +50,8 @@
   - [[Git教程-廖雪峰]]
   - [[Git相关积累]]
 - IDE
-  - [[Jetbrains ide使用指南]]
+  - [[IntelliJ-IDEA]]
+  - [[PyCharm]]
   - [[vscode]]
 - Java
   - [[Java基础]]
@@ -63,12 +64,15 @@
   - [[ubuntu常用软件安装和配置]]
   - [[vim相关操作]]
 - Python
+  - Python-Book
+    - [[The-Little-Boo- of-Python-Anti-Patterns]]
   - Python-数据结构
     - [[Python-dict]]
     - [[Python-list]]
     - [[Python-set]]
     - [[Python-str]]
   - Python-标准库
+    - [[Python-__future__]]
     - [[Python-collections]]
     - [[Python-flake8]]
     - [[Python-functools]]
@@ -78,6 +82,7 @@
     - [[Python-operator]]
     - [[Python-os]]
     - [[Python-random]]
+    - [[Python-shutil]]
     - [[Python-tempfile]]
     - [[Python-unittest]]
   - Python-第三方库
@@ -94,4 +99,10 @@
   - [[Python-魔术方法]]
 - Web
   - [[Restful_api]]
+- bigData-expect-apache
+  - Elasticsearch
+    - [[ES-性能相关]]
+    - [[Es-test]]
+    - [[Es-基础文档学习]]
+  - [[datax]]
 - [[TODO]]

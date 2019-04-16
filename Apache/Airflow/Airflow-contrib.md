@@ -2,6 +2,12 @@
 
 You need to take care of when you contribution to Apache Airflow.
 
+## TODO
+
+* hook是怎么使用的,如果初始化后存在是会继续保留的么,那对`self.var`赋值之后可以继续使用?[这里][100]
+* test coverage是什么意思?[这里][102]
+* up to 2019-01-28,CI test还是会无缘无故的报错,[目前还没有人有空解决这个问题][23]
+
 ## email
 
 * email 列表进行讨论提交vote,只有PMC成员才能在提交投票的时候选择是否(binding),社区成员只能选择(non-binding)
@@ -15,6 +21,8 @@ You need to take care of when you contribution to Apache Airflow.
 * 别人review了代码之后,如果有suggest可以将suggest接受,Airflow允许`git push -f`
 * 如果Jira ticket重复了,应该使用较早之前的作为PR的依据并关掉新建的ticket(减少维护者的压力),因为别人可能一直在等到修复这个工作(或者这个feature)
 * merge了PR之后,一般是committer将PR对应的jira ticket设置成解决的状态,但是如果committer忘记了设置也可以自己设置,但是一定要记得设置**Fix Version field**[PR-4966][19]
+* 任何涉及代码的修改都应该创建一个jira ticket: 因为release的过程是以jira ticket为依据通过cherry-pick的方式从master中挑选出需要release的内容,如果jira中没有ticket这个修改就不会被release下一个版本中,[详情可见][22]
+* 如果一个PR长期没有更新,可以通过PMC member的同意将其移交作者,通过"co-author"的形式合作完成[co-author][24]
 
 ## code
 
@@ -36,7 +44,7 @@ You need to take care of when you contribution to Apache Airflow.
 ### doc/docstring
 
 * 如果只是修改文档,可以在commit信息增加`[ci skip]`跳过CI测试,帮助ASF省钱[PR-4747][17].但是要确保你修改的doc部分不会引起`./doc/build.sh`报错.否则会出现[PR-4897][18]
-* 如果有新加的hook/operator,需要在`airflow/docs/code.rst`对应的位置增加说明,让API文档自动生成.最好也要在`airflow/docs/howto`中增加该hook/operator的说明
+* ~~如果有新加的hook/operator,需要在`airflow/docs/code.rst`对应的位置增加说明,让API文档自动生成.~~自从[PR-4788][21]被merge之后我们就不需要对`code.rst`进行修改了,可以主动从python文件中解析出文档.最好也要在`airflow/docs/howto`中增加该hook/operator的说明
 * 对于`UPDATING.md`的修改,只记录在`## master`section后面就行,不要写明具体的update版本,因为release是PMC/committer通过cherry-pick到release分支的.[PR-4940][9]
 * 函数或者方法的docstring是通过sphinx进行渲染的,渲染的时候对docstring的缩进有要求,可是使用`./docs/build.sh`以及`./docs/start_doc_server.sh`查看文档的渲染[PR-4895][12].如果有文档的修改都建议先在本地查看文档的渲染是否正确.运行`./docs/build.sh`的时候会将失败的docstring抛出,这是要记得查看
 * 如果docstring是一个列表的形式,如list of str,应该使用`list[str]`而不是`list of str`,因为sphinx能够渲染`list[str]`样式[PR-4895][20]
@@ -63,15 +71,6 @@ You need to take care of when you contribution to Apache Airflow.
 
 ### executor
 
-## dev
-
-* 安装Airflow的时候,需要安装`apache-airflow[devl]`,如果zsh会报错,需要更正的命令是`pip install 'apache-airflow[devel]'`
-* 在本地使用`airflow webserver -p 8080`可能会报`FileNotFoundError: [Errno 2] No such file or directory: 'gunicorn'`这是因为airflow webserver启动时会调用subprocess.Popen创建子进程,webserver使用gunicorn,需要将`gunicorn`加入到`$PATH`中: `export PATH=${PATH}:/home/admin/python3.6/bin`或者建立软链接`ln –fs /home/admin/python3.6/bin/gunicorn/bin/gunicorn /bin/gunicorn`(如果使用virtualenv,需要找到virtualenv的路径)
-
-## 疑问(to be delete)
-
-* hook是怎么使用的,如果初始化后存在是会继续保留的么,那对`self.var`赋值之后可以继续使用?[这里][100]
-
 ---
 
 [1]: https://github.com/apache/airflow/pull/4552#issuecomment-455618507
@@ -94,6 +93,11 @@ You need to take care of when you contribution to Apache Airflow.
 [18]: https://github.com/apache/airflow/pull/4897#issuecomment-475952571
 [19]: https://github.com/apache/airflow/pull/4966#issuecomment-476243906
 [20]: https://github.com/apache/airflow/pull/4895#discussion_r268599120
+[21]: https://github.com/apache/airflow/pull/4788
+[22]: https://github.com/apache/airflow/pull/4585#issuecomment-457515400
+[23]: https://github.com/apache/airflow/pull/4584#issuecomment-457566616
+[24]: https://github.com/apache/airflow/pull/4957#issuecomment-480688549
 
 [100]: https://github.com/apache/airflow/pull/4903#discussion_r264949505
 [101]: https://github.com/apache/airflow/pull/4895#discussion_r268203954
+[102]: https://github.com/apache/airflow/pull/4842#issuecomment-470236139

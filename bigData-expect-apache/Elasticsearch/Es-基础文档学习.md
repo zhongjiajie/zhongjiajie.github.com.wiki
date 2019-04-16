@@ -1,4 +1,4 @@
-# Elasticsearch
+# Es-基础文档学习
 
 ## 简介
 
@@ -527,24 +527,13 @@ curl -XPOST 'localhost:9200/_bulk?pretty' -H 'Content-Type: application/json' -d
 
 ## 聚合
 
-
-
-
-
-
-
-
-
-
-
-
-
 tag: `检索的概念` `分布式系统原理` `Query DSL` `集群内的原理` `分布式文档存储` `执行分布式检索` `分片内部原理`
 
 ## FAQ
 
 * `curl -XGET 'http://127.0.0.1:9200/_count?pretty' -d '{<json>}'`报错`header [application/x-www-form-urlencoded] is not supported`需要加上`-H 'Content-Type: application/json'`
 * query的match会对要查询的词进行分词,然后在查找[elasticsearch 查询（match和term）][14]
+
   ```sh
   {
       "query": {
@@ -556,8 +545,10 @@ tag: `检索的概念` `分布式系统原理` `Query DSL` `集群内的原理` 
   if (doc.eventname contains "microsoft" or doc.eventname contains "azure" or doc.eventname contains "party")
   return doc
   ```
+
 * es对应聚合的值默认返回top10, 设置不止返回10个[es 聚合内容返回更多的值非指定的top 10][15]
 * es会把`text`类型以及`string`类型的数据切分, 要精确匹配被分割的值, 要把`term`改成`match_phrase`,或者在字段后面加上关键字`.keyword`参照[es官网 - 聚合一个指定的字段不切分][18], 官方[es官网 - aggregations and analysis][17]解释了为什么会出现分词这样的情况
+
   ```json
   GET /_index/_type/_search?pertty
   {
@@ -581,6 +572,7 @@ tag: `检索的概念` `分布式系统原理` `Query DSL` `集群内的原理` 
   ```
 
 * es实现`count(color)`
+
   ```json
   POST /sales/_search?size=0
   {
@@ -591,7 +583,9 @@ tag: `检索的概念` `分布式系统原理` `Query DSL` `集群内的原理` 
       }
   }
   ```
+
 * es实现`count(distinct color)`
+
   ```json
   GET /cars/transactions/_search
   {
@@ -605,8 +599,10 @@ tag: `检索的概念` `分布式系统原理` `Query DSL` `集群内的原理` 
       }
   }
   ```
+
 * es实现多次查询[es官网 - Multi Search API][16]
 * es`group by`一个指定的字段的时候一般会把字段进行拆分,要避免这种情况就要在`group by`指定为关键字,[es官网 - 聚合一个指定的字段不切分][18]
+
   ```json
   GET /bank/_search
   {
@@ -620,7 +616,9 @@ tag: `检索的概念` `分布式系统原理` `Query DSL` `集群内的原理` 
     }
   }
   ```
+
 * es聚合的字段默认显示top 10 如何显示更多,[Show all Elasticsearch aggregation results/buckets and not just 10][19]
+
   ```json
   GET /bank/_search
   {
@@ -636,7 +634,9 @@ tag: `检索的概念` `分布式系统原理` `Query DSL` `集群内的原理` 
     }
   }
   ```
+
 * es要匹配同一个字段的多个值`terms`[es官网 - Finding Multiple Exact Values][20]
+
   ```json
   {
     "terms" : {
@@ -644,17 +644,19 @@ tag: `检索的概念` `分布式系统原理` `Query DSL` `集群内的原理` 
     }
   }
   ```
+
 * 查询指定中心点和半径的地理信息[es官网 - geo图形查询][21]
+
   ```json
   GET /attractions/landmark/_search
   {
     "query": {
       "geo_shape": {
-        "location": { 
-          "shape": { 
-            "type":   "circle", 
+        "location": {
+          "shape": {
+            "type":   "circle",
             "radius": "1km",
-            "coordinates": [ 
+            "coordinates": [
               4.89994,
               52.37815
             ]
@@ -664,7 +666,9 @@ tag: `检索的概念` `分布式系统原理` `Query DSL` `集群内的原理` 
     }
   }
   ```
+
 * 获取字段前面的值
+
   ```json
   GET /_search
   { "query": {

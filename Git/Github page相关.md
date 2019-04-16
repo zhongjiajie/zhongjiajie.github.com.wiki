@@ -32,6 +32,10 @@
 [wuchong][14]
 [浮生志][15]
 
+## FAQ
+
+* 文章内容中有jinja2模板会导致Hexo渲染错误,只要将jinjia2的内容放在`{% raw %} {% endraw %}`就能解决, 如果`{% raw %} some_command.sh {{ execution_date.replace(day=1) }} {% endraw %}`
+
 ## 个人github page相关备忘
 
 ### 博客环境恢复

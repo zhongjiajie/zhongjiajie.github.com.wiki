@@ -36,6 +36,9 @@
 * appropriate: 合适
 * Thanks XXX for the clarification: 感谢XXX的澄清说明
 * flaky test: 片状测试(单元测试/容易错误的测试?)[PR-4457][6]
+* Don't get me wrong: I never think we have done well enough: 不要误会我的意思,我不认为我们已经做得很好了
+* big thanks to someone: 非常感谢xx
+* community over code: AFS 提倡 community over code （社区大于代码）
 
 ### 流行的缩写
 

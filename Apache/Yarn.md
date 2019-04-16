@@ -44,5 +44,7 @@ NodeManager 是 ResourceManager 在每台机器的上代理,负责容器的管�
 * 申请到容器后,ApplicationMaster 会去和容器对应的 NodeManager 通信,而后将作业分发到对应的 NodeManager 中的容器去运行,这里会将拆分后的 MapReduce 进行分发,对应容器中运行的可能是 Map 任务,也可能是 Reduce 任务
 * 容器中运行的任务会向 ApplicationMaster 发送心跳,汇报自身情况.当程序运行完成后, ApplicationMaster 再向 ResourceManager 注销并释放容器资源
 
+---
+
 [1]: https://mmbiz.qpic.cn/mmbiz_png/roPWrjQ5nUFNyd3tQYywSmydLRyrPiafwRZSFkur7f9j5rSg08xmtxSMiadnHFEMZXzjomlAXe0z9hibGpneIcmOQ/640?wx_fmt=png&tp=webp&wxfrom=5&wx_lazy=1&wx_co=1
 [2]: https://mmbiz.qpic.cn/mmbiz_png/roPWrjQ5nUFNyd3tQYywSmydLRyrPiafwDGBicVbPcFxBG5bxRS16iba434wWqyT33iaU7WqmwYKm1uXVaFP630K6A/640?wx_fmt=gif&tp=webp&wxfrom=5&wx_lazy=1&wx_co=1

@@ -1,10 +1,5 @@
 # Git
 
-[[Git教程-廖雪峰]]
-[[Git相关积累]]
-[[Github写作指南]]
-[[Github page相关]]
-
 ## FAQ
 
 * [git 每次提醒要输入用户名和密码](https://stackoverflow.com/questions/6565357/git-push-requires-username-and-password)

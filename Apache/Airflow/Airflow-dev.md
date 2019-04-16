@@ -2,4 +2,11 @@
 
 You need to take care of when you read Apache Airflow code base.
 
+## environment
+
+* 安装Airflow的时候,需要安装`apache-airflow[devl]`,如果zsh会报错,需要更正的命令是`pip install 'apache-airflow[devel]'`
+* 在本地使用`airflow webserver -p 8080`可能会报`FileNotFoundError: [Errno 2] No such file or directory: 'gunicorn'`这是因为airflow webserver启动时会调用subprocess.Popen创建子进程,webserver使用gunicorn,需要将`gunicorn`加入到`$PATH`中: `export PATH=${PATH}:/home/admin/python3.6/bin`或者建立软链接`ln –fs /home/admin/python3.6/bin/gunicorn/bin/gunicorn /bin/gunicorn`(如果使用virtualenv,需要找到virtualenv的路径)
+
+## code
+
 * 主要逻辑都集中在`models.py`跟`jobs.py`中
