@@ -4,64 +4,73 @@
 
 ### 配置
 
-* `git config --global alias.lg "log --graph --pretty=format:'%Cred%h%Creset -%C(yellow)%d%Creset %s %Cgreen(%cr) %C(bold blue)<%an>%Creset' --abbrev-commit --date=relative"` 让log样式更加好看
-* `git config --global alias.rlg "reflog --pretty=format:'%Cred%h%Creset -%C(yellow)%d%Creset %s %Cgreen(%cr) %C(bold blue)<%an>%Creset' --abbrev-commit --date=relative"` 个性化 reflog 的输出
-* `git config --global core.quotepath false` 设置显示中文文件名
-* `git config --global color.ui true` 开启给 Git 输出着色
-* `git config core.fileMode false` 关闭追踪文件权限
-* windows下git bash[中文乱码][1]解决办法
-* make git print chinese: `git config --global core.quotepath false`
-* change git default editor: `git config --global core.editor vim`, ubuntu默认的editor是nano所以git merge 或者 git rebase 会跳转到nano中编辑
+#### core
+
+* 关闭追踪文件权限: `git config --global core.fileMode false`
+* 启动大小写敏感: `git config core.ignorecase false`
+* 显示中文文件名: `git config --global core.quotepath false`
+* 默认的编译器: `git config --global core.editor "vim"`
+
+#### 提高效率
+
+* log更全更好看: `git config --global alias.lg "log --graph --pretty=format:'%Cred%h%Creset -%C(yellow)%d%Creset %s %Cgreen(%cr) %C(bold blue)<%an>%Creset' --abbrev-commit --date=relative"`
+* reflog个性化输出: `git config --global alias.rlg "reflog --pretty=format:'%Cred%h%Creset -%C(yellow)%d%Creset %s %Cgreen(%cr) %C(bold blue)<%an>%Creset' --abbrev-commit --date=relative"`
+* 开启给 git 输出着色: `git config --global color.ui true`
 * `git config credential.helper store`: 保存需要输入账户密码的链接,例如以https的方式链接的,设置了credential.helper store之后只要再输入一次账户密码就会记住了
-* `git config --global core.editor "vim"`: 更改git默认的编译器
+* windows中文乱码解决办法: [中文乱码][1]
 
 ### commit
 
-* git想要提交不加提交信息`git commit -a --allow-empty-message -m ''`,或者配置全局别名`git config --global alias.nmcommit 'commit -a --allow-empty-message -m ""'`[Git commit with no commit message][22]
-
-#### 修改commit信息
-
-* 修改上一次提交的作者信息[Change commit author at one specific commit][3] `git commit --amend --author="Author Name <email@address.com>"`
-* 增加文件到上一个commit: `git add [file]; git commit --amend --no-edit`增加`--no-edit`表示不修改上一次提交的commit信息
+* 允许提交commit信息为空[Git commit with no commit message][22]:
+  * 仅这次提交为空`git commit -a --allow-empty-message -m ''`
+  * 设置全局别名`git config --global alias.nmcommit 'commit -a --allow-empty-message -m ""'`
+* 修改上次提交的内容
+  * 修改上一次提交的作者信息[Change commit author at one specific commit][3]: `git commit --amend --author="Author Name <email@address.com>"`
+  * 增加文件到上一个commit: `git add [file]; git commit --amend --no-edit`增加`--no-edit`表示不修改上一次提交的commit信息
 
 ### remote
 
-* 删除remote: `git remote rm <your_remote_name>`
+* 查看remote: `git remote`, `git remote -v`
 * 增加远程仓库: `git remote add origin git@server-name:path/repo-name.git`origin为默认远程仓库名,可以自定义,多个远程仓库类似github上fork了原仓库同时要追踪原仓库的变化时,可以增加一个`upstream`分支,定期更新该分支并合并`origin`对应的分支,[github Collaborating - Configuring a remote for a fork][29]
-* 同步upstream内容到origin[github Collaborating - Syncing a fork][30]
-  * fetch from upstream: `git fetch upstream`
-  * merge to master: `git checkout master; git merge upstream/master`,这个操作会将fork/master内容同步成upstream/master的情况,**且不会losing本地的commit**,如果fork的master区别于upstream/master的commit,会使用fast-forward
-* 修改已经创建的分支地址[How to change remote origin from Git][26]: `git remote set-url origin git://<new.url.here>`
+* 删除remote: `git remote remove <your_remote_name>`
+* 修改remote名称: `git remote rename <old> <new>`
+* 修改分支对应的地址[How to change remote origin from Git][26]: `git remote set-url origin git://<new.url.here>`
+* 同步upstream内容到origin[github Collaborating - Syncing a fork][30]用于fork开源项目并对其进行二次开发的同步更新
+  * 从upstream中更新: `git fetch upstream`
+  * 将master rebase 在upstream/master 上: `git checkout master; git rebase upstream/master`
+  * merge to master: `git checkout master; git merge upstream/master`,这个操作会将fork/master内容同步成upstream/master的情况,**且会将本地的提交放到最git log的最前**
 
 ### branch
 
-* 列出分支: 本地分支`git branch` 全部分支`git branch -a`
-* 新建分支: `git branch newBranch srcBranch`从srcBranch创建一个新的分支newBranch
-* 新建分支同时切换分支: `git checkout -b newBranch srcBranch`
+* 列出分支: 本地分支`git branch`及全部`git branch -a`
+* 查看分支及对应的远程分支: `git branch -v`及`git branch -vv`[Find out which remote branch a local branch is tracking][27]
+* 新建分支:
+  * 新建分支: `git branch <new_branch> <src_branch>`从src_branch创建一个新的分支new_branch
+  * 新建分支同时切换分支: `git checkout -b <new_branch> <src_branch>`
 * 删除分支:
-  * 本地分支`git branch -d <branchName>`
-  * 强行删除没有合并的分支`git branch -D <branchName>`
-  * 远程分支`git push oririn :<branchName>`或者`git push --delete origin <branchName>`推荐使用后者(`--delete`可改成`-d`)
-* 正确的删除远端的本地分支的操作是:
-  * 先删除远端分支`git push origin --delete <branch>`
-  * 然后删除本地分支`git branch -D <branch>`
+  * 删除本地分支: `git branch -d <branch>`
+  * 强行删除没有合并的分支: `git branch -D <branch>`
+  * 删除远程分支: `git push oririn :<branch>`或者`git push --delete origin <brancbranchhName>`推荐使用后者(`--delete`可改成`-d`)
+  * 如果一个分支合并到master后,正确的删除方式是:
+    * 远程分支仍存在: `git push origin --delete <branch>`然后`git branch -D <branch>`
+    * 远程分支合并后在github/gitlab的PR页面已经删除: `git fetch origin -p`然后`git branch -D <branch>`
 * 远程分支已删除但是本地还有`remote/[origin|upstream]/<branch>`暂存在本地的远程分支,[类似这个][33]: `git pull -p`或者`git fetch -p`,`-p`是`prune`的缩写,所以也可以直接使用`git pull/fetch prune`
 * 远程分支没有删除,本地分支有`remote/<origin|upstream>/<branch>`,但是想要删除这部份分支:
   * `git branch --delete --remoets <remote|upstream>/<branch>`,或者使用缩写命令`git branch -dr <remote>/<branch>` # Delete a local remote-tracking branch
-* 查看本地分支对应的远程分支[Find out which remote branch a local branch is tracking][27]: `git branch -vv`
-
-### change commit
-
-* [How to modify a specified commit in git][2] `git rebase -i sha-1` `modify pick to edit` `git rebase --continue`
 
 ### log
 
-* [Git 基础 - 查看提交历史][4] `git log` `git log -p -2 <filename>` `git log --stat`
+* [Git 基础 - 查看提交历史][4]:
+  * `git log`: 简单的查看日志命令
+  * `git show sha-1`: 查看指定哈希值的日志
+  * `git log -p -2 <filename>`: 查看某个文件(可选)的近两次提交
+  * `git log --stat`: 查看日志同时查看每个commit修改了什么内容和改变了多少行
 * [个性化你的 Git Log 的输出格式][5] `git log --pretty=format:"%h %ci %cn %ce %s"` 参数分别是： 哈希 日期 名称 邮箱 概述
 * 查看短log: `git shortlog -nes` 参数为： 短log name + email + summary
-* 查看某个具体的commit内容： `git show sha-1`
 
 ### reflog
+
+reflog是数据回复工具,在使用Git的过程中,有时会不小心丢失commit信息,这时可以使用reflog进行数据恢复
 
 * `git reflog`
 * `git reflog --format='%C(auto)%h %<|(17)%gd %C(blue)%ci%C(reset) %s <%an %ae>'` 格式化reflog的输出
@@ -73,6 +82,7 @@
 * `git rebase --abort`
 * `git rebase --skip`: rebase过程中解决了conflict发现和上一个rebase内容一样(即完全舍弃了来自conflict分支的内容),这时使用`git rebase --skip`进去下一步
 * [Change first commit of project with Git? [duplicate]][6] `git rebase -i --root`
+* [How to modify a specified commit in git][2] `git rebase -i sha-1` `modify pick to edit` `git rebase --continue`
 
 ### clone
 
@@ -163,6 +173,20 @@ Git 使用两种主要类型的标签：
 * `git clean -n`: 查看有什么内容会删除但是不会进行实际的删除操作
 * `git clean -fdx`: 强行删除untracked的文件及文件夹,包括ignore的文件/文件夹
 * `git clean -fdxi`: 与上面类似但是进入交互性命令行进行删除
+
+## cherry-pick
+
+Apply the changes introduced by some existing commits
+
+```sh
+git cherry-pick [--edit] [-n] [-m parent-number] [-s] [-x] [--ff]
+        [-S[<keyid>]] <commit>…​
+git cherry-pick --continue
+git cherry-pick --quit
+git cherry-pick --abort
+```
+
+* `-x`: 保留原来的commit hash
 
 ## .gitignore
 

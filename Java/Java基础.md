@@ -737,11 +737,6 @@ public class GetterSetterExample {
 * `class_name.class`: 获取class_name的这个类的类名,返回值等同于`object.getClass()`,但是class_name对应的是类名,object对应的是实例名
 * 命令行编译java代码`javac class.java; java class`
 
-### postman
-
-* postman可以将系统常见的请求按照一定的分层统一保存起来
-* postman使用post请求时不能直写请求,要选择`Body->raw->JSON(application/json)`然后将参数以json的格式写进里面
-
 ### POST方法数据的提交方式
 
 常见的是四种提交方式`application/x-www-form-urlencoded` `multipart/form-data` `application/json` `text/xml`

@@ -1,3 +1,4 @@
+#! /usr/python
 # -*- coding:utf-8 -*-
 
 from pathlib import Path
@@ -18,6 +19,7 @@ SKIP = {
     "_Sidebar.md",
     "gen_sidebar.py",
     "Home.md",
+    "TODO.md",
 }
 INCLUD_EXT = {
     "md"
@@ -55,6 +57,6 @@ def write_sort_dir_deep_first(d, writer=None, level=0):
     writer.write(order_file)
 
 with open(TOC, "w+") as w:
-    # w.write("[[Home]]\n\n")
+    w.write("[[Home]]\n\n")
     write_sort_dir_deep_first(PWD, w)
 

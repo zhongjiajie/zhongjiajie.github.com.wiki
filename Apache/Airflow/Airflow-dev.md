@@ -9,4 +9,6 @@ You need to take care of when you read Apache Airflow code base.
 
 ## code
 
-* 主要逻辑都集中在`models.py`跟`jobs.py`中
+* 主要逻辑都集中在~~`models.py`~~airflow.models文件夹[PR-5056][1]重构了models的代码和`jobs.py`中
+
+[1]: https://github.com/apache/airflow/pull/5056

@@ -1,8 +1,11 @@
 # SQL
 
-## 常见需求
+用于记录常见较为复杂sql
 
-### 找最新的记录
+## 找最新的记录
+
+* [Select row with most recent date per user][1]
+* [SQL select only rows with max value on a column][2]
 
 查找每个城市最新的记录
 
@@ -99,7 +102,9 @@ join (
 group by t1.city, t1.crttime
 ```
 
-### 找出最新的n条记录
+## 找出最新的n条记录
+
+* [Using LIMIT within GROUP BY to get N results per group][3]
 
 和上面的内容类似,但是找出前n条的记录
 
@@ -115,11 +120,7 @@ having count(t2.city) < 2
 order by t1.city, t1.crttime desc
 ```
 
-## ref
-
-* [Select row with most recent date per user][1]
-* [SQL select only rows with max value on a column][2]
-* [Using LIMIT within GROUP BY to get N results per group][3]
+---
 
 [1]: https://stackoverflow.com/a/17038582/7152658
 [2]: https://stackoverflow.com/a/7745635/7152658

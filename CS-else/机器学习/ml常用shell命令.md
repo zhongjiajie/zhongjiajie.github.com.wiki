@@ -1,6 +1,6 @@
-# 机器学习
+# ml常用shell命令
 
-## 常使用的shell脚本
+来源于[8 Useful Shell Commands For Data Science][1]
 
 * `wc`: 计数常用的命令,
   * `wc -l adult.data`: 查看文件file_name有多少行
@@ -32,8 +32,6 @@
 * `cut`: 将文件变成和数据库类似的可进行列操作的文件,`-d`指定文件切割符,`-f`指定使用字段的index
   * `cut -d "," -f 2 adult.data | sort | uniq -c`: 按照切割符`,`切割文件,选择第二个字段,并统计第二个字段的次数
 
-## ref
-
-* [8 Useful Shell Commands For Data Science][1]
+---
 
 [1]: https://www.datacamp.com/community/tutorials/shell-commands-data-scientist

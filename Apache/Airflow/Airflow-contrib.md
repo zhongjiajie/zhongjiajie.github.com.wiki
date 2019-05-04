@@ -30,6 +30,7 @@ You need to take care of when you contribution to Apache Airflow.
 
 * [minor changes no need for JIRA ticket][1]: just doc change or python docstring change
 * 日志使用`self.log('%s', var)`而不是`format`或者`f-string`: [PR-3980][6]
+* 不要使用`**local()`去格式化字符串,不要使用`"...{var}...".format(**locals())`在日志或者格式化字符串
 * 不建议在constructor中写`get_connection`,会带来性能问题: [comment-PR-4903][7]
 * 想要实现一个功能尽量使用一个方式.如果有很多不同的途径实现同一个功能可能会引起不必要的疑问: [Support list tasks as upstream in chain][8]
 * 对于Fix任何代码,尽量都要增加单元测试,为了让别人重构时能够更好的测试,连[log都可以增加测试][2]
@@ -47,7 +48,9 @@ You need to take care of when you contribution to Apache Airflow.
 * ~~如果有新加的hook/operator,需要在`airflow/docs/code.rst`对应的位置增加说明,让API文档自动生成.~~自从[PR-4788][21]被merge之后我们就不需要对`code.rst`进行修改了,可以主动从python文件中解析出文档.最好也要在`airflow/docs/howto`中增加该hook/operator的说明
 * 对于`UPDATING.md`的修改,只记录在`## master`section后面就行,不要写明具体的update版本,因为release是PMC/committer通过cherry-pick到release分支的.[PR-4940][9]
 * 函数或者方法的docstring是通过sphinx进行渲染的,渲染的时候对docstring的缩进有要求,可是使用`./docs/build.sh`以及`./docs/start_doc_server.sh`查看文档的渲染[PR-4895][12].如果有文档的修改都建议先在本地查看文档的渲染是否正确.运行`./docs/build.sh`的时候会将失败的docstring抛出,这是要记得查看
-* 如果docstring是一个列表的形式,如list of str,应该使用`list[str]`而不是`list of str`,因为sphinx能够渲染`list[str]`样式[PR-4895][20]
+  * docstring 后面要加一行新行: You should add new line after description. Otherwise, the documentation will not generate properly
+  * 参数如果要换行要空格
+  * 如果docstring是一个列表的形式,如list of str,应该使用`list[str]`而不是`list of str`,因为sphinx能够渲染`list[str]`样式[PR-4895][20]
 
 ### test
 
@@ -64,12 +67,17 @@ You need to take care of when you contribution to Apache Airflow.
 
 * Operator的模板字段使用的是[PR][4],使用`[START translate_template_fields]`以及`[END translate_template_fields]`完成文档内容的生成,而不是无用的注释
 * 不要将密码或者token信息从hook或者operator传入,直接将敏感信息储存在`conn_id`中用作保密需求[PR-4895][14]
+* 只从[PR-5143][27]之后可以直接写`super().__init__(*args, **kwargs)`
 
 ### webserver
 
 ### scheduler
 
 ### executor
+
+### _vendor
+
+供应商文件夹,从别的地方copy-paste的代码,实现[AIP-3][25]的时候有[讨论][26]过,得出的结论是虽然Airflow/_vendor只是从供应商复制过来的代码,但是可以对他进行更改(因为已经不能和upstream进行简单的合并了),但是建议每次对_vendor文件夹的修改都单独一个PR,方便cherry-pick和回滚.
 
 ---
 
@@ -97,6 +105,9 @@ You need to take care of when you contribution to Apache Airflow.
 [22]: https://github.com/apache/airflow/pull/4585#issuecomment-457515400
 [23]: https://github.com/apache/airflow/pull/4584#issuecomment-457566616
 [24]: https://github.com/apache/airflow/pull/4957#issuecomment-480688549
+[25]: https://cwiki.apache.org/confluence/display/AIRFLOW/AIP-3+Drop+support+for+Python+2
+[26]: https://github.com/apache/airflow/pull/5143#issuecomment-485423378
+[27]: https://github.com/apache/airflow/pull/5143
 
 [100]: https://github.com/apache/airflow/pull/4903#discussion_r264949505
 [101]: https://github.com/apache/airflow/pull/4895#discussion_r268203954

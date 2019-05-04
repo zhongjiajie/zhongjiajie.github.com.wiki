@@ -1,3 +1,5 @@
+[[Home]]
+
 - Apache
   - Airflow
     - [[Airflow-contrib]]
@@ -6,7 +8,6 @@
     - [[How-to-join-airflow-slack-china]]
   - Hadoop
     - [[HDFS]]
-    - [[Hadoop测试环境]]
     - [[MapReduce]]
   - Hive
     - [[Beeline教程]]
@@ -16,6 +17,7 @@
     - [[Hive之UDF及MR]]
   - Spark
     - [[spark-on-yarn]]
+    - [[spark-sql]]
   - [[Apache指南]]
   - [[Parquet]]
   - [[Yarn]]
@@ -24,14 +26,15 @@
 - Book
   - [[SQL必知必会]]
 - CS-else
+  - 数据结构和算法
+    - [[数据结构与算法]]
+  - 机器学习
+    - [[ml常用shell命令]]
+  - [[Postman]]
   - [[Shadowsocks]]
   - [[Tool]]
-  - [[Windows]]
-  - [[数据结构与算法]]
-  - [[机器学习]]
   - [[架构相关]]
   - [[计算机基础]]
-  - [[面试相关]]
 - Container
   - [[Docker]]
   - [[Docker从入门到实践]]
@@ -43,13 +46,14 @@
   - [[SQL]]
   - [[数据仓库]]
 - Git
+  - Github
+    - [[Github-help]]
+    - [[Github-page]]
   - [[Git]]
-  - [[Github page相关]]
-  - [[Github-help]]
-  - [[Github写作指南]]
   - [[Git教程-廖雪峰]]
   - [[Git相关积累]]
 - IDE
+  - [[DataGrip]]
   - [[IntelliJ-IDEA]]
   - [[PyCharm]]
   - [[vscode]]
@@ -87,8 +91,11 @@
     - [[Python-unittest]]
   - Python-第三方库
     - [[Python-doctest]]
+    - [[Python-pylint]]
+    - [[Python-requests]]
     - [[Python-zope.deprecation]]
   - [[Python-FAQ]]
+  - [[Python-class]]
   - [[Python-pip]]
   - [[Python-range-and-xrange]]
   - [[Python-功能实现]]
@@ -101,8 +108,8 @@
   - [[Restful_api]]
 - bigData-expect-apache
   - Elasticsearch
-    - [[ES-性能相关]]
+    - [[Es-basic]]
     - [[Es-test]]
     - [[Es-基础文档学习]]
+    - [[Es-性能相关]]
   - [[datax]]
-- [[TODO]]

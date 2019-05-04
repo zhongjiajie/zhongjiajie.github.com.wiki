@@ -7,7 +7,7 @@
 * 保存当前窗口情况  `Window->Save Layout`
 * PLSQL美化器 `edit -> PLSQL Beautifier option` 设置完了保存成 `*.br` 文件，然后在 rules file 路径下选择相应的路径
 * PLSQLdev可以导出其设置，`tools -> preferences -> 如下图的标志进行导出`
-× 查看执行任务： 
+× 查看执行任务：
   × PL/SQL develeper 按F5进行查看
   × sql*plus中
 
@@ -70,9 +70,9 @@ trailing nullcols              -- 将空值转成null
 × 增加表索引
 
   ```sql
-  ALTER TABLE TABLE_NAME 
-  ADD CONSTRAINT PK_NAME PRIMARY KEY (FIELD1,FIELD2...FIELDN) 
-  USING INDEX TABLESPACE INDEX_SPACE_NAME 
+  ALTER TABLE TABLE_NAME
+  ADD CONSTRAINT PK_NAME PRIMARY KEY (FIELD1,FIELD2...FIELDN)
+  USING INDEX TABLESPACE INDEX_SPACE_NAME
   NOLOGGING;
   ```
 
@@ -86,7 +86,7 @@ trailing nullcols              -- 将空值转成null
   --相反的：
   SELECT * FROM B WHERE CC IN(SELECT CC FROM A)-->效率高，用到了B表上CC列的索引
   SELECT * FROM B WHERE EXISTS(SELECT CC FROM A WHERE CC=B.CC)-->效率低，用到了A表上CC列的索引。
-   
+
   --但是，在not exists 和not in 的对比中：无论哪个表大，用not exists都比not in 要快。
   --如果查询语句使用了not in，那么对内外表都进行全表扫描，没有用到索引；而not exists的子查询依然能用到表上的索引。
   ```
@@ -159,7 +159,7 @@ dba_tables        --dba用户下可以看到的所有表格
 
 all_tab_columns   --列名
 all_inedxes       --索引
- 
+
 user_tab_cols     -- 用来获取对应用户表的列信息
 user_col_comments -- 用来获取对应用户表列的注释信息
 user_constraints  -- 用来获取用户表的约束条件
@@ -363,6 +363,7 @@ WHERE ROWID IN
 * 插入
 
   * insert 进行多表插入
+
   ```sql
   insert all
   when sum_orders < 10000 then
@@ -392,7 +393,7 @@ WHERE T1.TABLE_NAME LIKE '%BOND%';
 ```
 
 ## 之前的相关积累
- 
+
 -- PLSQL关于同一行里面有的是有值有的是没有值得对比
 SELECT 1,NULL FROM DUAL    --浅色行中深色是空
 UNION ALL
@@ -405,8 +406,6 @@ SELECT TABLESPACE_NAME,FILE_NAME FROM DBA_DATA_FILES;
 --修改数据文件大小：
 ALTER DATABASE DATAFILE 'H:\ORACLE\PRODUCT\10.1.0\ORADATA\ORACLE\USERS01.DBF' RESIZE 10240M;
 
-
- 
 /*======================================*/
 /*======  DBMS:ORACLE  =========*/
 /*=== 函数返回多个值 相当于返回一个游标对象 ===*/

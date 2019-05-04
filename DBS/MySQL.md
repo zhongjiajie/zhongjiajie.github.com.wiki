@@ -1,19 +1,18 @@
 # MySQL
 
-[MySQL Reference Manual - latest]
+## 文档
+
+[MySQL document][13]
 
 ## 配置相关
 
 * 通过conf文件[配置编码][2]
 
-```sh
+```cnf
 [mysqld]
 # 服务端编码
 character-set-server=utf8
 collation-server=utf8_general_ci
-# 是否允许group by select 别的字段
-sql-mode="STRICT_TRANS_TABLES,NO_AUTO_CREATE_USER,NO_ENGINE_SUBSTITUTION"
-skip-name-resolve
 
 [client]
 default-character-set=utf8
@@ -22,48 +21,16 @@ default-character-set=utf8
 default-character-set=utf8
 ```
 
-## 新建相关
-
-### 用户及数据库
+* 设置sql模式,是否跳过动态名
 
 ```sh
-# 新建用户并设置密码
-create user 'username'@'localhost' identified by 'password';  # 如果想要都能访问就 'username'@'%'
-# 刷新
-flush privileges;
-# 新建数据库并指定数据库编码以及字符序 CHARSET指定数据库编码 COLLATE指定字符序
-# mysql的字符序遵从命名惯例。以_ci(表示大小写不敏感)，以_cs(表示大小写敏感)，以_bin(表示用编码值进行比较)
-create database test DEFAULT CHARSET utf8 COLLATE utf8_general_ci;
+[mysqld]
+# 是否允许group by select 别的字段
+sql-mode="STRICT_TRANS_TABLES,NO_AUTO_CREATE_USER,NO_ENGINE_SUBSTITUTION"
+skip-name-resolve
 ```
 
-### 表
-
-#### 创建表
-
-```sql
-CREATE TABLE person (
-  number INT(11),
-  name VARCHAR(255),
-  birthday DATE
-);
-```
-
-## 基础知识
-
-* insert 多条记录 `insert into table_name values (1),(2),(3),(4),(5);`
-* mysql 建表语句
-
-```sql
-create table table_name(
-  col1 int AUTO_INCREMENT PRIMARY KEY,
-)
-```
-
-* Mysql条件语句in与or效率对比:
-  * 如果in和or所在列*有索引或者主键*的话，or和in没啥差别，*执行计划*和执行时间都几乎一样
-  * 如果in和or所在列*没有索引*的话，性能差别就很大了,in胜出
-
-## 客户端相关设置
+### 客户端相关设置
 
 * 想要客户端不输出表头和框框[How can I suppress column header output for a single SQL statement][10]: 链接的时候加上`-sN`参数,其中`-N is --skip-column-names -s --silent`例如:`mysql -sN -uroot -pmysql`
 
@@ -76,16 +43,9 @@ create table table_name(
 ### 字符
 
 * mysql中varchar类型最大是多少(这是一个复杂的问题)[What is the MySQL VARCHAR max size][8]
-  * **Keep in mind that MySQL has a maximum row size limit**: The internal representation of a MySQL table has a maximum row size limit of **65,535** bytes, not counting BLOB and TEXT types. BLOB and TEXT columns only contribute 9 to 12 bytes toward the row size limit because their contents are stored separately from the rest of the row. Read more about [Limits on Table Column Count and Row Size](https://dev.mysql.com/doc/refman/5.7/en/column-count-limit.html).
+  * **Keep in mind that MySQL has a maximum row size limit**: The internal representation of a MySQL table has a maximum row size limit of **65,535** bytes, not counting BLOB and TEXT types. BLOB and TEXT columns only contribute 9 to 12 bytes toward the row size limit because their contents are stored separately from the rest of the row. Read more about [Limits on Table Column Count and Row Size][14].
   * **Maximum size a single column can occupy, is different before and after MySQL 5.0.3**: Values in VARCHAR columns are variable-length strings. The length can be specified as a value from 0 to 255 before MySQL 5.0.3, and 0 to **65,535** in 5.0.3 and later versions. The effective maximum length of a VARCHAR in MySQL 5.0.3 and later is subject to the maximum row size (65,535 bytes(65K), which is shared among all columns) and the character set used.*However, note that the limit is lower if you use a multi-byte character set like utf8 or utf8mb4: VARCHAR(21844) CHARACTER SET utf8*
   * **Use TEXT types inorder to overcome row size limit.**: The four TEXT types are TINYTEXT, TEXT, MEDIUMTEXT, and LONGTEXT. These correspond to the four BLOB types and have the same maximum lengths and storage requirements.
-
-## 基本运算
-
-* 整除: `5 div 2` = 2
-* 取余: `5 mod 2` = 1
-* 四舍五入: `round(1.5)` = 2
-* 创建一个一定范围内的随机数: `floor(rand() * (<max> - <min> + 1)) + <min>`
 
 ## 数据导入导出
 
@@ -97,7 +57,7 @@ enclosed by '"'
 lines terminated by '\n'
 ignore 1 rows
 
-# 全部
+-- 全部
 LOAD DATA [LOW_PRIORITY | CONCURRENT] [LOCAL] INFILE 'file_name'
     [REPLACE | IGNORE]
     INTO TABLE tbl_name
@@ -119,56 +79,9 @@ LOAD DATA [LOW_PRIORITY | CONCURRENT] [LOCAL] INFILE 'file_name'
         [, col_name={expr | DEFAULT}] ...]
 ```
 
-## 相关函数
+### 备份和恢复
 
-* `last_insert_id()`:表中含自增字段(auto_increment)，向表insert一条记录后，可以调用`last_insert_id()`来获得最近insert的那行记录的自增字段值
-  * 向含auto_increment字段的表中正常插入一条记录后，last_insert_id()会返回表中自增字段的当前值
-  * 若在同一条insert语句中插入多行`insert into table_name(col_a, col_b) values('aa', 'bb'), ('aaa', 'bbb')`，则last_insert_id()返回的自增字段的"当前值"只在旧值的基础上加1，这与事实不符,应该会是增加插入的条数
-  * 指定自增id的值后last_insert_id()的值不变,`insert into table_name(id, name) values(11, 'test3');`如果此时id是auto_increment但是值指定,则last_insert_id的值不变
-  * 如果sql语句执行出错，事务因执行出错回滚，则last_insert_id()的值不会恢复到事务执行前的那个值
-* order by rand(): You cannot use a column with RAND() values in an ORDER BY clause, because ORDER BY would evaluate the column multiple times.
-* 日期加减相应的值: `date(date_add("date_time", INTERVAL -1 DAY))`
-* select正则字段,mysql 8.0之前不支持,如果8.0之前需要使用可以通过`length`及`location`方法合并使用`select CAST(RIGHT(url, LENGTH(url) - 3 - LOCATE('&id=', url)) from table_name`
-
-## 索引
-
-* `关于索引的比喻`: 索引就好比一本书的目录，它会让你更快的找到内容，显然目录(索引)并不是越多越好，假如这本书1000页，有500也是目录，它当然效率低，目录是要占纸张的,而索引是要占磁盘空间的
-* `概念`:
-* `mysql索引两种主要结构`:
-  * `hash`: hash索引在mysql比较少用,他以把数据的索引以hash形式组织起来,因此当查找某一条记录的时候,速度非常快.但是因为是hash结构,每个键只对应一个值,而且是散列的方式分布.所以他并**不支持范围查找和排序**等功能.
-  * `B+树`: b+tree是mysql使用**最频繁**的一个索引数据结构,数据结构以**平衡树**的形式来组织,因为是树型结构,所以更适合用来**处理排序 范围查找**等功能.相对hash索引,B+树在查找单条记录的速度虽然比不上hash索引,但是因为更适合排序等操作,所以他更受用户的欢迎.毕竟不可能只对数据库进行单条记录的操作.
-* `常见的索引`:
-  * `普通索引(INDEX)`: 最基本的索引，没有任何限制**可以有重复**,对数据按照索引的规则进行排序,加快查询速度.`ALTER TABLE table_name ADD INDEX index_name(column_name)`
-  * `唯一索引(UNIQUE)`: 与**普通索引**类似，不同的就是,索引列的值必须**唯一**，但**允许有空值**.`ALTER TABLE table_name ADD UNIQUE(column_name)`
-  * `主键索引(PRIMARY KEY)`: 它是一种特殊的唯一索引，**不允许有空值**.`ALTER TABLE table_name ADD PRIMARY KEY(column_name)`
-  * `全文索引(FULLTEXT)`: 仅可用于`MyISAM`表，针对较大的数据，生成全文索引很耗时好空间.`ALTER TABLE table_name ADD FULLTEXT(column_name)`
-  * `组合索引(INDEX)`: 为了更多的提高mysql效率可建立组合索引，遵循**最左前缀**原则.`ALTER TABLE table_name ADD INDEX index_name(column1, column2, column3)`
-  * 主键和唯一索引的区别:
-    * 主键是一种约束，唯一索引是一种索引，两者**本质**上是不同的
-    * 主键创建后一定包含一个唯一性索引,称为主键索引
-    * 一个表最多只能创建一个主键，但可以创建多个唯一索引
-    * 主键更适合那些不容易更改的唯一标识，如自动递增列、身份证号
-    * 主键可以被其他表引用为外键，而唯一索引不能
-* 通过alter命令增加索引
-
-  ```sql
-  -- 创建主键
-  alter table tablename add primary key (`column`);
-  -- 创建unique索引
-  alter table tablename add unique index (`key`);
-  -- 创建普通索引
-  alter table tablename add index index_name (`column`);
-  -- 创建全局索引
-  alter table tablename add fulltext (`column`);
-  -- 添加多列索引
-  alter table tablename add index index_name (`column1`, `column2`, `column3`);
-  -- 删除key键 unique索引
-  alter table tablename drop index `key`;
-  ```
-
-## 备份和恢复
-
-### mysqldump
+#### mysqldump
 
 `mysqldump [OPTIONS] database [tables]`
 
@@ -210,11 +123,95 @@ sh -c 'exec mysqldump test -uroot -p"$MYSQL_ROOT_PASSWORD"' \
 | gzip -c > $backupDir/$backupDate.gz
 ```
 
-## 部分sql写法
+## 索引
 
-* convert str to date
+* `关于索引的比喻`: 索引就好比一本书的目录，它会让你更快的找到内容，显然目录(索引)并不是越多越好，假如这本书1000页，有500也是目录，它当然效率低，目录是要占纸张的,而索引是要占磁盘空间的
+* `概念`:
+* `mysql索引两种主要结构`:
+  * `hash`: hash索引在mysql比较少用,他以把数据的索引以hash形式组织起来,因此当查找某一条记录的时候,速度非常快.但是因为是hash结构,每个键只对应一个值,而且是散列的方式分布.所以他并**不支持范围查找和排序**等功能.
+  * `B+树`: b+tree是mysql使用**最频繁**的一个索引数据结构,数据结构以**平衡树**的形式来组织,因为是树型结构,所以更适合用来**处理排序 范围查找**等功能.相对hash索引,B+树在查找单条记录的速度虽然比不上hash索引,但是因为更适合排序等操作,所以他更受用户的欢迎.毕竟不可能只对数据库进行单条记录的操作.
+* `常见的索引`:
+  * `普通索引(INDEX)`: 最基本的索引，没有任何限制**可以有重复**,对数据按照索引的规则进行排序,加快查询速度.`ALTER TABLE table_name ADD INDEX index_name(column_name)`
+  * `唯一索引(UNIQUE)`: 与**普通索引**类似，不同的就是,索引列的值必须**唯一**，但**允许有空值**.`ALTER TABLE table_name ADD UNIQUE(column_name)`
+  * `主键索引(PRIMARY KEY)`: 它是一种特殊的唯一索引，**不允许有空值**.`ALTER TABLE table_name ADD PRIMARY KEY(column_name)`
+  * `全文索引(FULLTEXT)`: 仅可用于`MyISAM`表，针对较大的数据，生成全文索引很耗时好空间.`ALTER TABLE table_name ADD FULLTEXT(column_name)`
+  * `组合索引(INDEX)`: 为了更多的提高mysql效率可建立组合索引，遵循**最左前缀**原则.`ALTER TABLE table_name ADD INDEX index_name(column1, column2, column3)`
+  * 主键和唯一索引的区别:
+    * 主键是一种约束，唯一索引是一种索引，两者**本质**上是不同的
+    * 主键创建后一定包含一个唯一性索引,称为主键索引
+    * 一个表最多只能创建一个主键，但可以创建多个唯一索引
+    * 主键更适合那些不容易更改的唯一标识，如自动递增列、身份证号
+    * 主键可以被其他表引用为外键，而唯一索引不能
+* 通过alter命令增加索引
 
-  * `str_to_date`
+  ```sql
+  -- 创建主键
+  alter table tablename add primary key (`column`);
+  -- 创建unique索引
+  alter table tablename add unique index (`key`);
+  -- 创建普通索引
+  alter table tablename add index index_name (`column`);
+  -- 创建全局索引
+  alter table tablename add fulltext (`column`);
+  -- 添加多列索引
+  alter table tablename add index index_name (`column1`, `column2`, `column3`);
+  -- 删除key键 unique索引
+  alter table tablename drop index `key`;
+  ```
+
+## DDL
+
+### 用户及数据库
+
+```sql
+-- 新建用户并设置密码
+create user 'username'@'localhost' identified by 'password';  -- 如果想要都能访问就 'username'@'%'
+-- 刷新
+flush privileges;
+-- 新建数据库并指定数据库编码以及字符序 CHARSET指定数据库编码 COLLATE指定字符序
+-- mysql的字符序遵从命名惯例。以_ci(表示大小写不敏感)，以_cs(表示大小写敏感)，以_bin(表示用编码值进行比较)
+create database test DEFAULT CHARSET utf8 COLLATE utf8_general_ci;
+```
+
+### 创建表
+
+```sql
+CREATE TABLE person (
+  number INT(11) AUTO_INCREMENT PRIMARY KEY,
+  name VARCHAR(255),
+  birthday DATE
+);
+```
+
+## DML
+
+* insert 多条记录 `insert into table_name values (1),(2),(3),(4),(5);`
+* Mysql条件语句in与or效率对比:
+  * 如果in和or所在列*有索引或者主键*的话，or和in没啥差别，*执行计划*和执行时间都几乎一样
+  * 如果in和or所在列*没有索引*的话，性能差别就很大了,in胜出
+* 查看执行计划: `explain <sql-statement>`
+
+### 基本运算
+
+* 整除: `5 div 2` = 2
+* 取余: `5 mod 2` = 1
+* 四舍五入: `round(1.5)` = 2
+* 创建一个一定范围内的随机数: `floor(rand() * (<max> - <min> + 1)) + <min>`
+
+### 相关函数
+
+* `last_insert_id()`:表中含自增字段(auto_increment)，向表insert一条记录后，可以调用`last_insert_id()`来获得最近insert的那行记录的自增字段值
+  * 向含auto_increment字段的表中正常插入一条记录后，last_insert_id()会返回表中自增字段的当前值
+  * 若在同一条insert语句中插入多行`insert into table_name(col_a, col_b) values('aa', 'bb'), ('aaa', 'bbb')`，则last_insert_id()返回的自增字段的"当前值"只在旧值的基础上加1，这与事实不符,应该会是增加插入的条数
+  * 指定自增id的值后last_insert_id()的值不变,`insert into table_name(id, name) values(11, 'test3');`如果此时id是auto_increment但是值指定,则last_insert_id的值不变
+  * 如果sql语句执行出错，事务因执行出错回滚，则last_insert_id()的值不会恢复到事务执行前的那个值
+* order by rand(): You cannot use a column with RAND() values in an ORDER BY clause, because ORDER BY would evaluate the column multiple times.
+* 日期加减相应的值: `date(date_add("date_time", INTERVAL -1 DAY))`
+* select正则字段,mysql 8.0之前不支持,如果8.0之前需要使用可以通过`length`及`location`方法合并使用`select CAST(RIGHT(url, LENGTH(url) - 3 - LOCATE('&id=', url)) from table_name`
+
+### 功能实现
+
+* convert str to date: `str_to_date`
 
   ```sql
   select str_to_date('2017-10-01', '%Y-%m-%d') from dual;
@@ -313,27 +310,9 @@ replace into users (id,name,age) values(123, '赵本山', 50);
 replace into users(id, name, age) values(123, '赵本山', 50), (134,'mary',15);
 ```
 
-## 程序出现了复杂sql
-
-可以将复杂sql拆分成多个简单sql进行查询,例如统计里面有部分维度是空导致统计结果缺失,第一次查询可以先查询所有的维度,然后生成一个所有维度为key,0为value的Map,第二次查询统计数据库的值,然后更新这个Map得到最后的结果.
-
-```java
-Map<String, Long> hourStatsMap = new HashMap<>();
-for (int i = 0; i <= 23; i++) {
-    hourStatsMap.put(Integer.toString(i), 0L);
-}
-
-hourStats = appMonitorService.getHourStats(year, month, day, appId);
-for (Map m : hourStats) {
-    String key = m.get("hour").toString();
-    Long count = (Long) m.get("count");
-    hourStatsMap.put(key, count);
-}
-```
-
 ## FAQ
 
-* 使用mysqldump时报错 Warning: World-writable config file '/etc/mysql/my.cnf' is ignored，是使用 docker-compose 运行 mysql 的，在[这里](https://ubuntuforums.org/showthread.php?t=1811158)看到是配置文件的权限不对，对外部卷的配置文件进行修改 `sudo chmod 0644 /etc/mysql/my.cnf`,重启 mysql 后正常运行
+* 使用mysqldump时报错 Warning: World-writable config file '/etc/mysql/my.cnf' is ignored，是使用 docker-compose 运行 mysql 的，在[这里][15]看到是配置文件的权限不对，对外部卷的配置文件进行修改 `sudo chmod 0644 /etc/mysql/my.cnf`,重启 mysql 后正常运行
 * 用`load data infile`导入数据报错： **The MySQL server is running with the --secure-file-priv option so it cannot execute this statement**，最简单的方法是增加一个`local`关键字`load data local infile`
 * `local data local infile`报错：`The used command is not allowed with this MySQL version` [MySQL: Enable LOAD DATA LOCAL INFILE][3]
 * 查看mysql的警告： `show warnings;`
@@ -410,18 +389,29 @@ for (Map m : hourStats) {
 
 * 链接mysql时报错`MySQL无法连接[MySql Host is blocked because of many connection errors]`: 同一个ip在短时间内产生太多(超过mysql数据库max_connection_errors的最大值)中断的数据库连接而导致的阻塞,解决方法`mysqladmin flush-hosts -h192.168.1.1 -P3308 -uroot -ppassword`
 
+### 程序出现了复杂sql
+
+可以将复杂sql拆分成多个简单sql进行查询,例如统计里面有部分维度是空导致统计结果缺失,第一次查询可以先查询所有的维度,然后生成一个所有维度为key,0为value的Map,第二次查询统计数据库的值,然后更新这个Map得到最后的结果.
+
+```java
+Map<String, Long> hourStatsMap = new HashMap<>();
+for (int i = 0; i <= 23; i++) {
+    hourStatsMap.put(Integer.toString(i), 0L);
+}
+
+hourStats = appMonitorService.getHourStats(year, month, day, appId);
+for (Map m : hourStats) {
+    String key = m.get("hour").toString();
+    Long count = (Long) m.get("count");
+    hourStatsMap.put(key, count);
+}
+```
+
 ## Ref
 
 * [st-How should I tackle --secure-file-priv in MySQL][1]
-* [st-How to set character_set_database and collation_database to utf8 in my.ini][2]
-* [MySQL: Enable LOAD DATA LOCAL INFILE][3]
-* [SQL select only rows with max value on a column][4]
-* [MySQL获取分组后的TOP 1和TOP N记录][5]
-* [What does INT(5) in mysql mean][6]
 * [creating a random number using MYSQL][7]
-* [What is the MySQL VARCHAR max size][8]
 * [best way to test if a row exists in a mysql table][9]
-* [How can I suppress column header output for a single SQL statement][10]
 * [Mysqldump: create column names for inserts when backing up][11]
 
 [1]: https://stackoverflow.com/a/40630313/7152658
@@ -435,4 +425,6 @@ for (Map m : hourStats) {
 [9]: https://stackoverflow.com/a/1676573/7152658
 [10]: https://stackoverflow.com/a/20887040/7152658
 [11]: https://stackoverflow.com/a/5467583/7152658
-[12]: https://dev.mysql.com/doc/refman/8.0/en
+[13]: https://dev.mysql.com/doc/
+[14]: https://dev.mysql.com/doc/refman/5.7/en/column-count-limit.html
+[15]: https://ubuntuforums.org/showthread.php?t=1811158
