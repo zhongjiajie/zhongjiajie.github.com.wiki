@@ -52,7 +52,7 @@
 
 * `hadoop fs`: [根据官网][1]The File System (FS) shell includes various shell-like commands that directly interact with the Hadoop Distributed File System (HDFS) as well as other file systems that Hadoop supports, such as Local FS, WebHDFS, S3 FS, and others.
 
-[[img/Apache/Hadoop/diff_hadoop_fs_and_dfs_fs.png|hadoop_fs_hdfs_dfs]]
+[[/img/Apache/Hadoop/diff_hadoop_fs_and_dfs_fs.png|hadoop_fs_hdfs_dfs]]
 
 ---
 
