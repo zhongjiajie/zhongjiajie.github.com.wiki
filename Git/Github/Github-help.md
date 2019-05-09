@@ -72,6 +72,8 @@
 * community over code: AFS 提倡 community over code （社区大于代码）
 * 理解不正确: or I understand incorrectly
 * 感谢提出这个想法: thanks for brining this up
+* 通过某人澄清: Clarify with someone
+* 如果我错了请指正: Correct me if I'm wrong
 
 #### 缩写
 

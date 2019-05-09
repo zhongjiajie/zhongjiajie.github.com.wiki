@@ -23,6 +23,13 @@
   - [[Yarn]]
   - [[Zookeeper]]
   - [[本地测试环境启动备忘]]
+- BigData-expect-apache
+  - Elasticsearch
+    - [[Es-basic]]
+    - [[Es-test]]
+    - [[Es-基础文档学习]]
+    - [[Es-性能相关]]
+  - [[Datax]]
 - Book
   - [[SQL必知必会]]
 - CS-else
@@ -49,9 +56,9 @@
   - Github
     - [[Github-help]]
     - [[Github-page]]
+  - [[Git-cli]]
   - [[Git]]
   - [[Git教程-廖雪峰]]
-  - [[Git相关积累]]
 - IDE
   - [[DataGrip]]
   - [[IntelliJ-IDEA]]
@@ -76,10 +83,10 @@
     - [[Python-set]]
     - [[Python-str]]
   - Python-标准库
-    - [[Python-__future__]]
     - [[Python-collections]]
     - [[Python-flake8]]
     - [[Python-functools]]
+    - [[Python-future]]
     - [[Python-itertool]]
     - [[Python-logging]]
     - [[Python-math]]
@@ -106,10 +113,3 @@
   - [[Python-魔术方法]]
 - Web
   - [[Restful_api]]
-- bigData-expect-apache
-  - Elasticsearch
-    - [[Es-basic]]
-    - [[Es-test]]
-    - [[Es-基础文档学习]]
-    - [[Es-性能相关]]
-  - [[datax]]

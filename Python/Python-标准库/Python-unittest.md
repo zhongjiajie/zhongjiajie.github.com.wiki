@@ -153,58 +153,82 @@ python -m unittest discover -s <directory> -p '*_test.py'
 
 ## FAQ
 
-* 如果单元测试是对可选库的测试,应该要验证库是否存在,如果不存在则跳过该单元测试,例如[这个review][6]
+### 如果外部依赖不满足跳过单元测试
 
-    ```py
-    import unittest
-    try:
-        import cx_Oracle
-    except ImportError:
-        cx_Oracle = None
+如果单元测试是对可选库的测试,应该要验证库是否存在,如果不存在则跳过该单元测试,例如[这个review][6]
 
-    @unittest.skipIf(cx_Oracle is None, 'cx_Oracle package not present')
-    class Test...(unittest.TestCase):
-        ...
-    ```
+```py
+import unittest
+try:
+    import cx_Oracle
+except ImportError:
+    cx_Oracle = None
 
-* 如果需要对日志进行测试,或者测试的变量在日志中,可以使用[unittest.Testcase.assertLogs][7]
+@unittest.skipIf(cx_Oracle is None, 'cx_Oracle package not present')
+class Test...(unittest.TestCase):
+    ...
+```
 
-    ```py
-    with self.assertLogs('foo', level='INFO') as cm:
-        logging.getLogger('foo').info('first message')
-        logging.getLogger('foo.bar').error('second message')
-    self.assertEqual(cm.output, ['INFO:foo:first message',
-                                'ERROR:foo.bar:second message'])
-    # 如果是很长的,而且是非原生的log,可以使用assertIn
-    self.assertIn('INFO:foo:first message', cm.output)
-    ```
+### 测试日志或者日志的内容
 
-* unittest怎么判断list是否相等
+如果需要对日志进行测试,或者测试的变量在日志中,可以使用[unittest.Testcase.assertLogs][7]
 
-    使用[如果判断两个列表是否相等][8]+`assertEqual`
+```py
+with self.assertLogs('foo', level='INFO') as cm:
+    logging.getLogger('foo').info('first message')
+    logging.getLogger('foo.bar').error('second message')
+self.assertEqual(cm.output, ['INFO:foo:first message',
+                            'ERROR:foo.bar:second message'])
+# 如果是很长的,而且是非原生的log,可以使用assertIn
+self.assertIn('INFO:foo:first message', cm.output)
+```
 
-    ```py
-    l1 = [a,b]
-    l2 = [b,a]
-    # python >= 3.0
-    self.assertCountEqual(l1, l2)
-    # python >= 2.7
-    self.assertItemsEqual(l1, l2)
+### unittest怎么判断list是否相等
 
-    # both py2 and py3
-    import six
-    six.assertCountEqual(self, l1, l2)
-    ```
+使用[如果判断两个列表是否相等][8]+`assertEqual`
 
-* `unittest.TestCase.assertRaises`,测试某个可能出现的异常
+```py
+l1 = [a,b]
+l2 = [b,a]
+# python >= 3.0
+self.assertCountEqual(l1, l2)
+# python >= 2.7
+self.assertItemsEqual(l1, l2)
 
-    ```py
-    import mymod
+# both py2 and py3
+import six
+six.assertCountEqual(self, l1, l2)
+```
 
-    class MyTestCase(unittest.TestCase):
-        def test_myfunc_raise(self):
-            self.assertRaises(SomeCoolException, mymod.myfunc)
-    ```
+对于python3,列表是否相等有两种情况`self.assertCountEqual`仅对比列表的元素是否相等,`self.assertListEqual`除了对比列表的元素是否相等外,还有对比元素的顺序是否相等,详情看[这里][9]
+
+```py
+import unittest
+class TestListElements(unittest.TestCase):
+    def setUp(self):
+        self.expected = ['foo', 'bar', 'baz']
+        self.result = ['baz', 'foo', 'bar']
+
+    def test_count_eq(self):
+        """Will succeed"""
+        self.assertCountEqual(self.result, self.expected)
+
+    def test_list_eq(self):
+        """Will fail"""
+        self.assertListEqual(self.result, self.expected)
+```
+
+### 测试是否会引起异常
+
+`unittest.TestCase.assertRaises`,测试某个可能出现的异常
+
+```py
+import mymod
+
+class MyTestCase(unittest.TestCase):
+    def test_myfunc_raise(self):
+        self.assertRaises(SomeCoolException, mymod.myfunc)
+```
 
 ## Ref
 
@@ -223,3 +247,4 @@ python -m unittest discover -s <directory> -p '*_test.py'
 [6]: https://github.com/apache/airflow/pull/4584#discussion_r250979887
 [7]: https://docs.python.org/3.5/library/unittest.html#unittest.TestCase.assertLogs
 [8]: https://stackoverflow.com/a/7829388
+[9]: https://stackoverflow.com/a/31832447/7152658

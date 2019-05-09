@@ -226,10 +226,26 @@ for connection in conf.get('connection'):
 
 * 将数据库从postgresql切换到mysql:按照airflow官网的方式直接增加`AIRFLOW__CORE__SQL_ALCHEMY_CONN`变量没有效果,因为这个repo的`scripts/entrypoint.sh`有一句`AIRFLOW__CORE__SQL_ALCHEMY_CONN="postgresql+psycopg2://$POSTGRES_USER:$POSTGRES_PASSWORD@$POSTGRES_HOST:$POSTGRES_PORT/$POSTGRES_DB"`指定了数据库的类型和链接信息,即使你在docker-compose指定了`AIRFLOW__CORE__SQL_ALCHEMY_CONN`也会被`scripts/entrypoint.sh`覆盖掉,目前比较可取的方法灵感来自是[这个issue的答案][10],将`AIRFLOW__CORE__SQL_ALCHEMY_CONN="postgresql+psycopg2://$POSTGRES_USER:$POSTGRES_PASSWORD@$POSTGRES_HOST:$POSTGRES_PORT/$POSTGRES_DB"`改成`: "${AIRFLOW__CORE__SQL_ALCHEMY_CONN:="postgresql+psycopg2://$POSTGRES_USER:$POSTGRES_PASSWORD@$POSTGRES_HOST:$POSTGRES_PORT/$POSTGRES_DB"}"`
 
+## 用户实例
+
+* [Airflow at Zillow: Easily Authoring and Managing ETL Pipelines][28]
+
 ## FAQ
 
 * 自定义operator后发现不能运行但是代码没有问题,有可能是自定义operator中的参数和Airflow内部变量的参数同名,如同[ariflow date error][2]中的原因,就是因为子自定义的Operator中定义了一个`start_date`变量,并把变量声明成`template_fields`导致的错误
 * airflow schedule_interval设置了`@once`之后dag一直hung,是因为`airflow.cfg`中的`catchup_by_default`设为了True,或者DAG默认参数设为了True,解决上面的问题,只要设置会正确值重启就可.[has usage of @once for scheduler interval changed in v1.9][6]
+
+### 如何减少task之间的运行间隙
+
+* [airflow-slack-discuss][25]
+
+### 分布式任务如何运行
+
+* [How Apache Airflow Distributes Jobs on Celery workers][26]
+
+### 手动触发了任务之后是否会影响调度任务
+
+* [手动触发了任务之后是否会影响调度任务][27]
 
 ## Ref
 
@@ -266,3 +282,7 @@ for connection in conf.get('connection'):
 [22]: https://github.com/zhongjiajie/docker-airflow
 [23]: https://github.com/zhongjiajie/docker-airflow/tree/custom
 [24]: https://airflow.apache.org/code.html#default-variables
+[25]: https://apache-airflow.slack.com/archives/CCQ7EGB1P/p1555953163363700
+[26]: https://blog.sicara.com/using-airflow-with-celery-workers-54cb5212d405
+[27]: https://apache-airflow.slack.com/archives/CCQ7EGB1P/p1557259740309300
+[28]: https://www.zillow.com/data-science/airflow-at-zillow/

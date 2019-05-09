@@ -37,7 +37,6 @@
 * Oracle.md
 
 到git
-github search: https://www.zhihu.com/question/20026151/answer/634179280
 
 ### big event
 
@@ -51,14 +50,53 @@ github search: https://www.zhihu.com/question/20026151/answer/634179280
     * 不存在就创建分区
   * 日志
     * 日志可配置,可以调节减少日志文件,只输出错误的日志文件情况
+* Airflow
+  * airflow create_user -r Viewer -u viewer -p viewer -e viewer@viewer.com -l viewer -f viewer
+
+    ```sh
+    _mysql.connection.query(self, query)
+    sqlalchemy.exc.ProgrammingError: (MySQLdb._exceptions.ProgrammingError) (1146, "Table 'airflow.ab_permission_view_role' doesn't exist") [SQL: 'SELECT ab_permission_view_role.id AS ab_permission_view_role_id, ab_permission_view_role.permission_view_id AS ab_permission_view_role_permission_view_id, ab_permission_view_role.role_id AS ab_permission_view_role_role_id \nFROM ab_permission_view_role INNER JOIN ab_permission_view ON ab_permission_view.id = ab_permission_view_role.permission_view_id INNER JOIN ab_view_menu ON ab_view_menu.id = ab_permission_view.view_menu_id \nWHERE ab_permission_view_role.role_id = %s AND ab_permission_view.view_menu_id != %s'] [parameters: (4, 51)] (Background on this error at: http://sqlalche.me/e/f405)
+    ```
+
+    fix: `airflow.cfg`配置`rbac=true`
+
+  * scheduler keep warning
+
+    ```sh
+    [2019-05-07 08:53:19,412] {sqlalchemy.py:81} WARNING - DB connection invalidated.
+    Reconnecting...
+    [2019-05-07 08:53:30,423] {sqlalchemy.py:81} WARNING - DB connection invalidated. Reconnecting...
+    [2019-05-07 08:53:41,435] {sqlalchemy.py:81} WARNING - DB connection invalidated. Reconnecting...
+    [2019-05-07 08:53:52,447] {sqlalchemy.py:81} WARNING - DB connection invalidated. Reconnecting...
+    [2019-05-07 08:54:03,457] {sqlalchemy.py:81} WARNING - DB connection invalidated. Reconnecting...
+    [2019-05-07 08:54:14,472] {sqlalchemy.py:81} WARNING - DB connection invalidated. Reconnecting...
+    ```
+
+  * 是否需要在FAQ中加入这个说明 https://apache-airflow.slack.com/archives/DCUN3EFFZ/p1557199957000100
 
 ## work
+
+### 平台交接
+
+* spark1 spark2 的区别
+* spark 和 hive 的关系
+* Ambari 怎么安装新的组件
+* 怎么导出/导入配置信息
+* spark total memory怎么计算? driver + executor?
+* https://spark.apache.org/docs/1.6.1/running-on-yarn.html#spark-properties
+  * spark.driver.memory 可以删除? spark.yarn.am.memory
+  * spark.yarn.jar
+* STS向yarn申请资源的时候平衡在多台机器上
+* spark thrift server检测失败后自动重启
+* 文件类型设置了`parquet`,压缩格式设置了`snappy`应该是 snappy.parquet 结尾的,为什么有部分不是以这个结尾的
+
+### others
 
 * 确定流程 调研 -> 原型 -> 客户确认 -> 反馈样式 -> UI -> UI原型图 -> 客户确认 -> 前后端 (客户总觉得差不多)* 是否要客户签名讨论(之前莘俊说签名可能难看点)
 * 三大队
   * 三大队 管控人员状态 管控历史状态 看看能不能 我们直接从我们的数据库中得到
 * 电子笔录修改
-  * <br/> -> <p></p> 最外层用 <div></div>
+  * `<br/> -> <p></p>` 最外层用 `<div></div>`
 * 数据匹配
   * 和PGIS网吧酒店进行匹配
 * Es copy_to stroes
@@ -71,10 +109,14 @@ github search: https://www.zhihu.com/question/20026151/answer/634179280
 * 电子相册
 * dz_route_treatment  java.lang.ArrayIndexOutOfBoundsException
 * Es mapping 更新跑一下
-* 同步的时候同步每天数据条数
-
-## tomorrow
-
-* x wj相关的表是通过关联"日志采集表得到采集日期",关联的主键是"id"
-  * x sms的表是因为那边没有推送数据过来
-* NIS建表语句的表结构修改
+* yarn内容一直跑不满
+* x 整理一下代码 删除无用的代码
+* x 合并_dev和drug_monitor
+* x 重跑NIS和NCO的增量同步数据
+  * x nis sd
+  * x nis xd
+  * x nco seize
+  * x nco treatment
+* x 落后了一天
+* 查看hdfs中每个表的大小
+  * 看看能不能优化一下,减少磁盘容量
