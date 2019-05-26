@@ -1,5 +1,7 @@
 # doctest
 
+* [doctest-官网][1]
+
 ## 作用
 
 The doctest module searches for pieces of text that look like interactive Python sessions, and then executes those sessions to verify that they work exactly as shown. There are several common ways to use doctest:
@@ -94,12 +96,12 @@ python example.py -v  # 选择用 `-v` 参数强行让代码输出内容
 ## 编写doctest要点
 
 * 直接下载docstring里面
-* 用`>>> `作为用例的开始,下一个`>>> `或者空行作为用例的结束
+* 用`>>>`作为用例的开始,下一个`>>>`或者空行作为用例的结束
 * `...`代表输出的省略,如果输出的内容过长,可以通过`#doctest: +ELLIPSIS`结合`...`完成测试用例的通过
 
 ## 单独的doctest文件
 
-除了将doctest写在源码里面,还可以将他写在单独的测试文本里面,可以放在一个`test_<filename>.py`文件里面
+除了将doctest写在源码里面,还可以将他写在单独的测试文本里面,可以放在一个`test_<filename>.txt`文件里面
 
 ```txt
 这个例子展示如何将doctest用例放到一个独立的文件中
@@ -118,8 +120,6 @@ OverflowError: n too large
 
 运行的时候在系统中运行`python -m doctest -v test_<filename>.txt`
 
-## ref
-
-* [doctest][1]
+---
 
 [1]: https://docs.python.org/3/library/doctest.html

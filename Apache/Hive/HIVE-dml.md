@@ -93,6 +93,12 @@ Hive supports three types of `conditional functions`. These functions are listed
 * hiveserver2中,如果直接使用spark的`start-thriftserver.sh`启动且spark版本在1.5.1或者左右的,`insert into table table values`失败的话,可以使用`insert into table <tablename> select * from (select 'col1', 'col2') t;`完成数据插入
 * 直接将hive分区表的数据直接插入hdfs之后在hive客户端找不到对应的分区和数据,这是因为在hive的元数据库中没有相应的分区信息,可以在hive客户端中运行`msck repair table <tablename>`方式让hive自动发现分区,或者直接用HQL更新元数据`alter table <tablename> add partition (partition_column) location '/hadoop-file-system-location';`
 
+### 删除分区
+
+* 删除指定分区: `alter table <TABLE_NAME> drop partition(ds='20180101')`
+* 删除所有分区: `alter table <TABLE_NAME> drop partition(ds<>'')`
+* 删除一个范围的分区: `alter table <TABLE_NAME> drop partition(ds>'20180414',ds<'20180416')`
+
 ---
 
 [1]: https://cwiki.apache.org/confluence/display/Hive/LanguageManual+Joins

@@ -2,6 +2,9 @@
 
 ## personal
 
+2015年 mbp 15-inch 8755电池容量 92%=8054 95%=8317
+2015年 mbp 13-inch 6559电池容量 90%=5903 92%=6034 95%=6231
+
 ### content
 
 * python-collection: Counter
@@ -35,8 +38,13 @@
   * @property @abstractmethod
 * dbs/mysql: [1][7][9][11]的链接
 * Oracle.md
+* top sort by cpu
+* python一些值得研究的模块:
+  * [python-pexpect](https://github.com/pexpect/pexpect): Pexpect is a Pure Python Expect-like module
+  * [python-paramiko](https://github.com/paramiko/paramiko): Python SSH module
 
-到git
+java linux先跳过
+将python-功能实现切出来,FAQ和功能实现合并
 
 ### big event
 
@@ -81,7 +89,6 @@
 * spark1 spark2 的区别
 * spark 和 hive 的关系
 * Ambari 怎么安装新的组件
-* 怎么导出/导入配置信息
 * spark total memory怎么计算? driver + executor?
 * https://spark.apache.org/docs/1.6.1/running-on-yarn.html#spark-properties
   * spark.driver.memory 可以删除? spark.yarn.am.memory
@@ -89,6 +96,9 @@
 * STS向yarn申请资源的时候平衡在多台机器上
 * spark thrift server检测失败后自动重启
 * 文件类型设置了`parquet`,压缩格式设置了`snappy`应该是 snappy.parquet 结尾的,为什么有部分不是以这个结尾的
+* spark sql写法
+  * 链接hive ， jdbc连接去 写语句
+  * 就是大佬之前说过的 enablehivesupport， 使用sparksession去 写sql
 
 ### others
 
@@ -107,16 +117,34 @@
   * 用户权限切换
   * 更换一个更加保密的密码
 * 电子相册
-* dz_route_treatment  java.lang.ArrayIndexOutOfBoundsException
-* Es mapping 更新跑一下
+* 修改成每天增量
+  * 检查Es版的数据和之前的数据能否对应上
+    * 人员轨迹
+    * 人员通话
+    * 案时间
+    * 近期查处人员
+  * Es mapping 更新跑一下
+    * 重新导入Es
 * yarn内容一直跑不满
-* x 整理一下代码 删除无用的代码
-* x 合并_dev和drug_monitor
-* x 重跑NIS和NCO的增量同步数据
-  * x nis sd
-  * x nis xd
-  * x nco seize
-  * x nco treatment
-* x 落后了一天
-* 查看hdfs中每个表的大小
-  * 看看能不能优化一下,减少磁盘容量
+  * x 动态executor
+  * 不要申请了executor但是不怎么运行程序
+* HDFS中存在不必要文件
+  * hive相关配置设置在 spark-hive-site-override
+    * hive.exec.dynamic.partition.mode
+    * hive.exec.max.dynamic.partitions
+    * hive.exec.max.dynamic.partitions.pernode
+* 内网部署 npm gradle 源
+* x Es好像变慢了
+  * x 沃裕说正常 要看看以后上生产后怎么优化
+* PGIS
+  * 边界图: 先自己生成一个矢量图,然后调用[dynamiclayer](https://developers.arcgis.com/javascript/latest/sample-code/layers-custom-dynamiclayer/index.html)的服务
+    * 放大到一点级别后显示派出所名称
+  * 打点是分批打点,多次遍历
+  * 图形的调研:
+    * 色块图: [ClassBreaksRenderer](https://developers.arcgis.com/javascript/latest/api-reference/esri-renderers-ClassBreaksRenderer.html)
+    * 密点图: [DotDensityRenderer](https://developers.arcgis.com/javascript/latest/api-reference/esri-renderers-DotDensityRenderer.html)
+* Ambari怎么导出/导入配置信息
+* 毒情要不要显示当前没有发布的值
+* 毒情监测毒情得分重构
+* `!= null` -> `Object.isnull(obj)`
+* 强哥临时任务

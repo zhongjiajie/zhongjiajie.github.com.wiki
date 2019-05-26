@@ -14,7 +14,7 @@
 
 ## os.walk
 
-遍历指定的文件夹,`os.walk`的运行逻辑是`os.listdir`指定文件夹,然后返回该文件夹*文件夹路径, 文件夹下的所有文件夹, 文件夹下的所有文件*,如果下存在非空子文件夹,则会继续遍历子文件夹,直到返回的子文件夹为空就停止.
+遍历指定的文件夹,`os.walk`的运行逻辑是`os.listdir`指定文件夹,然后返回该文件夹*文件夹路径, 文件夹下的所有文件夹,文件夹下的所有文件*,如果下存在非空子文件夹,则会继续遍历子文件夹,直到返回的子文件夹为空就停止.
 
 ```py
 for root, dirs, files in os.walk(PATH):
@@ -63,6 +63,10 @@ for root, dirs, files in os.walk(PATH):
 
 获取路径的文件夹名称`os.path.basename(os.getcwd())`获得当前文件路径的文件夹名称.如果是文件路径,则会返回文件名,所以最好使用的时候加判断当前路径是文件夹还是文件
 
+### os.path.join
+
+将参数通过[os.sep](#ossep)链接起来,合成路径
+
 ## os.chdir
 
 切换当前工作路径,如果有时候你只需要临时切换路径然后回来的,可以使用上下文管理器切换去目标路径然后回来
@@ -89,4 +93,28 @@ with cd('/tmp'):
 
 ## os.unlink
 
-删除文件,如果文件是一个目录则返回一个错误
+删除文件,如果文件是一个目录则返回一个错误,如果是文件夹应该使用[shutil]([[Python-shutil#rmtree]])
+
+## FAQ
+
+### 获取父目录名
+
+[这里][2]
+
+```py
+# python2
+# 目录结构的父目录
+import os
+print os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+# 运行环境的父目录
+print(os.path.dirname(os.getcwd()))
+
+# python3
+# 上面的方法适用 外加
+print(pathlib.Path().absolute().parent)
+print(pathlib.Path(__file__).parent.parent)
+```
+
+---
+
+[2]: https://stackoverflow.com/a/30218825/7152658

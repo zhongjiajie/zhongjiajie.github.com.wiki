@@ -1,18 +1,15 @@
 # Linux系统相关
 
-## 书籍
-
-* [[The-Linux-Command-Line]]
-* [Linux工具快速教程](http://linuxtools-rst.readthedocs.io/zh_CN/latest/index.html)
-* [shell编程范例](https://www.gitbook.com/book/tinylab/shellbook/details)
-
 ## 时间和时区
 
 操作系统通过如下内容确定时间：时间数值、时间标准、时区和夏令时调节(中国已经废止).
 
-* 时钟分类: Linux 时钟分为**系统时钟**(System Clock)和**硬件时钟**(Real Time Clock,简称 RTC)
-* 硬件时钟: 由主板电池供电的时钟,可以在BIOS进行设置,仅能保存年月日时分秒这些
-* 时间标准: 时间有两个标准,**localtime**以及**UTC**.UTC 是与时区无关的全球时间标准,localtime 标准则依赖于当前时区
+* 时钟分类: Linux时钟分为**系统时钟**(System Clock)和**硬件时钟**(Real Time Clock,简称 RTC)
+  * 硬件时钟: 由主板电池供电的时钟,可以在BIOS进行设置,仅能保存年月日时分秒这些
+* 时间标准: 时间有两个标准,**localtime**以及**UTC**.UTC是与时区无关的全球时间标准,localtime标准则依赖于当前时区
+
+### 如何设置时间
+
 * 硬件时间: `timedatectl set-local-rtc 1`将硬件时间设成localtime,`timedatectl set-local-rtc 0`将硬件时间设成UTC
 * 设置系统时间: `timedatectl set-time "2012-10-30 18:17:16"`
 
@@ -55,11 +52,6 @@
 * 通过命令链接在后台运行的进程[1]: `jobs`看看有什么进程，`fg %进程号`接入进程，**ps：要在同一个terminal里面**
 
 ---
-
-## Ref
-
-* [How to suspend and bring a background process to foreground][1]
-* [局域网no route to host 解决][4]
 
 [1]: https://unix.stackexchange.com/a/45029
 [3]: http://www.zhangmin.tech/add-new-disk-by-lvm.html

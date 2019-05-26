@@ -1,5 +1,7 @@
 # Python-tempfile
 
+* [tempfile][1]
+
 ## NamedTemporaryFile
 
 最常用的方法,生成一个有名称的临时文件
@@ -27,6 +29,8 @@ with tempfile.TemporaryFile() as fp:
 ```
 
 * 不删除临时文件的方法
+
+`tempfile.NamedTemporaryFile`默认在使用完了后会将临时文件删除,可以通过调整参数实现不删除文件
 
 ```py
 f = tempfile.NamedTemporaryFile(delete=False)
@@ -74,8 +78,6 @@ def TemporaryDirectory(suffix='', prefix=None, dir=None):
 
 获取系统的临时目录路径`tempfile.gettempdir()`
 
-## ref
-
-* [tempfile][1]
+---
 
 [1]: https://docs.python.org/3/library/tempfile.html

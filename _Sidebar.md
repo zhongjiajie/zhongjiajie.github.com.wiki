@@ -18,6 +18,7 @@
   - Spark
     - [[spark-on-yarn]]
     - [[spark-sql]]
+  - [[Ambari]]
   - [[Apache指南]]
   - [[Parquet]]
   - [[Yarn]]
@@ -30,8 +31,6 @@
     - [[Es-基础文档学习]]
     - [[Es-性能相关]]
   - [[Datax]]
-- Book
-  - [[SQL必知必会]]
 - CS-else
   - 数据结构和算法
     - [[数据结构与算法]]
@@ -46,6 +45,8 @@
   - [[Docker]]
   - [[Docker从入门到实践]]
 - DBS
+  - book
+    - [[SQL必知必会]]
   - [[MongoDB]]
   - [[MySQL]]
   - [[Oracle]]
@@ -53,35 +54,43 @@
   - [[SQL]]
   - [[数据仓库]]
 - Git
-  - Github
-    - [[Github-help]]
-    - [[Github-page]]
   - [[Git-cli]]
-  - [[Git]]
-  - [[Git教程-廖雪峰]]
+  - [[Github-help]]
+  - [[Github-page]]
 - IDE
   - [[DataGrip]]
   - [[IntelliJ-IDEA]]
+  - [[Jetbrains-git图形化]]
   - [[PyCharm]]
   - [[vscode]]
 - Java
-  - [[Java基础]]
-  - [[Java基础学习笔记]]
+  - [[Gradle]]
+  - [[JAVA基础]]
+  - [[JAVA基础学习笔记]]
+  - [[JAVA学习资源]]
+  - [[JVM]]
+  - [[Java-日志]]
+  - [[Lombok]]
+  - [[Maven]]
+  - [[MyBatis]]
+  - [[Spring-boot]]
 - Linux
+  - book
+    - [[Linux工具快速教程]]
+    - [[The-Linux-Command-Line]]
+    - [[shell编程范例]]
   - [[Linux系统相关]]
-  - [[The-Linux-Command-Line]]
   - [[shell命令-按关键字]]
   - [[shell命令-按功能]]
   - [[ubuntu常用软件安装和配置]]
   - [[vim相关操作]]
 - Python
-  - Python-Book
-    - [[The-Little-Boo- of-Python-Anti-Patterns]]
   - Python-数据结构
     - [[Python-dict]]
     - [[Python-list]]
     - [[Python-set]]
     - [[Python-str]]
+    - [[Python-tuple]]
   - Python-标准库
     - [[Python-collections]]
     - [[Python-flake8]]
@@ -93,23 +102,29 @@
     - [[Python-operator]]
     - [[Python-os]]
     - [[Python-random]]
+    - [[Python-re]]
     - [[Python-shutil]]
     - [[Python-tempfile]]
     - [[Python-unittest]]
+    - [[Python-warning]]
   - Python-第三方库
     - [[Python-doctest]]
     - [[Python-pylint]]
     - [[Python-requests]]
     - [[Python-zope.deprecation]]
+  - book
+    - [[python-books]]
   - [[Python-FAQ]]
-  - [[Python-class]]
+  - [[Python-import]]
   - [[Python-pip]]
   - [[Python-range-and-xrange]]
-  - [[Python-功能实现]]
+  - [[Python-内置函数]]
   - [[Python-异常]]
   - [[Python-时间相关]]
+  - [[Python-类]]
   - [[Python-装饰器]]
   - [[Python-迭代器和生成器]]
   - [[Python-魔术方法]]
 - Web
+  - [[HTTP请求]]
   - [[Restful_api]]

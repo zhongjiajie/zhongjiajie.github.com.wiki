@@ -2,6 +2,8 @@
 
 ## functools.wraps
 
+[What does functools.wraps do][1]
+
 python内置的装饰器,主要用于修饰装饰器,将原函数的元信息拷贝到装饰器里面的函数中,保证装饰器功能不会影响原函数的功能,例如有些依赖函数签名的代码执行就会出错
 
 ```py
@@ -41,8 +43,6 @@ f(2)
 # 6
 ```
 
-## ref
-
-* [What does functools.wraps do][1]
+---
 
 [1]: https://stackoverflow.com/a/309000

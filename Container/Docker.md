@@ -81,7 +81,8 @@ Copy files/folders between a container and the local filesystem.
 
 ### 基本命令
 
-* [[/img/docker-basic-command.png|docker-basic-command]]
+[[/img/docker-basic-command.png|docker-basic-command]]
+
 * 进入 docker 容器 `docker exec -it container_name bash`
 * docker 删除虚悬镜像 `docker rmi $(docker images -f dangling=true)`
 * 删除所有停止/退出镜像 `docker rm $(docker ps -aq -f status=exited)` `-f` 是过滤参数

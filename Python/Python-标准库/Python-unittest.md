@@ -1,5 +1,8 @@
 # Python 单元测试
 
+* [unittest官方文档][2]
+* [Python必会的单元测试框架——unittest][5]
+
 从[提高你的Python能力：理解单元测试][1]中可以了解到，测试不仅能看代码是不是有错 还可以看代码之前是否有考虑不全的地方，反馈使得代码更加好，所以完成程序之后增加测试用例是需要且必要的。
 
 unittest中最核心的四个概念是：`test case`, `test suite`, `test runner`, `test fixture`
@@ -230,14 +233,7 @@ class MyTestCase(unittest.TestCase):
         self.assertRaises(SomeCoolException, mymod.myfunc)
 ```
 
-## Ref
-
-* [提高你的Python能力：理解单元测试][1]
-* [unittest官方文档][2]
-* [how do i run all python unittests in a directory][3]
-* [unittest-test-discovery][4]
-* [Python必会的单元测试框架——unittest][5]
-* [测试日志内容][7]
+---
 
 [1]: http://blog.jobbole.com/55180/
 [2]: https://docs.python.org/2.7/library/unittest.html

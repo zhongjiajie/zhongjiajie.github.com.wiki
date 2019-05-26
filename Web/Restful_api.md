@@ -1,5 +1,9 @@
 # REST API
 
+## REST API-最佳实现
+
+### 10-best-practices-for-better-restful-api
+
 通过[10-best-practices-for-better-restful-api][1]可以得出10个实践
 
 * Use nouns but no verbs
@@ -56,8 +60,6 @@
 
   Some proxies support only POST and GET methods. To support a RESTful API with these limitations, the API needs a way to override the HTTP method.Use the custom HTTP Header X-HTTP-Method-Override to overrider the POST Method.
 
-## Ref
-
-* [10-best-practices-for-better-restful-api][1]
+---
 
 [1]: https://blog.mwaysolutions.com/2014/06/05/10-best-practices-for-better-restful-api/

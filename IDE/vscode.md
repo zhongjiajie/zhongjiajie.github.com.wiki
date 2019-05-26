@@ -8,26 +8,54 @@
 
 * [How to execute Python code from within Visual Studio Code][2]
 * [vscode显示中文乱码][3]
+* 自动文件编码: `files.autoGuessEncoding=true`
 
-## 使用技巧
+## shortcut
 
-### 快捷键
-
-* 查看全部快捷键 `ctrl + shift + p` 输入 `shortcuts`
+* 查看全部快捷键`ctrl + shift + p`输入`shortcuts`
 * 常用
   * 分割垂直分割窗口： `ctrl + \`
   * 分割窗口切换水平\垂直分割： `altr+shift+1` 或者鼠标 `view`->`toggle editor`
   * 比较文件
     * `ctrl + shift + p` 输入 `file compare active file with (.../clipboard/saved)`
-
 * python相关
-  * 排列Python的import命令： `ctrl + shiht + p` 输入 `psim`
+  * 排列Python的import命令投入额： `ctrl + shiht + p` 输入 `psim`
 
-## Ref
+## extensions
 
-* [Setting up Visual Studio Code][1]
-* [How to execute Python code from within Visual Studio Code][2]
+常用插件推荐
+
+* [beautify][5]
+* [c/c++][6]
+* [docker][9]
+* [gitlens][7]
+* [json tools][14]
+* [markdown all in one][12]
+* [markdownlint][15]
+* [One Dark Pro][10]
+* [partial diff][16]
+* [python][4]
+* [trailing spaces][17]
+* [vscode-icons][8]
+* [xml tools][13]
+* [yaml][11]
+
+---
 
 [1]: https://code.visualstudio.com/docs/setup/setup-overview
 [2]: https://stackoverflow.com/a/34975137/7152658
 [3]: https://www.zhihu.com/question/34415763
+[4]: https://marketplace.visualstudio.com/items?itemName=ms-python.python
+[5]: https://marketplace.visualstudio.com/items?itemName=HookyQR.beautify
+[6]: https://marketplace.visualstudio.com/items?itemName=ms-vscode.cpptools
+[7]: https://marketplace.visualstudio.com/items?itemName=eamodio.gitlens
+[8]: https://marketplace.visualstudio.com/items?itemName=vscode-icons-team.vscode-icons
+[9]: https://marketplace.visualstudio.com/items?itemName=PeterJausovec.vscode-docker
+[10]: https://marketplace.visualstudio.com/items?itemName=zhuangtongfa.Material-theme
+[11]: https://marketplace.visualstudio.com/items?itemName=redhat.vscode-yaml
+[12]: https://marketplace.visualstudio.com/items?itemName=yzhang.markdown-all-in-one
+[13]: https://marketplace.visualstudio.com/items?itemName=DotJoshJohnson.xml
+[14]: https://marketplace.visualstudio.com/items?itemName=eriklynd.json-tools
+[15]: https://marketplace.visualstudio.com/items?itemName=DavidAnson.vscode-markdownlint
+[16]: https://marketplace.visualstudio.com/items?itemName=ryu1kn.partial-diff
+[17]: https://marketplace.visualstudio.com/items?itemName=shardulm94.trailing-spaces

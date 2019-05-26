@@ -4,7 +4,7 @@
 
 ## 调优
 
-### 143错误
+### 143内存错误
 
 * 增加`spark.yarn.executor.memoryOverhead`的值,设置executor的最大内存数,当内存使用量超过这个量时,yarn就会主动kill掉这个container
 

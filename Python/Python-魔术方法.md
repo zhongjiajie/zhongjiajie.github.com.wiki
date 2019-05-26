@@ -110,12 +110,7 @@
 * `__gt__`: >
 * `__ge__`: >=
 
-### 还有很多等等
-
-## ref
-
-* [Difference between __str__ and __repr__][1]
-* [data model][2]
+---
 
 [1]: https://stackoverflow.com/a/2626364/7152658
 [2]: https://docs.python.org/3/reference/datamodel.html

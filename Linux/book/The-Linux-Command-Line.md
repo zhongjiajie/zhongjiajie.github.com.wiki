@@ -103,7 +103,7 @@ Linux 只是操作系统的内核名字，没别的含义。当然内核非常�
   | -S | | 命令输出结果按照文件大小来排序 |
   | -t | | 按照修改时间来排序 |
 
-    * 长模式下的各个参数的意义
+  * 长模式下的各个参数的意义
 
     `o-rw-r--r-- 1 root root  358374 2007-04-03 11:05 ubuntu Sax.ogg`
 
@@ -119,6 +119,7 @@ Linux 只是操作系统的内核名字，没别的含义。当然内核非常�
 
 * 确定文件类型
   * `file`命令会打印出文件内容的简单描述
+
   ```sh
   [me@linuxbox ~]$ file picture.jpg
   picture.jpg: JPEG image data, JFIF standard 1.01
@@ -223,5 +224,6 @@ Linux 只是操作系统的内核名字，没别的含义。当然内核非常�
     | [:lower:] | 匹配任意一个小写字母 |
     | [:upper:] | 匹配任意一个大写字母 |
 
-## Ref
+---
+
 [1]: https://www.gitbook.com/book/billie66/tlcl-cn/details

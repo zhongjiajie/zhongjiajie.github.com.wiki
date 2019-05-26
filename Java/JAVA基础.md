@@ -1,24 +1,10 @@
 # Java基础
 
-## 博客
-
-* 部分通过feed追踪
-* [智慧演绎,无处不在](https://blog.csdn.net/zhangerqing)
-
-## JDK JRE 和 JVM 三者关系
-
-* JDK: Java Development ToolKit
-* JRE: Java Runtime Environment
-* JVM: Java Virtual Machine
-
-[[/img/java-jar-jvm-relationship.png|java-jar-jvm-relationship]]
-[[java-jar-jvm-relationship2.png|java-jar-jvm-relationship2]]
-
 ## 基础
 
 * 查看变量的类型`variable.getClass().getName()`
 * `Hashmap.get("key")`对应的值是`Integer`类型但是对他进行**相加**操作的时候显示`operator + cannot be applied to int java.lang.Object`,要通过`(Integer)Hashmap.get("key")`将Object类型转化为Integer类型
-* `i++和++i的区别`
+* i++和++i的区别
   * `int i=1, a=0`;
   * i++ 先运算在赋值,例如 a=i++,先运算a=i,后运算i=i+1,所以结果是a==1
   * ++i 先赋值在运算,例如 a=++i,先运算i=i+1,后运算a=i,所以结果是a==2
@@ -452,281 +438,6 @@ public void test(String name) {
 * PreparedStatement: 准备执行sql的对象
 * ResultSet: 储存`Connection.PreparedStatement.executeQuery`运行的结果
 
-## 日志
-
-主要使用的日志框架有`Log4j`,`LogBack￼`,`Log4j2`等,但是根据<阿里巴巴Java开发手册>有一条强制的规范,就是*不应该直接使用日志系统(Log4j LogBack)的API,而应该使用日志框架SLF4J中的API,使用门面模式的日志框架,有利于日志的统一处理*
-
-日志门面，是门面模式的一个典型的应用.门面模式（Facade Pattern），也称之为外观模式，其核心为：外部与一个子系统的通信必须通过一个统一的外观对象进行，使得子系统更易于使用.有一句计算机的说法是*计算机科学领域的任何问题都可以通过增加一个间接的中间层来解决。而门面模式就是对于这句话的典型实践*.几种日志框架都有自己单独的API，要使用对应的框架就要使用其对应的API，这就大大的增加应用程序代码对于日志框架的耦合性.日志门面的一个比较重要的好处——解耦.
-
-### SLF4J￼
-
-Java简易日志门面（Simple Logging Facade for Java，缩写SLF4J），是一套包装Logging 框架的界面程式，以外观模式实现。可以在软件部署的时候决定要使用的 Logging 框架，目前主要支援的有Java Logging API、Log4j及logback等框架。SLF4J其实只是一个门面服务而已，他并不是真正的日志框架，真正的日志的输出相关的实现还是要依赖Log4j、logback等日志框架的。
-
-SLF4J与log4j的对比:
-
-* Log4j 提供 TRACE, DEBUG, INFO, WARN, ERROR 及 FATAL 六种纪录等级，但是 SLF4J 认为 ERROR 与 FATAL 并没有实质上的差别，所以拿掉了 FATAL 等级，只剩下其他五种。
-* 大部分人在程序里面会去写logger.error(exception),其实这个时候Log4j会去把这个exception tostring。真正的写法应该是logger(message.exception);而SLF4J就不会使得程序员犯这个错误。
-* Log4j间接的在鼓励程序员使用string相加的写法（这种写法是有性能问题的），而SLF4J就不会有这个问题 ,你可以使用logger.error(“{} is+serviceid”,serviceid);
-* 使用SLF4J可以方便的使用其提供的各种集体的实现的jar。（类似commons-logger）.从commons–logger和Log4j merge非常方便，SLF4J也提供了一个swing的tools来帮助大家完成这个merge。
-
-## Maven
-
-todo
-
-## Gradle
-
-### 依赖版本添加变量
-
-注意`ext`要定义在`dependencies`里面,compile中使用到变量的地方要加双引号
-
-```gradle
-dependencies {
-    ext {
-        // have to use double quotes in variable field
-        // junit
-        junitVersion = '4.12'
-        // hive udf
-        hiveExecVersion = '2.3.4'
-        calciteCoreVersion = '1.10.0'
-        pentahoVersion = '5.1.5-jhyde'
-    }
-    // junit
-    testCompile group: 'junit', name: 'junit', version: "$junitVersion"
-    // hive udf
-    compile group: 'org.apache.hive', name: 'hive-exec', version: "$hiveExecVersion"
-    compile group: 'org.pentaho', name: 'pentaho-aggdesigner', version: "$pentahoVersion"
-    compile group: 'org.apache.calcite', name: 'calcite-core', version: "$calciteCoreVersion"
-}
-```
-
-### 将依赖下载到本地
-
-通过在`build.gradle`中增加一个tasks完成这个操作
-
-```gradle
-
-```
-
-### 设置编译的编码
-
-```gradle
-tasks.withType(JavaCompile) {
-    options.encoding  = 'UTF-8'
-}
-```
-
-## 相关提示
-
-* java idea经常提示`local variable "xxxx" is redundant`原因是生成了不必要的变量,可能是声明了返回结果的类型[Local variable is redundant java][6]
-
-## Spring Boot
-
-Spring 是一个开源框架,是为了解决企业应用程序开发复杂性而创建的.框架的主要优势之一就是其**分层架构**,分层架构允许您选择使用哪一个组件,同时为 J2EE 应用程序开发提供集成的框架.Spring 一个轻量级的控制反转(IOC）和面向切面（AOP)的容器框架
-
-Spring 是教科书级别的经典的东西.但是略显臃肿,顺应MicroServices的潮流,SpringBoot 应运而生.用来构建基于Spring框架的标准化的独立部署应用程序.Spring Boot的目的是提供一组工具,以便快速构建容易配置的 Spring 应用程序.Spring Boot的主要优点：
-
-* 为所有Spring开发者更快的入门
-* 开箱即用,提供各种默认配置来简化项目配置
-* 内嵌式容器简化Web项目
-* 没有冗余代码生成和XML配置的要求
-
-> Spring Boot 使您能轻松地创建独立的、生产级的、基于 Spring 且能直接运行的应用程序.我们对 Spring 平台和第三方库有自己的看法,所以您从一开始只会遇到极少的麻烦.
-
-几个主要的注解
-
-* `@SpringBootApplication`: Sprnig Boot项目的核心注解,主要目的是开启自动配置.其实是结合了三个注解 `@Configuration`, `@EnableAutoConfiguration` 和 `@ComponentScan`
-  * `@Configuration`: 相当于传统的xml配置文件,如果有些第三方库需要用到xml文件,建议仍然通过@Configuration类作为项目的配置主类,可以使用@ImportResource注解加载xml配置文件.
-  * `@EnableAutoConfiguration`: Spring Boot自动配置(auto-configuration).尝试根据你添加的jar依赖自动配置你的Spring应用.例如,如果你的classpath下存在HSQLDB,并且你没有手动配置任何数据库连接beans,那么我们将自动配置一个内存型(in-memory)数据库.你可以将@EnableAutoConfiguration或者@SpringBootApplication注解添加到一个@Configuration类上来选择自动配置.如果发现应用了你不想要的特定自动配置类,你可以使@EnableAutoConfiguration注解的排除属性来禁用它们
-  * `@ComponentScan`: 表示将该类自动发现(扫描)并注册为Bean,可以自动收集所有的Spring组件,包括@Configuration类.我们经常使用@ComponentScan注解搜索beans,并结合@Autowired注解导入.
-* `@RestController`： 等价于`@Controller`+`@ResponseBody`的结合,使用这个注解的类里面的方法都以json格式输出.
-  * `@Controller`： 用于定义控制器类,在spring项目中由控制器负责将用户发来的URL请求转发到对应的服务接口(service层)
-  * `@ResponseBody`： 用该注解修饰的函数,会将结果直接填充到HTTP的响应体中,一般用于构建RESTful的api
-* `@RequestMapping`： 配置url映射提供路由信息,负责URL到Controller中的具体函数的映射
-* `@Import`: 用来导入其他配置类
-* `@ImportResource`: 用来加载xml配置文件
-* `@Bean`: 用@Bean标注方法等价于xml配置的bean
-* `@Autowired`: 自动导入依赖的bean.主要是自动实例化spring boot的对象,写成`public Class object;`完成类似`public Class object = new Class()`的功能
-* `@Service`: 一般用于修饰service层的组件
-* `@Repository`: 使用@Repository注解可以确保DAO或者repositories提供异常转译,这个注解修饰的DAO或者repositories类会被`ComponetScan`
-* `@Value`: 注入spring boot `application.properties`配置文件的属性值,实例代码：`@Value(value = “#{message}”); private String message`
-* `@Mapper`:
-* `@Param`: 传值给后面需要的参数实现的功能,例如mybatis中需要传值的sql语句
-* `@Transactional`: 事务注释
-* `@RequestParam`: 用于controller接收前端传进来的参数,进行查询条件或者翻页信息的传递.包含key=value这样的写法在请求url中
-* `@RequestBody`: 用于controller接收前端传进来的参数,进行查询条件或者翻页信息的传递.需要把所有请求参数作为json解析,因此,不能包含key=value这样的写法在请求url中,所有的请求参数都是一个json.一般post方法用`@RequestBody`
-* `@PathVariable`: 获取前端传进来的url的路径信息`@RequestMapping("/app/detail/{appId}");@PathVariable("appId")`
-* `@RequestMethod`: 请求的方法 `GET POST PUT`
-* `@ModelAttribute`: 将前端传进来的参数封装成一个java的对象
-* `@Bean`: 把方法放到spring boot容器中进行管理.是一个方法级别的注解.注解上支持设置init-method,destroy-method,autowiring和name [Spring Bean基本概念][5]
-
-  ```java
-  static Map<Long, User> users = Collections.synchronizedMap(new HashMap<Long, User>());
-
-  @RequestMapping(value="/", method=RequestMethod.POST)
-  // 将前端传进来的值封装成一个java的对象user,然后就可以调用对象的方法和属性
-  public String postUser(@ModelAttribute User user) {
-      users.put(user.getId(), user);
-      return "success";
-  }
-  ```
-
-* `@PathVariable`: 获取在Rest中传入的变量
-
-  ```java
-  @RequestMapping("/users/{username}")
-  // 此时 @PathVariable String username 可以获得从 @RequestMapping("/users/{username}") 传进来的 `username`的值
-  public String userProfile(@PathVariable String username){
-      return "user" + username;
-  }
-  ```
-
-当配置好了`application.properties`文件的内容之后spring boot会自动加载其中的配置信息,如使用Mybaits配置了数据源`sqlSessionFactory`会自动注入到`Mapper`中,所要做的就是在启动类中添加对mapper包扫描`@MapperScan`就可以了.[spring boot(六)-如何优雅的使用mybatis][4]
-
-* spring bean 对象的get/set方法
-
-```java
-import lombok.Data;
-// 通过 Data 注释可以实现对私有成员的自动 set/get 方法
-@Data
-public class Result {
-
-    private Integer returnCode;
-
-    private String returnMsg;
-
-    private Object data;
-}
-```
-
-## MyBatis
-
-* [浅入浅出-SpringBoot-集成-Mybatis][3]
-
-`Mybatis`说白了就是操作数据库的工具,对象关系映射.MyBatis是支持定制化SQL、存储过程以及高级映射的优秀的持久层框架.MyBatis避免了几乎所有的JDBC代码和手动设置参数以及获取结果集.MyBatis可以对配置和原生Map使用简单的XML或注解,将接口和Java的POJOs(Plain Old Java Objects,普通的Java对象)映射成数据库中的记录.
-`Mybatis-Spring`: Mybatis针对Spring的适配版本, 可以用依赖注入的方式调用SqlSession
-
-[[springboot-mybatis-architecture.png|springboot-mybatis-architecture]]
-
-一般是`controller`接受前端传进来的url及参数,调用`service`层的核心代码,`service`层调用`dao`层的接口,并通过`mybatis`访问数据库
-
-* controller: 对应的实例是model层
-* dao: 对应的实例是po层,dao层编写`interface`后会由spring boot内部帮忙实现
-* mybatis: 自动实现的是dao文件夹下的`interface`与数据库的交互
-
-### MyBatis必知必会
-
-* 通过Mapper访问数据库
-  * 这里有两层意思:
-    * 具体的sql都写在mapper中
-    * 上层需要获得mapper去访问数据库
-* sql写在哪儿
-  * 可以写在定义mapper的interface中
-  * 可以写在**Mapper.xml**中: 个人感觉写在xml文件中,能更加方便的使用mybatis的动态sql特性
-* SqlSession
-  * 我们需要SqlSession去打开一个会话.之后,你可以使用它来执行映射语句,提交或回滚连接,最后,当不再需要它的时候, 你可以关闭session.使用MyBatis-Spring之后,你的bean可以通过一个线程安全的 SqlSession 来注入,基于 Spring 的事务配置 来自动提交,回滚,关闭 session. 不再需要手动关闭SqlSession.
-* mybatis配置的xml问题
-  * `SelectKey`在Mybatis中是为了解决Insert数据时不支持主键自动生成的问题,他可以很随意的设置生成主键的方式
-
-    | 属性 | 描述 |
-    | ------ | ------ |
-    | `keyProperty` | selectKey 语句结果应该被设置的目标属性 |
-    | `resultType` | 结果的类型.MyBatis 通常可以算出来,但是写上也没有问题.MyBatis 允许任何简单类型用作主键的类型,包括字符串 |
-    | `order` | 这可以被设置为 BEFORE 或 AFTER.如果设置为 BEFORE,那么它会首先选择主键,设置 keyProperty 然后执行插入语句.如果设置为 AFTER,那么先执行插入语句,然后是 selectKey 元素-这和如 Oracle 数据库相似,可以在插入语句中嵌入序列调用 |
-    | `statementType` | 和前面的相 同,MyBatis 支持 STATEMENT ,PREPARED 和CALLABLE 语句的映射类型,分别代表 PreparedStatement 和CallableStatement 类型 |
-
-    ```xml
-    <insert id="insert">
-      insert into people (
-      name,
-      age,
-      sex
-      )
-      values (
-      #{name,jdbcType=VARCHAR},
-      #{age,jdbcType=VARCHAR},
-      #{sex,jdbcType=VARCHAR}
-      )
-      <selectKey resultType="Long" order="AFTER" keyProperty="id">
-          SELECT LAST_INSERT_ID() AS id
-      </selectKey>
-    </insert>
-    ```
-
-* mybatis可以提供批量的功能,以插入功能为例,指定集合是`List`,item是`item`,调用的时候`item.column`就算定义完了,interface
-
-  ```xml
-  <insert id="insert">
-      insert into table (column)
-      values
-      <foreach collection ="list" item="item" index= "index" separator =",">
-      (#{item.column,jdbcType=INTEGER})
-      </foreach>
-  </insert>
-  ```
-
-### 实现翻页功能
-
-com.github.pagehelper.PageInterceptor[PageHelper-使用方法][18]
-
-### Mybatis SQL xml处理大于号小于号(判断处理)
-
-Mybatis需要通过xml格式处理sql语句时,经常会用到<, <=, >, >=等符号,但是会引起xml格式的错误,这样会导致后台将xml字符串转换为xml文档时报错,从而导致程序错误.我们需要将原符号改成xml中可是被且不会报错的替换符号.
-
-| 原符号 | 替换符号 |
-| ------ | ------ |
-| < | &lt; |
-| <= | &lt;= |
-| > | &gt; |
-| >= | &gt;= |
-| & | &amp; |
-| ' | &apos; |
-| " | &quot; |
-
-* Mybatis做等值判断时一直报错,因为一开始写的是`fwbdh = 'BAK'`,应该是`fwbdh == 'BAK'`,同时Mybatis的if when 对test表达式对参数进行判断时,可以调用`java.lang.String`中定义的方法
-
-```xml
-<if test="fwbdh != null and fwbdh == 'BAK'">
-    fwbdh=#{fwbdh}
-<if>
-```
-
-## lombok
-
-可以化简java对象的代码(POJO)
-
-```java
-package com.test.lombok;
-
-import lombok.AccessLevel;
-import lombok.Getter;
-import lombok.Setter;
-import lombok.ToString;
-import java.util.Date;
-
-public class GetterSetterExample {
-    // 会自动生成 getter 和 setter 方法
-    // public int getAge() {
-    //     return this.age;
-    // }
-    // public void setAge(int age) {
-    //     this.age = age;
-    // }
-    @Getter
-    @Setter
-    private int age = 10;
-
-    // 可以添加参数，指定权限为私有
-    @Setter(AccessLevel.PROTECTED) private String name;
-}
-
-// 会将对象的属性以 variable=value 的方式输出
-@ToString
-// 一个集合体 其中包含了Getter Setter RequiredArgsConstructor ToString EqualsAndHashCode
-@Data
-// 声明对象为非空对象 如果非空对象为空会 throw NPE
-@NonNull
-```
-
 ## 其他基础
 
 * java中的`@Override`是什么意思
@@ -736,63 +447,6 @@ public class GetterSetterExample {
   * 比如你如果没写@Override而你下面的方法名又写错了,这时你的编译器是可以通过的(它以为这个方法是你的子类中自己增加的方法)
 * `class_name.class`: 获取class_name的这个类的类名,返回值等同于`object.getClass()`,但是class_name对应的是类名,object对应的是实例名
 * 命令行编译java代码`javac class.java; java class`
-
-### POST方法数据的提交方式
-
-常见的是四种提交方式`application/x-www-form-urlencoded` `multipart/form-data` `application/json` `text/xml`
-
-* `application/x-www-form-urlencoded`: 浏览器的原生 \<form\> 表单,如果不设置 enctype 属性,那么最终就会以 application/x-www-form-urlencoded 方式提交数据；其次,提交的数据按照 key1=val1&key2=val2 的方式进行编码,key 和 val 都进行了 URL 转码
-
-  ```sh
-  POST http://www.example.com HTTP/1.1
-  Content-Type: application/x-www-form-urlencoded;charset=utf-8
-
-  title=test&sub%5B%5D=1&sub%5B%5D=2&sub%5B%5D=3
-  ```
-
-* `multipart/form-data`: 让 \<form\> 表单的 enctype 等于 multipart/form-data.生成了一个 boundary 用于分割不同的字段,为了避免与正文内容重复,boundary 很长很复杂.然后 Content-Type 里指明了数据是以 multipart/form-data 来编码,本次请求的 boundary 是什么内容.消息主体里按照字段个数又分为多个结构类似的部分,每部分都是以 --boundary 开始,紧接着是内容描述信息,然后是回车,最后是字段具体内容（文本或二进制）
-
-  ```sh
-  POST http://www.example.com HTTP/1.1
-  Content-Type:multipart/form-data; boundary=----WebKitFormBoundaryrGKCBY7qhFd3TrwA
-
-  ------WebKitFormBoundaryrGKCBY7qhFd3TrwA
-  Content-Disposition: form-data; name="text"
-
-  title
-  ------WebKitFormBoundaryrGKCBY7qhFd3TrwA
-  Content-Disposition: form-data; name="file"; filename="chrome.png"
-  Content-Type: image/png
-
-  PNG ... content of chrome.png ...
-  ------WebKitFormBoundaryrGKCBY7qhFd3TrwA--
-  ```
-
-* `application/json`:告诉服务端消息主体是序列化后的 JSON 字符串
-
-  ```sh
-  POST http://www.example.com HTTP/1.1
-  Content-Type: application/json;charset=utf-8
-
-  {"title":"test","sub":[1,2,3]}
-  ```
-
-* `text/xml`: XML-RPC（XML Remote Procedure Call）.它是一种使用 HTTP 作为传输协议,XML 作为编码方式的远程调用规范.但是XML结构还是过于臃肿,一般场景用 JSON 会更灵活方便
-
-  ```sh
-  POST http://www.example.com HTTP/1.1
-  Content-Type: text/xml
-
-  <?xml version="1.0"?>
-  <methodCall>
-      <methodName>examples.getStateName</methodName>
-      <params>
-          <param>
-              <value><i4>41</i4></value>
-          </param>
-      </params>
-  </methodCall>
-  ```
 
 ## FAQ
 
@@ -804,32 +458,11 @@ public class GetterSetterExample {
 
 ## Ref
 
-* [Could not determine current working directory][1]
-* [String、StringBuilder、StringBuffer 用法比较][2]
-* [浅入浅出-SpringBoot-集成-Mybatis][3]
-* [spring boot(六)-如何优雅的使用mybatis][4]
-* [Spring Bean基本概念][5]
-* [Local variable is redundant java][6]
-* [How can I initialise a static Map][7]
-* [What is a JavaBean exactly][8]
-* [How to check if object is null or not except == null][9]
-* [Intellij IDEA 出现“Usage of API documented as @since 1.6+”的解决办法][10]
-* [How do I get the file extension of a file in Java][11]
-* [IllegalArgumentException or NullPointerException for a null parameter][12]
-* [关于Try，Catch的正确用法][13]
 * [java类似python的range(int start, int end)方法][14]
-* [oracle javase Map.getOrDefault][15]
-* [org.apache.commons.lang.StringUtils.leftPad][16]
 * [How can I pad a String in Java][17]
-* [PageHelper-使用方法][18]
-* [IntelliJ: Working on multiple projects][19]
 
 [1]: http://blog.csdn.net/bettarwang/article/details/41930949
 [2]: https://blog.csdn.net/ithomer/article/details/7669843
-[3]: https://gavinlee1.github.io/2017/03/17/%E6%B5%85%E5%85%A5%E6%B5%85%E5%87%BA-SpringBoot-%E9%9B%86%E6%88%90-Mybatis/
-[4]: http://www.ityouknow.com/springboot/2016/11/06/springboot(%E5%85%AD)-%E5%A6%82%E4%BD%95%E4%BC%98%E9%9B%85%E7%9A%84%E4%BD%BF%E7%94%A8mybatis.html
-[5]: https://blog.csdn.net/qq_24145735/article/details/52549300
-[6]: https://stackoverflow.com/a/26436167/7152658
 [7]: https://stackoverflow.com/a/507658/7152658
 [8]: https://stackoverflow.com/a/3295517/7152658
 [9]: https://stackoverflow.com/a/25642884/7152658
@@ -841,5 +474,4 @@ public class GetterSetterExample {
 [15]: https://docs.oracle.com/javase/8/docs/api/java/util/Map.html#getOrDefault-java.lang.Object-V-
 [16]: https://commons.apache.org/proper/commons-lang/javadocs/api-2.6/org/apache/commons/lang/StringUtils.html#leftPad(java.lang.String,%20int)
 [17]: https://stackoverflow.com/questions/388461/how-can-i-pad-a-string-in-java
-[18]: https://github.com/pagehelper/Mybatis-PageHelper/blob/master/wikis/zh/HowToUse.md
 [19]: https://stackoverflow.com/a/14637761/7152658

@@ -1,6 +1,6 @@
 # operator
 
-todo https://docs.python.org/3.7/library/operator.html
+[operator — Standard operators as functions][1]
 
 ## example
 
@@ -30,3 +30,7 @@ print eval_binary_expr(*("1 * 3".split()))
 print eval_binary_expr(*("1 % 3".split()))
 print eval_binary_expr(*("1 ^ 3".split()))
 ```
+
+---
+
+[1]: https://docs.python.org/3.7/library/operator.html

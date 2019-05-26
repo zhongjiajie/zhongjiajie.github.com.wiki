@@ -43,10 +43,8 @@ choice(sequence)
 
 ## shuffle
 
-`shuffle(x, random=None)`Shuffle list x in place, and return None.**没有返回值**
+`shuffle(x, random=None)`Shuffle list x in place, and return None.**没有返回值**,同样没有返回值的是`list.sorted()`方法
 
-## ref
-
-* [random seed what does it do][1]
+---
 
 [1]: https://stackoverflow.com/a/22639752

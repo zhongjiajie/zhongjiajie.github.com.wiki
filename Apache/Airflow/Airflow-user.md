@@ -217,6 +217,7 @@ for connection in conf.get('connection'):
 这里记录几个Airflow里面常用但是比较难理解的operator
 
 * `BranchPythonOperator`: 通过不同的情况运行对应的下游task.通过`python_callable`参数的返回值确定下游要运行的task,返回值的名称就是要运行task的task_id
+* `BashOperator`: 运行bash命令,一般建议使用`set -e`开头,以防有bash命令失败但是状态还是成功,`SshOperator`的command同样的道理
 
 ## docker-airflow
 
@@ -260,6 +261,7 @@ for connection in conf.get('connection'):
 * [airflow-pr-Add official dockerfile][8]
 * [puckel/docker-airflow issue Example utilizing RDS or other external Postgres instance][9]
 * [puckel/docker-airflow issue non-postgres result_backed is overridden by hardcoded values in entrypoint.sh][10]
+* [We’re All Using Airflow Wrong and How to Fix It][29]
 
 ---
 
@@ -286,3 +288,4 @@ for connection in conf.get('connection'):
 [26]: https://blog.sicara.com/using-airflow-with-celery-workers-54cb5212d405
 [27]: https://apache-airflow.slack.com/archives/CCQ7EGB1P/p1557259740309300
 [28]: https://www.zillow.com/data-science/airflow-at-zillow/
+[29]: https://medium.com/bluecore-engineering/were-all-using-airflow-wrong-and-how-to-fix-it-a56f14cb0753

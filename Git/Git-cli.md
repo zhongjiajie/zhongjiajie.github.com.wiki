@@ -1,11 +1,12 @@
-# Git相关积累
+# Git-cli
+
+* git追踪的只是修改,不是文件,只有将修改add到stage之后的内容才会被管理
 
 ## Git相关图片
 
 * [[/img/git-cheat-sheet.png|git-cheat-sheet]]
 * [[/img/git-four-status-command.png|git-four-status-command]]
 * [[/img/git-work-with-open-source.png|git-work-with-open-source]]
-* [[/img/gitflow.png|gitflow]]
 * [[/img/gitflow.png|gitflow]]
 
 ## git-cli相关书籍资料
@@ -18,6 +19,7 @@
 
 ### 核心配置
 
+* 生成公钥私钥: `ssh-keygen -t rsa -C "youremail@example.com"`在.ssh文件夹中会生成id_rsa和id_rsa.pub两个文件,其中id_rsa.pub是公钥,可以提供给别人,id_rsa是私钥,要保持仅自己知道
 * 初始化配置:
   * 配置用户名: `git config --global user.name "xxx"`
   * 配置邮箱: `git config --global user.email "xxx@gmail.com"`
@@ -26,7 +28,7 @@
 * 显示中文文件名: `git config --global core.quotepath false`
 * 默认的编译器: `git config --global core.editor "vim"`
 * 保证window和*unix中的换行符一致: `git config --global core.safecrlf true`
-* 设置git push的默认方式,对git 2.X: `git config –global push.default simple`
+* 设置git push的默认方式,对git 2.X[Git warning: push.default is unset; its implicit value is changing][39]: `git config –global push.default simple`
 
 ### 提高效率
 
@@ -47,11 +49,22 @@
 
 ## clone
 
+将远程库中的代码clone到本地,支持**HTTPS**协议和**SSH**协议,建议使用ssh协议,除了传输更快之外,ssh协议还能保存用户账户密码信息,下次pull push可以不用输入
+
 * `git clone`: 不会直接在本地生成除了master之外的分支，如需要 clone后 `git branch -a` 再 `git checkout -b dev origin/dev`生成本地的dev分支
 * `git clone -b mybranch --single-branch git://sub.domain.com/repo.git`: [Clone only one branch][13]
 * `git clone --depth=1 <remote_repo_url>`: 只想获取最后一次commit的内容[Using git to get just the latest revision][23]
 * `git clone https://username:password@github.com/username/repository.git`: [git clone with username and password][14]通过直接在url中指定用户名和密码,这个有账户密码暴露的风险
 * 使用https/http方式且配置上用户名和密码的clone,遇到特殊符号会报错,因为这种方式是用url的方式链接的,需要对特殊符号进行url编码,编码之后便不会报错,详见[Escape @ character in git proxy password][28]
+
+## checkout
+
+切换分支;撤销修改
+
+* `git checkout <BRANCH>`: 切换到BRANCH分支
+* `git checkout -- <FIELNAME>`: 撤销FILENAM的修改,(`--`很重要,如果没有就会变成切换分支),这里撤销修改有两个情况
+  * FIELNAME已经添加到暂存区(stage)后,又作了修改,撤销修改就回到添加到暂存区(stage)后的状态
+  * FIELNAME一直没有被放到暂存区(stage),撤销修改就回到和版本库状态
 
 ## fetch pull
 
@@ -97,6 +110,8 @@
 
 ## merge
 
+用于合并分支,如果合并后出现冲突,会以`<<<<<<< ======= >>>>>>>`标记框出来
+
 * `git merge <BRANCH>`: 将BRANCH分支合并到当前分支
 * `git merge --ff-only <BRANCH>`: 将BRANCH分支仅以`fast-forward`的方式合并到当前分支
 * `git merge --allow-unrelated-histories <BRANCH>`: 允许将两个没有相关历史的分支进行合并
@@ -127,10 +142,12 @@
 * [Git 基础 - 查看提交历史][4]:
   * `git log`: 简单的查看日志命令
   * `git show sha-1`: 查看指定哈希值的日志
+  * `git log -n 3`: 查看近三条日志记录,可以是本地的,可以是远程的
   * `git log -p -2 <filename>`: 查看某个文件(可选)的近两次提交
   * `git log --stat`: 查看日志同时查看每个commit修改了什么内容和改变了多少行
+  * `git log --graph --oneline --abbrev-commit`: 查看git日志,每个commit一行,且显示图,`--abbrev-commit`显示简短commit哈希值
 * [个性化你的 Git Log 的输出格式][5] `git log --pretty=format:"%h %ci %cn %ce %s"` 参数分别是： 哈希 日期 名称 邮箱 概述
-* 查看短log: `git shortlog -nes` 参数为： 短log name + email + summary
+* `git shortlog -nes`: 查看短log参数为: 短log name + email + summary
 
 ## reflog
 
@@ -141,14 +158,16 @@ reflog是数据回复工具,在使用Git的过程中,有时会不小心丢失com
 
 ## push
 
-* `git push --set-upstream origin <your_branch_name>`或者简写成`git -u origin master`(推荐): 将本地新建的branch关联到remote
+将本地的分支更新的内容和远程分支关联起来,一般适用于需要多人合作的时候
+
+* `git push --set-upstream origin <your_branch_name>`或者简写成`git -u origin master`(推荐): 创建远程分支,将当前分支代码提交到远程分支,并将本地的branch关联到remote
 * `git push -f origin`: 强力提交代码,会覆盖掉远程代码,例如[git回滚到任意版本][10]`git reset -hard <commit_id>; git push -f origin`(仅作为例子,不推荐使用,更应该使用[revert](#revert))
 
 ## diff
 
 diff显示两个版本之间的差异
 
-[[git-diff|img/git/git-diff.jpg]]
+[[/img/Git/git-diff.jpg|git-diff]]
 
 * `git diff [filename]`: 比较工作目录(Working tree)和暂存区(staged index)文件的区别
 * `git diff --cached [filename]`: 比较暂存区(staged index)和上次提交(HEAD)快照的区别
@@ -162,6 +181,7 @@ diff显示两个版本之间的差异
   * [查看修改了什么文件][32]: `git diff --name-status <BRANCH_ONE>..<BRANCH_TWO>`,如果是当前分支和master`git diff --name-status master`
   * [查看具体修改的文件内容][31]: `git diff <BRANCH_ONE>..<BRANCH_TWO>`
 * `git diff --no-index filename_1 filename_2`: 通过git比较linux文件的差异,不用两个文件在git的仓库中
+* `git diff --check`: 检查git中是否存在结尾的空格,[How to not leave trailing whitespace (using your editor or Git)][38],或者使用git的pre-commit钩子
 
 ## stash
 
@@ -184,7 +204,7 @@ stash将在工作目录(Working tree)和暂存区(staged index)的文件暂存�
 
 ## tag
 
-Git 使用两种主要类型的标签:
+tag是将一个git的commit和标签关联,更容易记住的有意义的名字,能在检查和回退的时候更加便捷.Git使用两种主要类型的标签:
 
 * **轻量标签**(lightweight): 轻量标签很像一个不会改变的分支 - 它只是一个特定提交的引用
 * **附注标签**(annotated): 附注标签是存储在 Git 数据库中的一个完整对象。它们是可以被校验的；其中包含打标签者的名字、电子邮件地址、日期时间；还有一个标签信息；并且可以使用 GNU Privacy Guard （GPG）签名与验证。**通常建议**创建附注标签，这样你可以拥有以上所有信息；但是如果你只是想用一个临时的标签，或者因为某些原因不想要保存那些信息，轻量标签也是可用的
@@ -336,3 +356,5 @@ git cherry-pick --abort
 [35]: http://iissnan.com/progit/
 [36]: https://git-scm.com/book/zh/v2
 [37]: https://github.com/geeeeeeeeek/git-recipes/wiki
+[38]: https://makandracards.com/makandra/11541-how-to-not-leave-trailing-whitespace-using-your-editor-or-git
+[39]: https://stackoverflow.com/a/19723478/7152658

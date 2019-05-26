@@ -3,6 +3,7 @@
 ## timeline
 
 * 20180829: 将教程更新到 ubuntu 18.04
+* 20190513: 新增PDF浏览器
 
 ## 简介
 
@@ -391,6 +392,10 @@ fcitx-config-gtk3
 * 调整显示时间相关: top bar
 * 桌面不显示icon: desktop->show icon
 
+### pdf
+
+Okular,比较推荐的pdf浏览器,直接在应用商城下载
+
 ### WPS
 
 先在[WPS-社区][22]下载对应的安装包,到对应的下载目录安装`sudo dpkg -i wps-office_10.1.0.5672_a21_amd64.deb`,如果此时安装出错要用`sudo apt-get install -f`.安装成功打开回提示部分字体缺失,可以到`https://pan.baidu.com/s/1eS6xIzo`下载字体,解压字体并`sudo mv wps_symbol_fonts /usr/share/fonts`移动到对应的文件夹.运行命令生成字体索引信息`sudo mkfontscale;sudo mkfontdir`更新字体缓存`sudo fc-cache`
@@ -478,26 +483,7 @@ sudo apt-get install rdesktop
 rdesktop [hostname]
 ```
 
-## Ref
-
-* [shadowsocks-qt5安装指南][3]
-* [Want to start Google Chrome with proxy command][5]
-* [How to install guake (dropdown terminal) on Xubuntu 14.04][12]
-* [XwareDesktopUbuntu上编译安装说明][13]
-* [Chrome 配置 SwitchyOmega][18]
-* [docker - use-case-the-china-registry-mirror][19]
-* [Linux下Json格式化神器jq][27]
-* [Installing Oracle SQL*Plus client on Ubuntu][28]
-* [How to install SqlPlus][29]
-* [如何使用 pv 命令监控 linux 命令的执行进度][30]
-* [迅雷远程下载网页版][31]
-* [datagrip][32]
-* [dbeaver][33]
-* [rime-download][34]
-* [gnome-extensions][35]
-* [How to enable the Edit button in Shutter][36]
-* [Re-enable Shutter App Icon in Ubuntu 18.04 System Tray][37]
-* [gradle-instal][38]
+---
 
 [0]: https://mirror.tuna.tsinghua.edu.cn/help/ubuntu/
 [1]: https://pinyin.sogou.com/linux/?r=pinyin

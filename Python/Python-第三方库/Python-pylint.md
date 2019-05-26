@@ -1,6 +1,6 @@
 # Python-Pylint
 
-Pylint是Python静态代码检测工具
+Pylint是Python静态代码检测工具,pylint和flake8的侧重点不一样,一般建议两个一起使用
 
 * Pylint只能在Python3中运行
 * vscode默认使用pylint作为静态监测工具

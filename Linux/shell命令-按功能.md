@@ -251,9 +251,11 @@ esac
 done
 ```
 
-### 字符串
+## 字符串
 
-### [获得字符串长度](https://stackoverflow.com/a/46592486/7152658)
+### 获得字符串长度
+
+[获得字符串长度][18]
 
 ```sh
 # 在本地完成 不依赖于expr
@@ -274,7 +276,7 @@ echo "${str:0:5}"
 # abcde
 ```
 
-#### 判断a字符串是不是b字符串的子串
+### 判断a字符串是不是b字符串的子串
 
 ```sh
 # 最简单写法,但是不一定判断成功
@@ -294,7 +296,7 @@ for reqsubstr in 'o "M' 'alt' 'str';do
   done
 ```
 
-### 列表
+## 列表
 
 ```sh
 # 最简单的列表
@@ -409,6 +411,13 @@ find ./ -name '*.py' | xargs wc -l
 
 ```sh
 ls -a | grep <pattern>
+```
+
+* 过滤上一个管道的空值
+
+```sh
+# 如果 /path 路径下没有文件 xargs -I 会过滤掉, 即不会执行 echo "cat %" 命令
+ls -1 /path | xargs -I % echo "cat %"
 ```
 
 * 文件夹特定文件是否有符合的模式
@@ -863,7 +872,11 @@ sudo fdisk -l
 sudo dd if=/path/to/iso of=/path/to/dev
 ```
 
-### [How do I run .sh files][12]
+## FAQ
+
+### 怎么运行sh文件
+
+[How do I run .sh files][12]
 
 ```sh
 chmod +x /path/to/yourscript.sh
@@ -872,17 +885,53 @@ chmod +x /path/to/yourscript.sh
 ./yourscript.sh
 ```
 
-## Ref
+### su 切换用户且运行多行命令
 
-* [Ubuntu离线安装软件包][6]
-* [Read values from configuration file and use in shell script][7]
-* [SCP without password prompt using different username][8]
-* [3 Steps to Perform SSH Login Without Password Using ssh-keygen & ssh-copy-id][9]
-* [Automate ssh-keygen -t rsa so it does not ask for a passphrase][10]
-* [how to count all the lines of code in a directory recursively][11]
-* [How do I run .sh files][12]
-* [How do I parse command line arguments in Bash][13]
-* [Parameter Expansion][15]
+[Running multiple commands with su in Bash][16]
+
+```sh
+# 更多查看 su --help
+su hive -c "run command here"
+```
+
+### bash中进行运算
+
+* [Subtract two variables in Bash][17]
+
+```sh
+count=$((FIRSTV-SECONDV))
+count=$(expr $FIRSTV - $SECONDV)
+```
+
+### 遍历管道来的变量
+
+有时候需要对管道过来的变量进行更多的处理,可以使用`while read f`处理
+
+```sh
+hdfs dfs -ls /path/to/hdfs | while read f; do
+    dsField=$(echo $f | cut -d "/" -f 7)
+    if [ ! -z $dsField ] && [ $(expr length $dsField) -gt 11 ]; then
+        echo "hdfs dfs -rm -r -skipTrash $f"
+    fi
+done
+```
+
+### 读取配置文件中的数据
+
+[Read values from configuration file and use in shell script][7]
+
+```sh
+# cat config.sh
+email=test@test.com
+user=test
+password=test
+
+# command line
+source $<your_file_path>
+echo $email
+```
+
+---
 
 [1]: http://blog.csdn.net/mvpboss1004/article/details/55803557
 [2]: http://baijiahao.baidu.com/s?id=1567846043585095&wfr=spider&for=pc
@@ -899,3 +948,6 @@ chmod +x /path/to/yourscript.sh
 [13]: https://stackoverflow.com/a/14203146/7152658
 [14]: https://askubuntu.com/questions/122141/whats-the-difference-between-tar-gz-and-gz-or-tar-7z-and-7z
 [15]: http://pubs.opengroup.org/onlinepubs/009695399/utilities/xcu_chap02.html#tag_02_06_02
+[16]: https://unix.stackexchange.com/a/10602
+[17]: https://stackoverflow.com/a/8385669/7152658
+[18]: https://stackoverflow.com/a/46592486/7152658

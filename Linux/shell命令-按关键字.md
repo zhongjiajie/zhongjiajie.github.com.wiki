@@ -22,6 +22,16 @@
 * `-h`: 将文件或文件夹的大小转换成更加易读的格式,如 K M G
 * `-t`: sort by modification time,newest first
 
+## date
+
+日期函数
+
+常用选项:
+
+* `date`: 获取当前时间
+* `date +%s`: 获取当前时间,格式转成秒
+* `date -d "+10 days"`: 当前时间10天后
+
 ## head
 
 查看文件前面部分
@@ -84,6 +94,7 @@ grep 'test' jvm.log gc.log
 grep 'test' /home/admin/ -r -n
 # grep 中OR 匹配 \| : 注意转义
 grep 'pattern1\|pattern2' jvm.log
+grep '\(pattern1\|pattern2\)' jvm.log
 ```
 
 ## find

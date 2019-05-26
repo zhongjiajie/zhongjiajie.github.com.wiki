@@ -1,5 +1,7 @@
 # Python-requests
 
+[python-requests-官网][1]
+
 ## 身份认证
 
 ### 基本身份认证
@@ -29,3 +31,7 @@
 # 默认带上之前的cookie访问
 response = session.get('http://' + hostname + '/rest/applications')
 ```
+
+---
+
+[1]: https://2.python-requests.org/en/latest/

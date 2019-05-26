@@ -1,5 +1,9 @@
 # Python - logging Moudle
 
+* [logging official: Dictionary Schema Details][1]
+* [How to create daily log folder in python logging][2]
+* [python-HOWTO-logging][3]
+
 The logging library takes a modular approach and offers several categories of components: loggers, handlers, filters, and formatters.
 
 * `Loggers`: expose the interface that application code directly uses.
@@ -27,12 +31,7 @@ Programmers can configure logging in three ways:
 
 The logger does know `str.format()` but it's **best practice** in Python to use this form with logging: `logger.info("Hello %s", "world")` since that creates a string only when it actually gets logged. `str.format()` and `f-strings` create strings before they get passed to the logger, even if the string is never logged. So it's considered inefficient(低效) and not advised(建议).
 
-## Ref
-
-[logging official: Dictionary Schema Details][1]
-[How to create daily log folder in python logging][2]
-[python-HOWTO-logging][3]
-[logging-config.dictConfig][4]
+---
 
 [1]: https://docs.python.org/3/library/logging.config.html#dictionary-schema-details
 [2]: https://stackoverflow.com/questions/30228370/how-to-create-daily-log-folder-in-python-logging

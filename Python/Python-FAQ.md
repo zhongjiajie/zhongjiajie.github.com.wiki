@@ -1,34 +1,18 @@
 # Python-FAQ
 
-## package
+## 相关概念
 
-### 安装升级
+* 交互式控制台:　Python相比静态语言最大的特点是有一个交互式控制台(REPL)(read-eval-print loop,读取、求值、输出的循环)
 
-* 通过`wheel`包安装报错,不支持该平台.可以通过`python -c "import pip; print(pip.pep425tags.get_supported())"`打印看看支持的wheel包类型,修改下载好的wheel包名称[Cannot install package from wheel format][3][pip安装报错：is not a supported wheel on this platform][4]
-* [Upgrading all packages with pip][2]
-* 用`pip`升级全部的软件包 [Upgrading all packages with pip][2] `pip freeze --local | grep -v '^\-e' | cut -d = -f 1  | xargs -n1 pip install -U`，或者只挑选过期的升级 `pip list --outdated --format=freeze | cut -d = -f 1 | xargs -n1 pip install -U`
+## 如何调用python解释器
 
-### import package
+* 直接使用python关键字进入终端设备(tty)
+* `python -c command [arg] ...`: 将`-c`后面的代码交给python解释器运行
+* `python -m module [arg] ...`: 将python中的部分模块按照指定的参数运行
 
-* [Python ImportError: cannot import name itemgetter](https://stackoverflow.com/questions/21657685/python-importerror-cannot-import-name-itemgetter): 和python内置模块名冲突，You should rename your file to not conflict with Python's standard library.
-
-## function and property
+## 查看函数和属性
 
 * 内置方法，查看某个模块的属性和方法`dir(sys)`，查看方法的详情`help(sys)`
-
-## 查看函数耗时
-
-### timeit
-
-```py
-import timeit
-def timeit_add(a, b):
-    return a + b
-a = 1
-b = 3
-timeit.timeit('"-".join([str(n) for n in range(100)])', number = 10000)
-timeit.timeit('def timeit_add(a, b): return a + b; timeit_add(1 ,3)', number = 10000)
-```
 
 ## 查看变量或者属性是否存在
 
@@ -46,40 +30,178 @@ if hasattr(obj, 'attr_name'):
     # obj.attr_name exists.
 ```
 
-## 判断两个list是否相等
+## 检测python版本
 
-[判断两个list是否相等][6]
+检测 Pyhton 版本，py2还是py3
 
 ```py
-# a & b should be considered equal, because they have exactly the same elements, only in different order.
-a = [1, 2, 3, 1, 2, 3]
-b = [3, 2, 1, 3, 2, 1]
+import sys
 
-# O(n): The `Counter()` method is best (if your objects are hashable)
-def compare(s, t):
-    return Counter(s) == Counter(t)
-# O(n log n): The `sorted()` method is next best (if your objects are orderable):
-def compare(s, t):
-    return sorted(s) == sorted(t)
-# O(n * n): If the objects are neither hashable, nor orderable, you can use equality
-def compare(s, t):
-    t = list(t)   # make a mutable copy
-    try:
-        for elem in s:
-            t.remove(elem)
-    except ValueError:
-        return False
-    return not t
+if sys.version_info[0] < 3:
+    print('python version is 2')
+else:
+    print('python version is 3)
+
+PY3 = sys.version_info[0] == 3
+if PY3:
+  <py3 part>
+else:
+  <py2 part>
 ```
 
-## ref
+## 进制转换
 
-* [Upgrading all packages with pip][2]
-* [Cannot install package from wheel format][3]
-* [SO-How do I check if a variable exists][5]
+* 将10进制的20转成获取3进制: `int('20', base=3)`结果是6, 相当于`20 / 10 * 3 = 6`
 
-[2]: https://stackoverflow.com/a/3452888/7152658
-[3]: https://stackoverflow.com/a/28111899/7152658
-[4]: https://www.cnblogs.com/nice-forever/p/5371906.html
+## 运算符
+
+### 条件运算符
+
+* `in`与`not in`判断元素是否在序列里面
+* `is`与`is not`判断是否同一个对象
+* 较为复杂的判断`a < b == c`,等同于`(a < b) and (b == c)`
+* `and or not`连接判断条件,整体优先级小于比较运算符.优先级`not > and > or`,所以`A and not B or C`等同于`(A and (not B)) or C`
+  * `and or`又称为短路运算符,and中只要有一个是false后面的就不会执行,or中只要有一个是true后面的就不执行
+
+## 序列
+
+### 排序
+
+* [sorting how to](https://docs.python.org/3/howto/sorting.html)
+
+### 遍历序列内容
+
+* 遍历字典内容: `for k, v in d.items()`
+* 遍历序列: `for i in sequence`,sequence包括list及set
+* 带序号遍历序列: `for i, v in enumerate(sequence)`,sequence包括list和set
+* 同时遍历两个或以上的序列(相同索引号循环): `for s1, s2 in zip(sequence1, sequence2)`
+* 遍历嵌套列表: `l = [['10', '20'], ['30', '40', '50', '20', '20', '30', '20']]; [[float(y) for y in x] for x in l]`
+
+### 序列的比较
+
+两个相同类型的序列才可以比较,比较的时候是将先比较两个序列的第一个元素,如果相等则比较两个序列的下一个元素.下面的全是true
+
+* `(1, 2, 3) < (1, 2, 4)`及`[1, 2, 3] < [1, 2, 4]`
+* `(1, 2, 3, 4) < (1, 2, 4)`
+* `(1, 2) < (1, 2, -1)`
+* `(1, 2, 3) == (1.0, 2.0, 3.0)`
+
+## 运行命令行命令
+
+python运行shell或者cmd命令
+
+* 通过`os.system`模块
+
+```py
+import os
+
+bash_commnad = 'ls -al'
+os.system(bash_command)
+```
+
+* 推荐用法：通过`subprocess`模块，参考[Calling an external command in Python][1]
+
+```py
+import subprocess
+
+p = subprocess.Popen('ls', shell=True, stdout=subprocess.PIPE, stderr=subprocess.STDOUT)
+# 处理命令的输出
+for line in p.stdout.readlines():
+    print line,
+retval = p.wait()
+```
+
+## 文件及文件夹
+
+### 生成临时文件夹
+
+```py
+import errno
+import shutil
+from tempfile import mkdtemp
+from contextlib import contextmanager
+
+@contextmanager
+def TemporaryDirectory(suffix='', prefix=None, dir=None):
+    name = mkdtemp(suffix=suffix, prefix=prefix, dir=dir)
+    try:
+        yield name
+    finally:
+        try:
+            shutil.rmtree(name)
+        except OSError as e:
+            # ENOENT - no such file or directory
+            if e.errno != errno.ENOENT:
+                raise e
+```
+
+### Python使用临时文件存储内容
+
+```py
+from tempfile import NamedTemporaryFile
+
+tmpfile = NamedTemporaryFile()
+
+# append
+with open(tmpfile.name, 'a') as f:
+    f.write("test content")
+# write
+with open(tmpfile.name, 'w') as f:
+    f.write("context")
+# read
+with opne(tmpfile.name) as f:
+    for line in f:
+        # do something to f
+```
+
+### 获取文件行数
+
+```py
+# 单行代码完成统计,内存较为友好
+num_lines = sum(1 for line in open(file_path) if line.rstrip())
+# 如果要做得更好,比如open完了之后close文件,如果文件不能打开报错等
+try:
+    with open(file_path, 'r') as r:
+        num = sum(1 for _ in r)
+execpt IOError:
+    raise IOError()
+
+# 通过命令行调用shell完成,这个会比纯python快,但是牺牲了内存
+import subprocess
+
+def count_file_lines(file_path):
+    sp_output = subprocess.check_output(['wc', '-l', file_path])
+    return sp_output.split(' ')[0]
+```
+
+## 敏感信息
+
+### 命令行获取用户密码
+
+[Make python enter password when running a csh script][6]: 在需要输入密码的时候输入
+
+```py
+import getpass
+pswd = getpass.getpass('Password:')
+```
+
+## 常用工具
+
+经常用来作为工具的代码块
+
+### 启动简单的HTTP服务
+
+启动简单的HTTP服务用于访问指定位置的资源
+
+```sh
+# python 2
+python2 -m SimpleHTTPSerer
+# python 3
+python3 -m http.server
+```
+
+---
+
+[1]: https://stackoverflow.com/questions/89228/calling-an-external-command-in-python
 [5]: https://stackoverflow.com/a/843293/7152658
-[6]: https://stackoverflow.com/a/7829388
+[6]: https://stackoverflow.com/a/230986/7152658
