@@ -80,7 +80,7 @@ java linux先跳过
     [2019-05-07 08:54:14,472] {sqlalchemy.py:81} WARNING - DB connection invalidated. Reconnecting...
     ```
 
-  * 是否需要在FAQ中加入这个说明 https://apache-airflow.slack.com/archives/DCUN3EFFZ/p1557199957000100
+  * [是否需要在FAQ中加入这个说明](https://apache-airflow.slack.com/archives/DCUN3EFFZ/p1557199957000100)
 
 ## work
 
@@ -90,7 +90,7 @@ java linux先跳过
 * spark 和 hive 的关系
 * Ambari 怎么安装新的组件
 * spark total memory怎么计算? driver + executor?
-* https://spark.apache.org/docs/1.6.1/running-on-yarn.html#spark-properties
+* [spark on yarn configure](https://spark.apache.org/docs/1.6.1/running-on-yarn.html#spark-properties)
   * spark.driver.memory 可以删除? spark.yarn.am.memory
   * spark.yarn.jar
 * STS向yarn申请资源的时候平衡在多台机器上
@@ -147,4 +147,66 @@ java linux先跳过
 * 毒情要不要显示当前没有发布的值
 * 毒情监测毒情得分重构
 * `!= null` -> `Object.isnull(obj)`
-* 强哥临时任务
+* x 强哥临时任务
+* 原型确定
+  * 什么系统 什么表 什么数据
+  * 为什么不可以把公式写到原型 后面原型一定要将公式写到都应的页面中的
+  * 吸毒人员管控 -> 三大队
+  * 国家毒情监测指数指标
+    * 毒品价格变化率: 是指指定的毒品还是全部的毒品
+    * 毒情泛滥程度,调查问卷: 不确定有没有数据(要先看看),然后提供录入功能
+* 需求讨论
+  * 毒情监测
+    * 区一级
+      * 柱状图图形怎么显示
+      * 区块图是不是仅显示自己区的内容
+      * 得分明细是不是显示全市全部行政区的得分
+      * 区一级管理员能不能修改发布毒情分,我觉得应该不能
+      * 区一级区块图显示的仅仅是自己区的数据? 这样好像不太好看
+    * 市一级毒情分
+      * 市一级毒情分: 发布的和未发布的是什么关系, 个人觉得最新的毒情分 = 已发布 + 未发布毒情分
+    * 数据发布功能是怎么样的
+      * 用户只能看到发布后的数据? 那谁来审核数据? 审核的过程是怎么样的?
+      * 我建议还是新弄一个页面专门用来审核
+      * 要有一个审核提醒功能,提醒用户已经到了月份了,但是管理员还没有审核系统
+  * 登录模块
+    * 看看什么时候和他们拿登录模块信息, 要试验一下是否能登录了
+  * 雷方霞的需求
+    * [x] 行政区 派出所 明天和家如看看怎么调用,怎么拿值
+    * 毒品种类 不确定 可能多选
+    * 案件类型 可能是填
+* 明天开会
+  * git简介
+    * git是什么
+    * git相关概念
+    * git的几个层级是什么意思
+    * git工作流程中的主要命令
+    * git工作流程中命令代表的是什么意思
+    * 几个主要的ide中对应的命令是什么
+    * 发散思维yixia
+      * 为什么我们要再merge的时候使用`--ff-only`
+      * fetch 和 pull 的区别
+      * merge 和 rebase 的区别
+      * reset revert 
+      * reflog
+      * 大家怎么使用git的 以github为例
+    * 相关链接
+      * [图形化展示](https://rogerdudler.github.io/git-guide/index.zh.html)
+      * [git-command](https://img2018.cnblogs.com/blog/1090617/201810/1090617-20181008211557402-232838726.png)
+      * [gitflow](https://www.campingcoder.com/post/20180412-git-flow.png)
+      * [git-command](https://appendtonew.wpengine.com/wp-content/uploads/2015/06/Screen-Shot-2015-06-24-at-8.37.13-PM-1024x663.png)
+      * https://appendtonew.wpengine.com/wp-content/uploads/2015/06/Screen-Shot-2015-06-24-at-8.37.13-PM-1024x663.png
+      * http://krishnaiitd.github.io/gitcommands/images/GitWorkflow-3.png
+  * 项目大概长什么样,作的是什么
+    * 各个人员的分类情况
+    * 一直没有整体的介绍项目确实是我们这边的不对
+    * 为什么会有这个项目
+    * 这个项目的代码为什么好像这么乱
+    * 这个项目为什么没有什么文档
+    * 分成了几大块
+    * 一个本质: 很多东西都是同一份数据使用了很多遍
+    * 介绍各个模块的功能,做了做了什么,使用了什么数据(根据已有的来讲)
+  * 开发一个**新功能**之前先讨论 减少重复操作
+  * 重构旧功能先看看之前的接口是不是满足 先搞完接口然后再开发前端, 或者至少要前端页面完成之前完成接口
+  * 看看方霞做什么?
+  * 前端工作流的问题 -> 我们的工作流大概怎么用 -> 怎么部署

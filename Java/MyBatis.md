@@ -52,7 +52,31 @@
     </insert>
     ```
 
-* mybatis可以提供批量的功能,以插入功能为例,指定集合是`List`,item是`item`,调用的时候`item.column`就算定义完了,interface
+## 动态sql
+
+[Mybatis动态sql][3]
+
+### foreach
+
+```xml
+<select id="selectPostIn" resultType="domain.blog.Post">
+  SELECT *
+  FROM POST P
+  WHERE ID in
+  <foreach item="item" index="index" collection="list"
+      open="(" separator="," close=")">
+        #{item}
+  </foreach>
+</select>
+```
+
+其中foreach中的item属性对应的是内部的`#{item}`元素,collection属性对应的是参数的名称,如果是HashMap就是对应的key如果是对象就是属性名.
+
+* foreach和if混用时要主要if的判断条件,如果要判断是否为空然后拼接动态sql要用`<if test="item != null"> <foreach> ... </foreach> </if>`,不能使用`<if test="item != ''">`因为list不能和String比较
+
+### 插入多条记录
+
+mybatis可以提供批量的功能,以插入功能为例,指定集合是`List`,item是`item`,调用的时候`item.column`就算定义完了,interface
 
   ```xml
   <insert id="insert">
@@ -94,3 +118,4 @@ Mybatis需要通过xml格式处理sql语句时,经常会用到<, <=, >, >=等符
 
 [1]: https://gavinlee1.github.io/2017/03/17/%E6%B5%85%E5%85%A5%E6%B5%85%E5%87%BA-SpringBoot-%E9%9B%86%E6%88%90-Mybatis/
 [2]: https://github.com/pagehelper/Mybatis-PageHelper/blob/master/wikis/zh/HowToUse.md
+[3]: http://www.mybatis.org/mybatis-3/dynamic-sql.html
