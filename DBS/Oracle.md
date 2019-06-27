@@ -5,8 +5,8 @@
 ### PLSQL developer 设置问题
 
 * 保存当前窗口情况  `Window->Save Layout`
-* PLSQL美化器 `edit -> PLSQL Beautifier option` 设置完了保存成 `*.br` 文件，然后在 rules file 路径下选择相应的路径
-* PLSQLdev可以导出其设置，`tools -> preferences -> 如下图的标志进行导出`
+* PLSQL美化器 `edit -> PLSQL Beautifier option` 设置完了保存成 `*.br` 文件,然后在 rules file 路径下选择相应的路径
+* PLSQLdev可以导出其设置,`tools -> preferences -> 如下图的标志进行导出`
 × 查看执行任务：
   × PL/SQL develeper 按F5进行查看
   × sql*plus中
@@ -37,17 +37,17 @@ sqlldr: sql loder。
 load data
 CHARACTERSET ZHS16GBK          -- 本地文件的编码
 infile '/path/to/local/file'   -- 本地文件的位置
-append into table table_name   -- 插入到oracle的表，以及相应的插入模式
+append into table table_name   -- 插入到oracle的表,以及相应的插入模式
 fields terminated by ','       -- 字段间的分隔符
 trailing nullcols              -- 将空值转成null
 (id,dz,district,street)        -- 插入表的字段及顺序
 ```
 
 * 插入到oracle表的模式如下
-  * **insert:** 为缺省方式，在数据装载开始时要求表为空
+  * **insert:** 为缺省方式,在数据装载开始时要求表为空
   * **append:** 在表中追加新记录
-  * **replace:** 当数据主键相同的时候，删除旧记录，替换成新装载的记录
-  * **truncate:** 将源表清空，重新insert数据
+  * **replace:** 当数据主键相同的时候,删除旧记录,替换成新装载的记录
+  * **truncate:** 将源表清空,重新insert数据
 
 * 字段分隔符如下：
   * **tab:** X'09'
@@ -57,10 +57,10 @@ trailing nullcols              -- 将空值转成null
 
 * `sqlloader` 导入数据乱码解决方案
 
-  **所有数据库批量导入没有错误但是乱码的，都是因为编码的原因**。用 `sqlloader` 导入成功没有报错，但是在oracle中看到乱码，可以用一下方法解决[sqlldr导入乱码问题的解决][1]
+  **所有数据库批量导入没有错误但是乱码的,都是因为编码的原因**。用 `sqlloader` 导入成功没有报错,但是在oracle中看到乱码,可以用一下方法解决[sqlldr导入乱码问题的解决][1]
 
-  * 通过 `select * from v$nls_parameters;` 查看数据库端的编码，eg: NLS_CHARACTERSET = AL32UTF8
-  * 如果客户端的编码和该编码不一样，就要将客户端编码设成和服务端的一样 `set NLS_LANG = AMERICAN_AMERICA.AL32UTF8`
+  * 通过 `select * from v$nls_parameters;` 查看数据库端的编码,eg: NLS_CHARACTERSET = AL32UTF8
+  * 如果客户端的编码和该编码不一样,就要将客户端编码设成和服务端的一样 `set NLS_LANG = AMERICAN_AMERICA.AL32UTF8`
   * 同时在导入控制文件 `input.ctl` 指定编码 `CHARACTERSET AL32UTF8`
 
 ## Oracle基础
@@ -77,18 +77,18 @@ trailing nullcols              -- 将空值转成null
   ```
 
 × sql里面的`in`以及`exists`效率问题
-  × in是把外表和内表作hash连接，而exists是对外表作loop循环，每次loop循环再对内表进行查询，一直以来认为exists比in效率高的说法是不准确的。如果查询的两个表大小相当，那么用in和exists差别不大；如果两个表中一个较小一个较大，则子查询表大的用exists，子查询表小的用in；
+  × in是把外表和内表作hash连接,而exists是对外表作loop循环,每次loop循环再对内表进行查询,一直以来认为exists比in效率高的说法是不准确的。如果查询的两个表大小相当,那么用in和exists差别不大；如果两个表中一个较小一个较大,则子查询表大的用exists,子查询表小的用in；
 
   ```sql
-  --例如：表A(小表)，表B(大表) 换言之，就是那个表大就应该用这个表的索引
-  SELECT * FROM A WHERE CC IN(SELECT CC FROM B)-->效率低，用到了A表上CC列的索引；
-  SELECT * FROM A WHERE EXISTS(SELECT CC FROM B WHERE CC=A.CC)-->效率高，用到了B表上CC列的索引。
+  --例如：表A(小表),表B(大表) 换言之,就是那个表大就应该用这个表的索引
+  SELECT * FROM A WHERE CC IN(SELECT CC FROM B)-->效率低,用到了A表上CC列的索引；
+  SELECT * FROM A WHERE EXISTS(SELECT CC FROM B WHERE CC=A.CC)-->效率高,用到了B表上CC列的索引。
   --相反的：
-  SELECT * FROM B WHERE CC IN(SELECT CC FROM A)-->效率高，用到了B表上CC列的索引
-  SELECT * FROM B WHERE EXISTS(SELECT CC FROM A WHERE CC=B.CC)-->效率低，用到了A表上CC列的索引。
+  SELECT * FROM B WHERE CC IN(SELECT CC FROM A)-->效率高,用到了B表上CC列的索引
+  SELECT * FROM B WHERE EXISTS(SELECT CC FROM A WHERE CC=B.CC)-->效率低,用到了A表上CC列的索引。
 
-  --但是，在not exists 和not in 的对比中：无论哪个表大，用not exists都比not in 要快。
-  --如果查询语句使用了not in，那么对内外表都进行全表扫描，没有用到索引；而not exists的子查询依然能用到表上的索引。
+  --但是,在not exists 和not in 的对比中：无论哪个表大,用not exists都比not in 要快。
+  --如果查询语句使用了not in,那么对内外表都进行全表扫描,没有用到索引；而not exists的子查询依然能用到表上的索引。
   ```
 
 ### DCL
@@ -105,7 +105,7 @@ GRANT SELECT SCHEMA_NAME.TABLE_NAME(VIEW_NAME) ON USER_NAME WITH GRANT OPTION
 
 ### DDL
 
-* Oracle 建表语句
+#### Oracle 建表语句
 
 ```sql
 -- 建表语句:
@@ -129,7 +129,7 @@ select * from user_tab_comments where table_name='TABLE_COUNT';
 select * from user_col_comments where table_name='TABLE_COUNT';
 ```
 
-* Oracle 建立视图
+#### Oracle 建立视图
 
 ```sql
 --创建视图函数
@@ -154,7 +154,7 @@ WITH CHECK OPTION;  --在对视图进行操作时会自动加上  WHERE job_id='
 -- 当前用户所有表的数量
 user_tab_columns  --就是根据视图
 all_tables        --所有表格
-user_tables       --该用户下可以看到的所有表格(里面有表名，表空间名，记录条数)
+user_tables       --该用户下可以看到的所有表格(里面有表名,表空间名,记录条数)
 dba_tables        --dba用户下可以看到的所有表格
 
 all_tab_columns   --列名
@@ -176,15 +176,15 @@ select * from dba_tables where owner='scott';
 SELECT COLUMN_NAME,DATA_TYPE,DATA_LENGTH FROM USER_TAB_COLS WHERE TABLE_NAME='TABLE_NAME';
 ```
 
-* Oracle 建立索引
+#### Oracle 建立索引
 
 ```sql
 --创建引索
 CREATE INDEX it_lastname ON it_employees (last_name);
 ```
 
-× 一般情况下不要在索引列用not或者其他的函数，因为这样的话会导致索引失效，会停止使用索引，然后进行全表扫描
-× 索引列也不要进行计算，可以将统一的计算放在索引列之后，计算结果是一样，但是效率且不同
+× 一般情况下不要在索引列用not或者其他的函数,因为这样的话会导致索引失效,会停止使用索引,然后进行全表扫描
+× 索引列也不要进行计算,可以将统一的计算放在索引列之后,计算结果是一样,但是效率且不同
 
   ```sql
   --低效：
@@ -201,7 +201,7 @@ CREATE INDEX it_lastname ON it_employees (last_name);
 * Oracle 表空间相关
 
 * [Oracle 的表空间、用户和用户授权][2]
-* 数据文件(dbf)是Oracle存放数据的地方，所有的数据库对象都存放在数据文件中
+* 数据文件(dbf)是Oracle存放数据的地方,所有的数据库对象都存放在数据文件中
 
 ```sql
 -- 创建表空间 并指定数据文件路径 自动扩展
@@ -227,7 +227,7 @@ GRANT CONNECT, RESOURCE TO user_name;
 | 修改字段值 | `UPDATE table_name SET filedname=VALUE WHERE filedname=VALUE` |
 | 修改字段数据类型 | `ALTER TABLE table_name MODIFY filedname VARCHAR2(20)` |
 | 当原来表中没有数据的时候或者新的类型和原来的类型兼容的时候 | `alter table table_name modify (field_name field_type)` |
-| 当原来有数据的时候，并且新类型和原来的类型不兼容的时候 | `alter table table_name rename column fieldname to fieldname_tmp` |
+| 当原来有数据的时候,并且新类型和原来的类型不兼容的时候 | `alter table table_name rename column fieldname to fieldname_tmp` |
 | 增加字段 | alter table table_name add field_name field_type |
 | 删除
 update table_name set field_name = trim(to_number(fieldname_tmp));
@@ -242,7 +242,7 @@ alter table table_name drop column fieldname_tmp;
 SELECT TO_DATE('2005-01-01 13:14:20','YYYY-MM-DD HH24:MI:SS') AS CHAR_TO_DATE FROM DUAL;
 SELECT TO_CHAR(SYSDATE,'YYYY-MM-DD HH24:MI:SS') AS DATE_TO_CHAR FROM DUAL;
 
--- 日期格式不统一，将其变成统一的格式YYYYMMDD
+-- 日期格式不统一,将其变成统一的格式YYYYMMDD
 TO_DATE(TO_CHAR(BUSDATE) , 'YYYYMMDD');
 
 -- 当前时间
@@ -276,7 +276,7 @@ where t2.col_2 is null
 * 其他相关
 
 ```sql
--- 比较得出两张表的不同  --把两张表分别相减，再UNION
+-- 比较得出两张表的不同  --把两张表分别相减,再UNION
 SELECT T1.* FROM
 (SELECT * FROM TEST1
 MINUS
@@ -378,7 +378,7 @@ WHERE ROWID IN
 ### 利用系统表
 
 ```sql
--- 查找字段含有特定字符的表名，列名，以及生成下一步的查询结果
+-- 查找字段含有特定字符的表名,列名,以及生成下一步的查询结果
 SELECT p1.table_name, p2.column_name, 'select count(*) from ' || p1.table_name || ' where ' || p2.column_name || ' is null;'
 FROM user_tables p1
 INNER JOIN user_tab_cols p2
@@ -433,7 +433,7 @@ END;
 修改字段数据类型        ALTER TABLE table_name MODIFY filedname VARCHAR2(20);
 --当原来表中没有数据的时候或者新的类型和原来的类型兼容的时候
 alter table table_name modify (field_name field_type);
---当原来有数据的时候，并且新类型和原来的类型不兼容的时候
+--当原来有数据的时候,并且新类型和原来的类型不兼容的时候
 alter table table_name rename column fieldname to fieldname_tmp;
 alter table table_name add field_name field_type;
 update table_name set field_name = trim(to_number(fieldname_tmp));
@@ -479,7 +479,7 @@ when not matched then <insert_clause>
 /* =========================== */
 /* round 和 trunc */
 /* =========================== */
-round有四舍五入，trunc只是单纯的截图字符串
+round有四舍五入,trunc只是单纯的截图字符串
 select round(5555.6666,2.1),round(5555.6666,-2.6),round(5555.6666) from dual; 
 5555.67,5600,5556 
 select trunc(5555.66666,2.1),trunc(5555.66666,-2.6),trunc(5555.033333) from dual; 
@@ -507,28 +507,28 @@ select floor(9.5) from dual;
 4. 第3位 1 x 2^3 = 8；
 5. 第4位 0 x 2^4 = 0；
 6. 第5位 1 x 2^5 = 32；
-7. 读数，把结果值相加，1+2+0+8+0+32=43，即(101011)B=(43)D。
+7. 读数,把结果值相加,1+2+0+8+0+32=43,即(101011)B=(43)D。
 别的也是类似的
 例：将十六进制的(2B)H转换为十进制的步骤如下：
 1. 第0位 B x 16^0 = 11；
 2. 第1位 2 x 16^1 = 32；
-3. 读数，把结果值相加，11+32=43，即(2B)H=(43)D。
+3. 读数,把结果值相加,11+32=43,即(2B)H=(43)D。
 （十进制） → （二、八、十六进制）
 用的是短除法
 例：将十进制的(43)D转换为二进制的步骤如下：
-1. 将商43除以2，商21余数为1；
-2. 将商21除以2，商10余数为1；
-3. 将商10除以2，商5余数为0；
-4. 将商5除以2，商2余数为1；
-5. 将商2除以2，商1余数为0； 
-6. 将商1除以2，商0余数为1； 
-7. 读数，因为最后一位是经过多次除以2才得到的，因此它是最高位，读数字从最后的余数向前读，101011，即(43)D=(101011)B。
+1. 将商43除以2,商21余数为1；
+2. 将商21除以2,商10余数为1；
+3. 将商10除以2,商5余数为0；
+4. 将商5除以2,商2余数为1；
+5. 将商2除以2,商1余数为0； 
+6. 将商1除以2,商0余数为1； 
+7. 读数,因为最后一位是经过多次除以2才得到的,因此它是最高位,读数字从最后的余数向前读,101011,即(43)D=(101011)B。
 别的也是类似的
---一般来说都是别的进制转换成十进制，然后在通过十进制转换成别的进制
+--一般来说都是别的进制转换成十进制,然后在通过十进制转换成别的进制
 特殊的
-二进制转换为八进制：将二进制以小数点区分左右，然后三个为一个单元，按照转换成十进制的办法转换;八变成二就把一个变成三个
-二进制转换为十六进制：将二进制以小数点区分左右，然后四个为一个单元，按照转换成十进制的办法转换;八变成二就把一个变成四个
-八进制 → 十六进制：将八进制转换为二进制，然后再将二进制转换为十六进制，小数点位置不变。
+二进制转换为八进制：将二进制以小数点区分左右,然后三个为一个单元,按照转换成十进制的办法转换;八变成二就把一个变成三个
+二进制转换为十六进制：将二进制以小数点区分左右,然后四个为一个单元,按照转换成十进制的办法转换;八变成二就把一个变成四个
+八进制 → 十六进制：将八进制转换为二进制,然后再将二进制转换为十六进制,小数点位置不变。
  
 /* =========================== */
 /* Oracle sql 数据透视 */
@@ -557,13 +557,13 @@ drop tablespace tablespace_name;
 /* =========================== */
 /* Oracle sql 高级编程 */
 /* =========================== */
-1、一个实例由SGA(system global area系统全局内存区域)以及一系列的后台进程组成;每一个连接到数据库的用户都是通过一个客户端进程进行管理的;客户端进程是与服务器进程相联结的，每一个服务器进程都会被分配一块PGA(process global area 进程共享内存区域)
+1、一个实例由SGA(system global area系统全局内存区域)以及一系列的后台进程组成;每一个连接到数据库的用户都是通过一个客户端进程进行管理的;客户端进程是与服务器进程相联结的,每一个服务器进程都会被分配一块PGA(process global area 进程共享内存区域)
 2、ODPS数据类型（string、bigint、double、datetime、boolean）
  
 /* =========================== */
 /* RDS */
 /* =========================== */
-关系型数据库服务（Relational Database Service，简称RDS）
+关系型数据库服务（Relational Database Service,简称RDS）
  
 /* =========================== */
 /* Oracle 一些dcl */
@@ -575,7 +575,7 @@ grant connect,resource,create table,create view to test;
  
 grant all privileges to test;
 grant create session to test;--赋予create session的权限
-grant create table,create view,create trigger, create sequence,create procedure to test;--分配创建表，视图，触发器，序列，过程 权限
+grant create table,create view,create trigger, create sequence,create procedure to test;--分配创建表,视图,触发器,序列,过程 权限
 grant unlimited tablespace to test; --授权使用表空间
  
 /* =========================== */
@@ -614,10 +614,10 @@ exit
 /*====================================*/
 /*========= Oracle 物化视图 ==========*/
 /*====================================*/
-物化视图是一种特殊的物理表，“物化”(Materialized)视图是相对普通视图而言的。普通视图是虚拟表，应用的局限性大，任何对视图的查询，Oracle都实际上转换为视图SQL语句的查询。
-create materialized view mv_name as select * from table_name  --有ON DEMAND和ON COMMIT两种形式，前者是需要的时候才更新，后者是事务提交就更新，在没有指定类型的时候就是用ON DEMAND
-create materialized view mv_name refresh force on demand start with sysdate next sysdate + 1  --物化视图，每天刷新一遍
-create materialized view mv_name refresh force on demand start with sysdate next to_date( concat( to_char( sysdate+1,'dd-mm-yyyy'),' 22:00:00'),'dd-mm-yyyy hh24:mi:ss')  --创建物化视图，并且规定了在每天晚上10点钟更新
+物化视图是一种特殊的物理表,“物化”(Materialized)视图是相对普通视图而言的。普通视图是虚拟表,应用的局限性大,任何对视图的查询,Oracle都实际上转换为视图SQL语句的查询。
+create materialized view mv_name as select * from table_name  --有ON DEMAND和ON COMMIT两种形式,前者是需要的时候才更新,后者是事务提交就更新,在没有指定类型的时候就是用ON DEMAND
+create materialized view mv_name refresh force on demand start with sysdate next sysdate + 1  --物化视图,每天刷新一遍
+create materialized view mv_name refresh force on demand start with sysdate next to_date( concat( to_char( sysdate+1,'dd-mm-yyyy'),' 22:00:00'),'dd-mm-yyyy hh24:mi:ss')  --创建物化视图,并且规定了在每天晚上10点钟更新
   
  
  
@@ -638,7 +638,7 @@ CURSOR teacher_cur IS                         --定义游标teacher_cur
 BEGIN
     OPEN teacher_cur;                            --打开游标
         FETCH teacher_cur INTO teacher_id,teacher_name,teacher_title,teacher_sex;
-        LOOP                                                --将第一行的数据放入变量中，游标后移
+        LOOP                                                --将第一行的数据放入变量中,游标后移
             EXIT WHEN NOT teacher_cur%FOUND;     --如果游标呆了尾部则结束
             IF teacher_sex = 'M' THEN      --将性别为男的行放入男老师表male_teachers中
                 INSERT INTO MALE_TEACHERS(TID,TNAME,TITLE)
@@ -751,7 +751,7 @@ SELECT 'SELECT * FROM ' || T1.TABLE_NAME || ';'
 FROM USER_TABLES T1
 WHERE T1.TABLE_NAME LIKE '%BOND%';
  
---查找字段含有特定字符的表名，列名，以及生成下一步的查询结果
+--查找字段含有特定字符的表名,列名,以及生成下一步的查询结果
 SELECT p1.table_name, p2.column_name, 'select count(*) from ' || p1.table_name || ' where ' || p2.column_name || ' is null;'
 FROM user_tables p1
 INNER JOIN user_tab_cols p2
@@ -777,7 +777,7 @@ FROM (
 2017年4月2日
 13:11
  
-Oracle 存在修改，不存在插入记录
+Oracle 存在修改,不存在插入记录
  
 Oracle分析函数
 2017年4月2日
@@ -789,10 +789,10 @@ Oracle分析函数
 2016年10月19日
 21:35
  
-关于行转列的问题，给出了如下的情况
+关于行转列的问题,给出了如下的情况
 o -- 用decode和case when对表中已有的数据进行区分
-o-- LISTAGG()可以将字段值串在一起，把它当作SUM()函数来使用
-o-- wm_concat 函数将所选字段的值全部用，拼接
+o-- LISTAGG()可以将字段值串在一起,把它当作SUM()函数来使用
+o-- wm_concat 函数将所选字段的值全部用,拼接
 o-- povit和unpovit将行转列的方法
  
  
@@ -843,7 +843,7 @@ group by Student;
 -- 删除表
 drop table TEST;
  
--- LISTAGG()可以将字段值串在一起，把它当作SUM()函数来使用
+-- LISTAGG()可以将字段值串在一起,把它当作SUM()函数来使用
 -- 最基本的用法 LISTAGG(XXX,XXX) WITHIN GROUP( ORDER BY XXX)
  
 -- 建表temp
@@ -897,7 +897,7 @@ DROP TABLE temp;
 DROP TABLE temp1;
  
  
--- wm_concat 函数将所选字段的值全部用，拼接
+-- wm_concat 函数将所选字段的值全部用,拼接
 -- 相关连接 : http://www.2cto.com/database/201501/367164.html
  
 -- 建表
@@ -929,7 +929,7 @@ select id,wm_concat(name) name
 from test_1 
 group by id;
  
--- 通过wm_concat函数，建立create table 语句 利用了系统视图
+-- 通过wm_concat函数,建立create table 语句 利用了系统视图
 /** 这里的表名默认区分大小写 */   -- select * from user_tab_columns 系统视图
 select 'create or replace view as select '|| wm_concat(column_name) || ' from TEST_1' AS sqlStr 
 from user_tab_columns 
@@ -1023,15 +1023,32 @@ DDL
 2016年10月16日
 19:18
  
-用户设置限权是有目的的，不要用超过指定限权的用户登录
-视图表结构不会更新，但是数据会更新
+用户设置限权是有目的的,不要用超过指定限权的用户登录
+视图表结构不会更新,但是数据会更新
 内联视图就是在from后面加一个select 的子查询
 oracle事务处理的四大属性 原子性、一致性、隔离性、持久性
 
-## Ref
+## FAQ
 
-* [sqlldr导入乱码问题的解决][1]
-* [Oracle 的表空间、用户和用户授权][2]
+### rownum和rowid的区别
+
+rownum和rowid都是伪列,但是两者的本质是不同的
+
+* rownum是根据sql查询出的结果给每行分配一个**逻辑编号**,所以运行的sql不同也就会导致最终rownum不同.rownum编号是从1开始的
+* rowid是**物理结构**,在每条记录insert到数据库中时,都会有一个唯一的物理记录.使用rowid可以更快实现某些功能
+
+```sql
+-- 删除学生表中姓名重复只留学号最大的学生的记录
+delete from students a
+where rowid not in (
+  select max(rowid)
+  from students b
+  where a.name = b.name
+    and a.no < b.no
+);
+```
+
+---
 
 [1]: http://blog.51cto.com/yunlongzheng/965850
 [2]: https://mp.weixin.qq.com/s?__biz=MzA5ODM5MDU3MA==&mid=2650861644&idx=2&sn=1c06b4719c222bf0bd8fa798f784d1da&scene=0

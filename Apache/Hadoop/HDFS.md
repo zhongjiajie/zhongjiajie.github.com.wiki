@@ -1,27 +1,5 @@
 # HDFS
 
-## 配置
-
-### 避免产生SUCCESS metadata common_metadata文件夹
-
-* [相关资料][4]
-* [介绍性文章][5]
-
-hive或者spark的文件保存到HDFS时,会产生了`_SUCCESS`以及`_metadata`和`_common_metadata`文件夹,如果不想要产生这些文件夹(因为这些文件夹**没有用**并且会导致**sql报错**).可以调整相关配置:
-
-* `mapreduce.fileoutputcommitter.marksuccessfuljobs=false`: 不产生`_SUCCESS`文件
-* `parquet.enable.summary-metadata=false`: 不产生`_metadata`及`_common_metadata`文件
-
-如果是spark-on-yarn的情况,运行spark-thrift-server相关的配置是:
-
-* `spark.hadoop.mapreduce.fileoutputcommitter.marksuccessfuljobs=false`
-* `spark.hadoop.parquet.enable.summary-metadata=false`(parquet的配置仅需要在spark2.0之前配置,因为2.0之后已经默认是不产生`_metadata`以及`_common_metadata`的了,[相关jira][3])
-
-如果使用sparkContext,相关的配置是:
-
-* `sc.hadoopConfiguration.set("mapreduce.fileoutputcommitter.marksuccessfuljobs", "false")`
-* `sc.hadoopConfiguration.set("parquet.enable.summary-metadata", "false")`
-
 ## cli
 
 全部的命令行参考[Hadoop-The File System (FS) shell][1]
@@ -78,6 +56,26 @@ hive或者spark的文件保存到HDFS时,会产生了`_SUCCESS`以及`_metadata`
 * `bin/hadoop fs <args>`
 * All FS shell commands take path URIs as arguments. The URI format is **scheme://authority/** path. For HDFS the scheme is **hdfs**, and for the Local FS the scheme is **file**. The scheme and authority are optional. If not specified, the default scheme specified in the configuration is used. An HDFS file or directory such as /parent/child can be specified as **hdfs://namenodehost/parent/child** or simply as /parent/child (given that your configuration is set to point to **hdfs://namenodehost**).
 * 如果File System使用的是HDFS,则`hadoop fs`等同于`hdfs dfs`
+
+### 避免产生计算引擎生成文件的时候产生SUCCESS metadata common_metadata文件夹
+
+* [相关资料][4]
+* [介绍性文章][5]
+
+hive或者spark的文件保存到HDFS时,会产生了`_SUCCESS`以及`_metadata`和`_common_metadata`文件夹,如果不想要产生这些文件夹(因为这些文件夹**没有用**并且会导致**sql报错**).可以调整相关配置:
+
+* `mapreduce.fileoutputcommitter.marksuccessfuljobs=false`: 不产生`_SUCCESS`文件
+* `parquet.enable.summary-metadata=false`: 不产生`_metadata`及`_common_metadata`文件
+
+如果是spark-on-yarn的情况,运行spark-thrift-server相关的配置是:
+
+* `spark.hadoop.mapreduce.fileoutputcommitter.marksuccessfuljobs=false`
+* `spark.hadoop.parquet.enable.summary-metadata=false`(parquet的配置仅需要在spark2.0之前配置,因为2.0之后已经默认是不产生`_metadata`以及`_common_metadata`的了,[相关jira][3])
+
+如果使用sparkContext,相关的配置是:
+
+* `sc.hadoopConfiguration.set("mapreduce.fileoutputcommitter.marksuccessfuljobs", "false")`
+* `sc.hadoopConfiguration.set("parquet.enable.summary-metadata", "false")`
 
 ---
 

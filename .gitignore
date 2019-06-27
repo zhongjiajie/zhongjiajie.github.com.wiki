@@ -7,3 +7,4 @@ src_img/
 
 # file
 tmp*.md
+.DS_Store

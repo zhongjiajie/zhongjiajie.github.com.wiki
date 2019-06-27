@@ -12,6 +12,14 @@
   * [github-gfwlist/gfwlist][10]: 一定时间更新 通过base64编码
   * [github-itcook/gfwlist2pac][11]： 时间复杂度O(1),将base64编码还原成pac文件
 
+## 机场服务推荐
+
+* [比较出名的机场][15]
+
+### 性价比高
+
+* [百草园][16]
+
 ## FAQ
 
 ### 日常使用
@@ -44,6 +52,17 @@
   * 启动系统的 `cron` 任务 `sudo service cron start`
   * 编辑 crontab 任务,增加一个任务 **注意路径要是全路径** `*/1 * * * * /bin/bash /path/to/file` ,其中 `*/1 * * * *` 代表每分钟运行一次
 
+### 测试IP是否被封了
+
+可以通过输入IP地址,测试各个国家/地区的联通性查看IP是否被封,外国的IP情况:
+
+* 国内可Ping通，国外也可Ping通: 正常情况
+* 国内无法Ping通，国外可Ping通: IP国内被墙
+* 国内无法Ping通，国外也无法Ping通: 机器可能不正常
+
+* [chinaz][13]
+* [ipip][14]
+
 ---
 
 [1]: https://github.com/shadowsocks/shadowsocks/tree/master
@@ -58,3 +77,7 @@
 [10]: https://github.com/gfwlist/gfwlist
 [11]: https://github.com/itcook/gfwlist2pac
 [12]: http://aircjm.com/2016/10/17/linux-timer-task-instance-shadowsocks-process-automatically-restarts-after-stopping/
+[13]: http://ping.chinaz.com
+[14]: https://tools.ipip.net/ping.php
+[15]: http://387099.blogspot.com/2018/03/ssssr.html
+[16]: https://bcy.pub/user

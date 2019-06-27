@@ -4,7 +4,7 @@
 
 注意`ext`要定义在`dependencies`里面,compile中使用到变量的地方要加双引号
 
-```gradle
+```java
 dependencies {
     ext {
         // have to use double quotes in variable field
@@ -28,13 +28,13 @@ dependencies {
 
 通过在`build.gradle`中增加一个tasks完成这个操作
 
-```gradle
+```java
 
 ```
 
 ## 设置编译的编码
 
-```gradle
+```java
 tasks.withType(JavaCompile) {
     options.encoding  = 'UTF-8'
 }

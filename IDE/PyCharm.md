@@ -21,6 +21,8 @@
 * 格式化代码： `ctrl + shift + l` 会和 ubuntu 的锁屏冲突，一般 `ctrl + alt + shift + l` 也可以
 * 替换内容： `ctrl + r`
 * 撤销/取消撤销: `ctrl + z / ctrl + shift + z`
+* 左右切换Tab: `alt + command + 方向键`
+* 切换Tab: `alt + tab`
 
 ## FAQ
 

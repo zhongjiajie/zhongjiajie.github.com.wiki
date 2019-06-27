@@ -1,5 +1,63 @@
 # shell命令-按关键字
 
+## shell命令与全称对应表
+
+| shell命令 | 对应的全称 |
+| ------ | ------ |
+| ls | list |
+| cd | change directory |
+| cat | concatenate |
+| touch | |
+| mv | move file |
+| cp | copy file |
+| su | switch user |
+| rm | remove |
+| df | disk free |
+| du | disk usage |
+| xargs | extended arguments |
+| mkdir | make directory |
+| rmdir | remove directory |
+| man | manual |
+| umount | unmount |
+| ps | process status |
+| ln | link |
+| ssh | secure shell |
+| pwd | print work directory |
+| vim | vi improved |
+| ping | packet internet grouper |
+| printf | print formatted |
+| wc | word count |
+| awk | "aho weiberger and kernighan" 三个作者的姓的第一个字母 |
+| sed | stream editor |
+| uniq | unique |
+| telnet | teminal over network |
+| exec | execute |
+| passwd | password |
+| tar | tape archive |
+| cal | calendar |
+| cmp | compare |
+| daemon | disk and execution monitor |
+| egrep | extended grep |
+| fgrep | fixed grep |
+| chown | change owner |
+| chmod | change mode |
+| chgrp | change group |
+| chsh | change shell |
+| fsck | file system check |
+| mkfs | make file system |
+| fmt | format |
+| fg | foreground |
+| bg | background |
+| tty | teletypewriter |
+| pty | pseudo tty |
+| stty | set tty |
+| ssl | secure sockets layer |
+| terminfo | terminal information |
+| tz | timezone |
+| rpm | redhat package manager |
+| dpkg | debian package manager |
+| apt | advanced package tool |
+
 ## curl
 
 * curl的部分参数:
@@ -32,6 +90,10 @@
 * `date +%s`: 获取当前时间,格式转成秒
 * `date -d "+10 days"`: 当前时间10天后
 
+## cat
+
+* `cat 1.txt>>2.txt`: 将文件1.txt追加到文件2.txt
+
 ## head
 
 查看文件前面部分
@@ -54,6 +116,35 @@ tail -f file_name.log
 # 查看文件的倒数 100 行 并实时监听
 tail -100f fileName.log
 ```
+
+## sed
+
+```sh
+NAME
+     sed -- stream editor
+SYNOPSIS
+     sed [-Ealn] command [file ...]
+     sed [-Ealn] [-e command] [-f command_file] [-i extension] [file ...]
+```
+
+相关的option:
+
+* `-n`: By default, each line of input is echoed to the standard output after all of the commands have been applied to it.  The -n option suppresses this behavior.
+* `-i extension`: Edit files in-place, saving backups with the specified extension. If a zero-length extension is given, no backup will be saved.  It is not recommended to give a zero-length extension when in-place editing files, as you risk corruption or partial content in situations where disk space is exhausted, etc.
+* `-f command_file`: Append the editing commands found in the file command_file to the list of commands.  The editing commands should each be listed on a separate line.
+
+### sed function
+
+Sed Functions: 動作說明: `[n1[,n2]]function` n1, n2 : 選擇進行動作的行數,例如10,20[動作行為]
+
+Sed function:
+
+* `a`: 新增,a 的後面可以接字串,這些字串會在目前的下一行出現
+* `c`: 取代,c 的後面可以接字串,這些字串可以取代 n1,n2之間的行
+* `d`: 刪除,d 後面通常不接任何字串
+* `i`: 插入,i 的後面可以接字串,這些字串會在目前的上一行出現
+* `p`: 列印,將某個選擇的資料印出。通常 p 會與參數 sed -n 一起運作
+* `s`: 取代,s 的動作可以搭配正規表示法。例如 1,20s/old/new/g
 
 ## crontab
 
@@ -95,6 +186,8 @@ grep 'test' /home/admin/ -r -n
 # grep 中OR 匹配 \| : 注意转义
 grep 'pattern1\|pattern2' jvm.log
 grep '\(pattern1\|pattern2\)' jvm.log
+# 查看不包括某个内容 -v
+grep -v 'pattern' jvm.log
 ```
 
 ## find
@@ -149,3 +242,25 @@ SYNOPSIS
 
        Usages with just one SRC arg and no DEST arg will list the source files instead of copying.
 ```
+
+## FAQ
+
+### leetcode-195 获取一个文件的第十行
+
+```sh
+# 通过 sed pick 获取文件第十行(如果没有第十行会返回空)
+sed -n "10p" file.txt
+
+# 通过 head tail 获取文件第十行
+tail -n +10 file.txt | head -1
+```
+
+### leetcode-193 判断电话号码是否有效
+
+有效的格式是 `(xxx) xxx-xxxx` 或者 `xxx-xxx-xxxx`
+
+* awk
+  * `awk '/^([0-9]{3}-|\([0-9]{3}\) )[0-9]{3}-[0-9]{4}$/' file.txt`
+  * `awk '/(^[0-9]{3}-[0-9]{3}|^\([0-9]{3}\) [0-9]{3})-[0-9]{4}$/' file.txt`
+* grep
+  * `egrep '^(\([0-9]{3}\)\ |[0-9]{3}-)[0-9]{3}-[0-9]{4}$' file.txt`

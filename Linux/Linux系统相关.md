@@ -1,5 +1,29 @@
 # Linux系统相关
 
+## linux文件夹与全称对应表
+
+| shell命令 | 对应的全称 |
+| ------ | ------ |
+| /bin | BINaries 下面的是一些二进制程序文件 |
+| /dev | DEVices 下面的是一些硬件驱动 |
+| /etc | ETCetera 目录存放着各种系统配置文件, 类似于windows下的system |
+| /lib | LIBrary |
+| /proc | PROCesses |
+| /sbin | Superuser BINaries |
+| /tmp | TeMPorary |
+| /usr | Unix Shared Resources |
+| /var | VARiable |
+| /boot | boot 下面的是开机启动文件 |
+
+## linux文件扩展名对应的含义
+
+| shell命令 | 对应的全称 |
+| ------ | ------ |
+| .*rc(eg: .bashrc .xinitrc) | Resource configuration |
+| .a | Archive，static library |
+| .so | Shared object，dynamically linked library |
+| .o | Object file，complied result of C/C++ source file |
+
 ## 时间和时区
 
 操作系统通过如下内容确定时间：时间数值、时间标准、时区和夏令时调节(中国已经废止).

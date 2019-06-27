@@ -77,7 +77,24 @@ public class Result {
 }
 ```
 
+## java bean
+
+* 什么是JavaBean[What is a JavaBean exactly][8]
+  * A JavaBean is just a standard
+    * All properties private (use getters/setters)
+    * A public no-argument constructor
+    * Implements Serializable
+  It's just a convention. Lots of libraries depend on it though.With respect to Serializable, from the API documentation
+
+## 相关资料
+
+* [spring boot 官方文档][2]
+* [spring boot 中文文档][1]
+
 ---
 
+[1]: https://springcloud.cc/spring-boot.html
+[2]: https://docs.spring.io/spring-boot/docs/current/reference/htmlsingle/
 [4]: http://www.ityouknow.com/springboot/2016/11/06/springboot(%E5%85%AD)-%E5%A6%82%E4%BD%95%E4%BC%98%E9%9B%85%E7%9A%84%E4%BD%BF%E7%94%A8mybatis.html
 [5]: https://blog.csdn.net/qq_24145735/article/details/52549300
+[8]: https://stackoverflow.com/a/3295517/7152658

@@ -4,54 +4,37 @@
 
 ### 格式化字符串
 
-The f in *f-strings* may as well stand for *fast*:f-strings are faster than both `%`-formatting and `str.format()`. As you already saw, f-strings are expressions evaluated at runtime rather than constant values. Here’s an excerpt from the docs
+#### 使用%格式化
 
-> “F-strings provide a way to embed expressions inside string literals, using a minimal syntax. It should be noted that an f-string is really an expression evaluated at run time, not a constant value. In Python source code, an f-string is a literal string, prefixed with f, which contains expressions inside braces. The expressions are replaced with their values.” ([Source](https://www.python.org/dev/peps/pep-0498/#abstract))
+"Old Style" String Formatting (`%` Operator):
 
-* "Old Style" String Formatting (`%` Operator):
-  * `'Hello, %s' % name`: format string value
-  * `'%x' % errno`:  use the `%x` format specifier to convert an *int* value to a *string*
-  * `'Hey %(name)s, there is a 0x%(errno)x error!' % {"name": name, "errno": errno }`: `%` format with dict
-* "New Style" String Formatting (`str.format`)(坏处是如果有大量的元素要赋值要写多个赋值符号,此时可以生成一个*dict*然后unpackage这个dict, 或者升级python用*f-string*)
-  * `"Hello, {}. You are {}.".format(name, age)`: replace fields are marked by curly braces
-  * `"Hello, {1}. You are {0}.".format(age, name)`: reference variables by their index
-  * with param assignment
+* `'Hello, %s' % name`: format string value
+* `'%x' % errno`:  use the `%x` format specifier to convert an *int* value to a *string*
+* `'Hey %(name)s, there is a 0x%(errno)x error!' % {"name": name, "errno": errno }`: `%` format with dict
+
+#### 使用format关键字
+
+"New Style" String Formatting (`str.format`)(坏处是如果有大量的元素要赋值要写多个赋值符号,此时可以生成一个*dict*然后unpackage这个dict, 或者升级python用*f-string*)
+
+* `"Hello, {}. You are {}.".format(name, age)`: replace fields are marked by curly braces
+* `"Hello, {1}. You are {0}.".format(age, name)`: reference variables by their index
+* with param assignment
 
     ```py
     person = {'name': 'Eric', 'age': 74}
     "Hello, {name}. You are {age}.".format(name=person['name'], age=person['age'])
     ```
 
-  * unpackage with dict
+* unpackage with dict
 
     ```py
     person = {'name': 'Eric', 'age': 74}
     "Hello, {name}. You are {age}.".format(**person)
     ```
 
-* *f-Strings*: A New and Improved Way to Format Strings in Python 3.6
-  * similar to the `str.format()` but less verbose
+##### format关键字的更多扩展
 
-    ```py
-    name = "Eric"
-    age = 74
-    f"Hello, {name}. You are {age}."
-    ```
-
-  * Arbitrary Expressions: Because f-strings are *evaluated at runtime*, you can put any and all valid Python expressions in them. This allows you to do some nifty things
-    * `f"{2 * 37}"`: return '74'
-    * `name = "Eric Idle"; f"{name.lower()} is funny."`: lower the str, return 'eric idle is funny.'
-    * user defind function
-
-      ```py
-      def to_lowercase(input):
-          return input.lower()
-      name = "Eric Idle"
-      f"{to_lowercase(name)} is funny."
-      # 'eric idle is funny.'
-      ```
-
-*format*可以扩展很多格式
+**format**可以扩展很多格式
 
 * `^ < >`: 分别表示居中 左对齐 右对齐 后面带宽度
 * `:` 号后面带填充的字符 只能是一个字符 不指定则默认是用空格填充
@@ -72,6 +55,39 @@ The f in *f-strings* may as well stand for *fast*:f-strings are faster than both
 * `{:10d}`: 右对齐(默认) 宽度为10 `"{:10d}".format(13); "        13"`
 * `{:<10d}`: 左对齐宽度为10 `"{:<10d}".format(13); "13        "`
 * `{:^10d}`: 中间对齐 宽度为10 `"{:^10d}".format(13); "    13   "`
+
+#### 使用f-strings格式化
+
+##### 关于f-strings
+
+The f in *f-strings* may as well stand for *fast*:f-strings are faster than both `%`-formatting and `str.format()`. As you already saw, f-strings are expressions evaluated at runtime rather than constant values. Here’s an excerpt from the docs
+
+> “F-strings provide a way to embed expressions inside string literals, using a minimal syntax. It should be noted that an f-string is really an expression evaluated at run time, not a constant value. In Python source code, an f-string is a literal string, prefixed with f, which contains expressions inside braces. The expressions are replaced with their values.” ([Source](https://www.python.org/dev/peps/pep-0498/#abstract))
+
+##### f-strings格式化
+
+*f-Strings*: A New and Improved Way to Format Strings in Python 3.6
+
+* similar to the `str.format()` but less verbose
+
+    ```py
+    name = "Eric"
+    age = 74
+    f"Hello, {name}. You are {age}."
+    ```
+
+* Arbitrary Expressions: Because f-strings are *evaluated at runtime*, you can put any and all valid Python expressions in them. This allows you to do some nifty things
+  * `f"{2 * 37}"`: return '74'
+  * `name = "Eric Idle"; f"{name.lower()} is funny."`: lower the str, return 'eric idle is funny.'
+  * user defind function
+
+    ```py
+    def to_lowercase(input):
+        return input.lower()
+    name = "Eric Idle"
+    f"{to_lowercase(name)} is funny."
+    # 'eric idle is funny.'
+    ```
 
 ## str内置函数
 

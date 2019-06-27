@@ -114,6 +114,25 @@ Mybatis需要通过xml格式处理sql语句时,经常会用到<, <=, >, >=等符
 <if>
 ```
 
+## FAQ
+
+### resulttype是指一条记录的类型
+
+Mybatis使用xml的话,resulttype是指一条记录的类型,而不是全部记录的类型
+
+### dao层传多个参数需要绑定@Param
+
+如果xml只用了多个参数而不是map,或者一个参数,那么dao层需要使用`@Param`绑定xml中的变量名
+
+```java
+// 如果只有一个参数, `@Param` 参数是可选的
+List<Entry> selectById(int id);
+List<Entry> selectById(@Param("id") int id);
+
+// 如果有多个参数要传递到xml `@Param`参数是必填的
+List<Entry> selectByRange(@Param("startDate") Date startDate, @Param("endDate") Date endDate);
+```
+
 ---
 
 [1]: https://gavinlee1.github.io/2017/03/17/%E6%B5%85%E5%85%A5%E6%B5%85%E5%87%BA-SpringBoot-%E9%9B%86%E6%88%90-Mybatis/

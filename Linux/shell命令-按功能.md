@@ -931,6 +931,15 @@ source $<your_file_path>
 echo $email
 ```
 
+### 查看内存总数和cpu核数
+
+```sh
+# cpu 核数
+grep -c ^processor /proc/cpuinfo
+# 内存总数
+free -g
+```
+
 ---
 
 [1]: http://blog.csdn.net/mvpboss1004/article/details/55803557

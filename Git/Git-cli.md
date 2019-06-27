@@ -4,16 +4,19 @@
 
 ## Git相关图片
 
-* [[/img/git-cheat-sheet.png|git-cheat-sheet]]
-* [[/img/git-four-status-command.png|git-four-status-command]]
-* [[/img/git-work-with-open-source.png|git-work-with-open-source]]
-* [[/img/gitflow.png|gitflow]]
+* [[/img/Git/atlassian-git-cheatsheet.pdf|git-cheatsheet]]
+* [[/img/Git/git-command-graphical-1.png|git-command-graphical-1]]
+* [[/img/Git/git-command-graphical-2.png|git-command-graphical-2]]
+* [[/img/Git/git-command-graphical-3.png|git-command-graphical-3]]
+* [[/img/Git/git-diff.png|git-diff]]
+* [[/img/Git/git-workflow.png|git-workflow]]
 
 ## git-cli相关书籍资料
 
 * [git-recipes][37]: 作者自己整理个的git相关教程
 * [git官方指南-zh][36]: 官方指南
 * [book-pro git][35]
+* [git-command-图形化展示][40]: 将主要的git命令通过更直观的方式表现出来
 
 ## 配置
 
@@ -26,7 +29,7 @@
 * 关闭追踪文件权限: `git config --global core.fileMode false`
 * 启动大小写敏感: `git config core.ignorecase false`
 * 显示中文文件名: `git config --global core.quotepath false`
-* 默认的编译器: `git config --global core.editor "vim"`
+* 默认的编译器: `git config --global core.editor vim`
 * 保证window和*unix中的换行符一致: `git config --global core.safecrlf true`
 * 设置git push的默认方式,对git 2.X[Git warning: push.default is unset; its implicit value is changing][39]: `git config –global push.default simple`
 
@@ -291,6 +294,14 @@ git cherry-pick --abort
 * `git ls-files -d | xargs echo -e | xargs git checkout --`: git恢复所有**被删除**的文件
 * `git ls-files -m | xargs echo -e | xargs git checkout --`: git回复所有**被修改**的文件
 
+## update-index
+
+git-update-index: Register file contents in the working tree to the index
+
+根据[Do git update-index --assume-unchanged rules propagate to clients on pull][42]知道`update-index`仅对当前的本地库有效,因为index仅仅是存在本地中
+
+* `git update-index [--skip-worktree | --assume-unchanged] <FILE_NAME>` : 将文件保留在git中但是不追踪他的改变.因为在[gitignore](#gitignore)中的文件将不会在git中,如果要保持文件在git中,但是不追踪文件的改变可以使用`update-index`.根据[Keep file in a Git repo, but don't track changes][41],应该使用`--skip-worktree`更好,如果想要恢复改变可以使用`--no-skip-worktree/--no-assume-unchanged`
+
 ## FAQ
 
 ### git-cli每次要求输入用户名密码
@@ -358,3 +369,6 @@ git cherry-pick --abort
 [37]: https://github.com/geeeeeeeeek/git-recipes/wiki
 [38]: https://makandracards.com/makandra/11541-how-to-not-leave-trailing-whitespace-using-your-editor-or-git
 [39]: https://stackoverflow.com/a/19723478/7152658
+[40]: https://rogerdudler.github.io/git-guide/index.zh.html
+[41]: https://stackoverflow.com/questions/9794931/keep-file-in-a-git-repo-but-dont-track-changes
+[42]: https://stackoverflow.com/questions/18570926/do-git-update-index-assume-unchanged-rules-propagate-to-clients-on-pull

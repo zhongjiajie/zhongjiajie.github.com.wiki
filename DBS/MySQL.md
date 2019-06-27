@@ -47,6 +47,10 @@ skip-name-resolve
   * **Maximum size a single column can occupy, is different before and after MySQL 5.0.3**: Values in VARCHAR columns are variable-length strings. The length can be specified as a value from 0 to 255 before MySQL 5.0.3, and 0 to **65,535** in 5.0.3 and later versions. The effective maximum length of a VARCHAR in MySQL 5.0.3 and later is subject to the maximum row size (65,535 bytes(65K), which is shared among all columns) and the character set used.*However, note that the limit is lower if you use a multi-byte character set like utf8 or utf8mb4: VARCHAR(21844) CHARACTER SET utf8*
   * **Use TEXT types inorder to overcome row size limit.**: The four TEXT types are TINYTEXT, TEXT, MEDIUMTEXT, and LONGTEXT. These correspond to the four BLOB types and have the same maximum lengths and storage requirements.
 
+### bool
+
+mysql可以在ddl的时候设置bool类型,但是mysql解释器会将其转译成`tinyint(1)`,也可以使用`bit`类型实现,[参考][18]
+
 ## 数据导入导出
 
 ```sql
@@ -125,23 +129,23 @@ sh -c 'exec mysqldump test -uroot -p"$MYSQL_ROOT_PASSWORD"' \
 
 ## 索引
 
-* `关于索引的比喻`: 索引就好比一本书的目录，它会让你更快的找到内容，显然目录(索引)并不是越多越好，假如这本书1000页，有500也是目录，它当然效率低，目录是要占纸张的,而索引是要占磁盘空间的
+* `关于索引的比喻`: 索引就好比一本书的目录,它会让你更快的找到内容,显然目录(索引)并不是越多越好,假如这本书1000页,有500也是目录,它当然效率低,目录是要占纸张的,而索引是要占磁盘空间的
 * `概念`:
 * `mysql索引两种主要结构`:
   * `hash`: hash索引在mysql比较少用,他以把数据的索引以hash形式组织起来,因此当查找某一条记录的时候,速度非常快.但是因为是hash结构,每个键只对应一个值,而且是散列的方式分布.所以他并**不支持范围查找和排序**等功能.
   * `B+树`: b+tree是mysql使用**最频繁**的一个索引数据结构,数据结构以**平衡树**的形式来组织,因为是树型结构,所以更适合用来**处理排序 范围查找**等功能.相对hash索引,B+树在查找单条记录的速度虽然比不上hash索引,但是因为更适合排序等操作,所以他更受用户的欢迎.毕竟不可能只对数据库进行单条记录的操作.
 * `常见的索引`:
-  * `普通索引(INDEX)`: 最基本的索引，没有任何限制**可以有重复**,对数据按照索引的规则进行排序,加快查询速度.`ALTER TABLE table_name ADD INDEX index_name(column_name)`
-  * `唯一索引(UNIQUE)`: 与**普通索引**类似，不同的就是,索引列的值必须**唯一**，但**允许有空值**.`ALTER TABLE table_name ADD UNIQUE(column_name)`
-  * `主键索引(PRIMARY KEY)`: 它是一种特殊的唯一索引，**不允许有空值**.`ALTER TABLE table_name ADD PRIMARY KEY(column_name)`
-  * `全文索引(FULLTEXT)`: 仅可用于`MyISAM`表，针对较大的数据，生成全文索引很耗时好空间.`ALTER TABLE table_name ADD FULLTEXT(column_name)`
-  * `组合索引(INDEX)`: 为了更多的提高mysql效率可建立组合索引，遵循**最左前缀**原则.`ALTER TABLE table_name ADD INDEX index_name(column1, column2, column3)`
+  * `普通索引(INDEX)`: 最基本的索引,没有任何限制**可以有重复**,对数据按照索引的规则进行排序,加快查询速度.`ALTER TABLE table_name ADD INDEX index_name(column_name)`
+  * `唯一索引(UNIQUE)`: 与**普通索引**类似,不同的就是,索引列的值必须**唯一**,但**允许有空值**.`ALTER TABLE table_name ADD UNIQUE(column_name)`
+  * `主键索引(PRIMARY KEY)`: 它是一种特殊的唯一索引,**不允许有空值**.`ALTER TABLE table_name ADD PRIMARY KEY(column_name)`
+  * `全文索引(FULLTEXT)`: 仅可用于`MyISAM`表,针对较大的数据,生成全文索引很耗时好空间.`ALTER TABLE table_name ADD FULLTEXT(column_name)`
+  * `组合索引(INDEX)`: 为了更多的提高mysql效率可建立组合索引,遵循**最左前缀**原则.`ALTER TABLE table_name ADD INDEX index_name(column1, column2, column3)`
   * 主键和唯一索引的区别:
-    * 主键是一种约束，唯一索引是一种索引，两者**本质**上是不同的
+    * 主键是一种约束,唯一索引是一种索引,两者**本质**上是不同的
     * 主键创建后一定包含一个唯一性索引,称为主键索引
-    * 一个表最多只能创建一个主键，但可以创建多个唯一索引
-    * 主键更适合那些不容易更改的唯一标识，如自动递增列、身份证号
-    * 主键可以被其他表引用为外键，而唯一索引不能
+    * 一个表最多只能创建一个主键,但可以创建多个唯一索引
+    * 主键更适合那些不容易更改的唯一标识,如自动递增列、身份证号
+    * 主键可以被其他表引用为外键,而唯一索引不能
 * 通过alter命令增加索引
 
   ```sql
@@ -169,11 +173,32 @@ create user 'username'@'localhost' identified by 'password';  -- 如果想要都
 -- 刷新
 flush privileges;
 -- 新建数据库并指定数据库编码以及字符序 CHARSET指定数据库编码 COLLATE指定字符序
--- mysql的字符序遵从命名惯例。以_ci(表示大小写不敏感)，以_cs(表示大小写敏感)，以_bin(表示用编码值进行比较)
+-- mysql的字符序遵从命名惯例。以_ci(表示大小写不敏感),以_cs(表示大小写敏感),以_bin(表示用编码值进行比较)
 create database test DEFAULT CHARSET utf8 COLLATE utf8_general_ci;
 ```
 
 ### 创建表
+
+通用的方式
+
+```sql
+CREATE [TEMPORARY] TABLE [IF NOT EXISTS] tbl_name
+    (create_definition,...)
+    [table_options]
+    [partition_options]
+
+CREATE [TEMPORARY] TABLE [IF NOT EXISTS] tbl_name
+    [(create_definition,...)]
+    [table_options]
+    [partition_options]
+    [IGNORE | REPLACE]
+    [AS] query_expression
+
+CREATE [TEMPORARY] TABLE [IF NOT EXISTS] tbl_name
+    { LIKE old_tbl_name | (LIKE old_tbl_name) }
+```
+
+例子
 
 ```sql
 CREATE TABLE person (
@@ -183,13 +208,41 @@ CREATE TABLE person (
 );
 ```
 
+### 删除表
+
+一般的语法
+
+```sql
+DROP [TEMPORARY] TABLE [IF EXISTS]
+    tbl_name [, tbl_name] ...
+    [RESTRICT | CASCADE]
+```
+
 ## DML
 
 * insert 多条记录 `insert into table_name values (1),(2),(3),(4),(5);`
 * Mysql条件语句in与or效率对比:
-  * 如果in和or所在列*有索引或者主键*的话，or和in没啥差别，*执行计划*和执行时间都几乎一样
-  * 如果in和or所在列*没有索引*的话，性能差别就很大了,in胜出
-* 查看执行计划: `explain <sql-statement>`
+  * 如果in和or所在列*有索引或者主键*的话,or和in没啥差别,*执行计划*和执行时间都几乎一样
+  * 如果in和or所在列*没有索引*的话,性能差别就很大了,in胜出
+
+### 查看执行计划
+
+查看sql语句的执行计划使用: `explain <sql-statement>`,返回字段对应的类型如下,[详情见][16]:
+
+| Column        | JSON Name     | Meaning                                                                   |
+| ------------- | ------------- | ------------------------------------------------------------------------- |
+| id            | select_id     | The **SELECT** identifier                                                 |
+| select_type   | None          | The **SELECT** type                                                       |
+| table         | table_name    | The table for the output row                                              |
+| partitions    | partitions    | The matching partitions                                                   |
+| type          | access_type   | The join type **从好到差的连接类型为const、eq_reg、ref、range、indexhe和all** |
+| possible_keys | possible_keys | The possible indexes to choose                                            |
+| key           | key           | The index actually chosen                                                 |
+| key_len       | key_length    | The length of the chosen key                                              |
+| ref           | ref           | The columns compared to the index                                         |
+| rows          | rows          | Estimate of rows to be examined                                           |
+| filtered      | filtered      | Percentage of rows filtered by table condition                            |
+| Extra         | None          | Additional information                                                    |
 
 ### 基本运算
 
@@ -200,11 +253,11 @@ CREATE TABLE person (
 
 ### 相关函数
 
-* `last_insert_id()`:表中含自增字段(auto_increment)，向表insert一条记录后，可以调用`last_insert_id()`来获得最近insert的那行记录的自增字段值
-  * 向含auto_increment字段的表中正常插入一条记录后，last_insert_id()会返回表中自增字段的当前值
-  * 若在同一条insert语句中插入多行`insert into table_name(col_a, col_b) values('aa', 'bb'), ('aaa', 'bbb')`，则last_insert_id()返回的自增字段的"当前值"只在旧值的基础上加1，这与事实不符,应该会是增加插入的条数
+* `last_insert_id()`:表中含自增字段(auto_increment),向表insert一条记录后,可以调用`last_insert_id()`来获得最近insert的那行记录的自增字段值
+  * 向含auto_increment字段的表中正常插入一条记录后,last_insert_id()会返回表中自增字段的当前值
+  * 若在同一条insert语句中插入多行`insert into table_name(col_a, col_b) values('aa', 'bb'), ('aaa', 'bbb')`,则last_insert_id()返回的自增字段的"当前值"只在旧值的基础上加1,这与事实不符,应该会是增加插入的条数
   * 指定自增id的值后last_insert_id()的值不变,`insert into table_name(id, name) values(11, 'test3');`如果此时id是auto_increment但是值指定,则last_insert_id的值不变
-  * 如果sql语句执行出错，事务因执行出错回滚，则last_insert_id()的值不会恢复到事务执行前的那个值
+  * 如果sql语句执行出错,事务因执行出错回滚,则last_insert_id()的值不会恢复到事务执行前的那个值
 * order by rand(): You cannot use a column with RAND() values in an ORDER BY clause, because ORDER BY would evaluate the column multiple times.
 * 日期加减相应的值: `date(date_add("date_time", INTERVAL -1 DAY))`
 * select正则字段,mysql 8.0之前不支持,如果8.0之前需要使用可以通过`length`及`location`方法合并使用`select CAST(RIGHT(url, LENGTH(url) - 3 - LOCATE('&id=', url)) from table_name`
@@ -297,11 +350,11 @@ where t1.col1 = '2017-09-20'
 
 ### replace
 
-一个表建立了唯一索引,当我们再向这个表中使用已经存在的键值insert一条记录，那将会抛出一个主键冲突的错误。如果想要用新记录的值来覆盖原来的记录值。方法一是使用`delete`语句删除原先的记录，然后再使用insert新的记录。方法二是使用`replace`语句。
+一个表建立了唯一索引,当我们再向这个表中使用已经存在的键值insert一条记录,那将会抛出一个主键冲突的错误。如果想要用新记录的值来覆盖原来的记录值。方法一是使用`delete`语句删除原先的记录,然后再使用insert新的记录。方法二是使用`replace`语句。
 
-使用`replace`插入一条记录时，如果不重复，replace就和insert的功能一样，如果有重复记录，REPLACE就使用新记录的值来替换原来的记录值。使用REPLACE的最大好处就是可以将delete和insert合二为一，形成一个原子操作。这样就可以不必考虑在同时使用DELETE和INSERT时添加事务等复杂操作了。
+使用`replace`插入一条记录时,如果不重复,replace就和insert的功能一样,如果有重复记录,REPLACE就使用新记录的值来替换原来的记录值。使用REPLACE的最大好处就是可以将delete和insert合二为一,形成一个原子操作。这样就可以不必考虑在同时使用DELETE和INSERT时添加事务等复杂操作了。
 
-**注意:**在使用REPLACE时，表中必须有唯一索引，而且这个索引所在的字段不能允许空值，否则REPLACE就和INSERT完全一样的
+**注意:**在使用REPLACE时,表中必须有唯一索引,而且这个索引所在的字段不能允许空值,否则REPLACE就和INSERT完全一样的
 
 ```sql
 # 单条记录
@@ -312,8 +365,8 @@ replace into users(id, name, age) values(123, '赵本山', 50), (134,'mary',15);
 
 ## FAQ
 
-* 使用mysqldump时报错 Warning: World-writable config file '/etc/mysql/my.cnf' is ignored，是使用 docker-compose 运行 mysql 的，在[这里][15]看到是配置文件的权限不对，对外部卷的配置文件进行修改 `sudo chmod 0644 /etc/mysql/my.cnf`,重启 mysql 后正常运行
-* 用`load data infile`导入数据报错： **The MySQL server is running with the --secure-file-priv option so it cannot execute this statement**，最简单的方法是增加一个`local`关键字`load data local infile`
+* 使用mysqldump时报错 Warning: World-writable config file '/etc/mysql/my.cnf' is ignored,是使用 docker-compose 运行 mysql 的,在[这里][15]看到是配置文件的权限不对,对外部卷的配置文件进行修改 `sudo chmod 0644 /etc/mysql/my.cnf`,重启 mysql 后正常运行
+* 用`load data infile`导入数据报错： **The MySQL server is running with the --secure-file-priv option so it cannot execute this statement**,最简单的方法是增加一个`local`关键字`load data local infile`
 * `local data local infile`报错：`The used command is not allowed with this MySQL version` [MySQL: Enable LOAD DATA LOCAL INFILE][3]
 * 查看mysql的警告： `show warnings;`
 * 求表里分组的最大值的记录: [SQL select only rows with max value on a column][4]
@@ -407,6 +460,20 @@ for (Map m : hourStats) {
 }
 ```
 
+### 主键和唯一索引的区别
+
+[difference-between-key-primary-key-unique-key-and-index-in-mysql][17]
+
+* 主键不**能为空**,唯一所以可以为空
+* 一张表只能定义**一个**主键,但是多个唯一索引
+
+### in和exists的区别
+
+**in**是把外表和内表作hash连接,而e**xists**是对外表作loop循环,每次loop循环再对内表进行查询.不能认为exists比in的效率高
+
+* 如果查询的两个表大小相当,那么用in和exists差别不大
+* 如果两个表中一个较小一个较大,则子查询表大的用exists,子查询表小的用in
+
 ## Ref
 
 * [st-How should I tackle --secure-file-priv in MySQL][1]
@@ -428,3 +495,6 @@ for (Map m : hourStats) {
 [13]: https://dev.mysql.com/doc/
 [14]: https://dev.mysql.com/doc/refman/5.7/en/column-count-limit.html
 [15]: https://ubuntuforums.org/showthread.php?t=1811158
+[16]: https://dev.mysql.com/doc/refman/8.0/en/explain-output.html
+[17]: https://stackoverflow.com/questions/3844899/difference-between-key-primary-key-unique-key-and-index-in-mysql
+[18]: https://stackoverflow.com/a/289759/7152658
