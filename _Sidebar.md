@@ -1,130 +1,24 @@
-[[Home]]
-
-- Apache
-  - Airflow
-    - [[Airflow-contrib]]
-    - [[Airflow-dev]]
-    - [[Airflow-user]]
-    - [[How-to-join-airflow-slack-china]]
-  - Hadoop
-    - [[HDFS]]
-    - [[MapReduce]]
-  - Hive
-    - [[Beeline教程]]
-    - [[HIVE-ddl]]
-    - [[HIVE-dml]]
-    - [[HIVE基础]]
-    - [[Hive之UDF及MR]]
-  - Spark
-    - [[spark-on-yarn]]
-    - [[spark-sql]]
-  - [[Ambari]]
-  - [[Apache指南]]
-  - [[Parquet]]
-  - [[Yarn]]
-  - [[Zookeeper]]
-  - [[本地测试环境启动备忘]]
-- BigData-expect-apache
-  - Elasticsearch
-    - [[Es-basic]]
-    - [[Es-test]]
-    - [[Es-基础文档学习]]
-    - [[Es-性能相关]]
-  - [[Datax]]
-- CS-else
-  - 数据结构和算法
-    - [[数据结构与算法]]
-  - 机器学习
-    - [[ml常用shell命令]]
-  - [[Postman]]
-  - [[Shadowsocks]]
-  - [[Tool]]
-  - [[架构相关]]
-  - [[计算机基础]]
-- Container
-  - [[Docker]]
-  - [[Docker从入门到实践]]
-- DBS
-  - book
-    - [[SQL必知必会]]
-  - [[MongoDB]]
-  - [[MySQL]]
-  - [[Oracle]]
-  - [[Redis]]
-  - [[SQL]]
-  - [[数据仓库]]
-- Git
-  - [[Git-cli]]
-  - [[Github-help]]
-  - [[Github-page]]
-- IDE
-  - [[DataGrip]]
-  - [[IntelliJ-IDEA]]
-  - [[Jetbrains-git图形化]]
-  - [[PyCharm]]
-  - [[vscode]]
-- Java
-  - [[Gradle]]
-  - [[JAVA基础]]
-  - [[JAVA基础学习笔记]]
-  - [[JAVA学习资源]]
-  - [[JVM]]
-  - [[Java-日志]]
-  - [[Lombok]]
-  - [[Maven]]
-  - [[MyBatis]]
-  - [[Spring-boot]]
-- Linux
-  - book
-    - [[Linux工具快速教程]]
-    - [[The-Linux-Command-Line]]
-    - [[shell编程范例]]
-  - [[Linux系统相关]]
-  - [[shell命令-按关键字]]
-  - [[shell命令-按功能]]
-  - [[ubuntu常用软件安装和配置]]
-  - [[vim相关操作]]
-- Python
-  - Python-数据结构
-    - [[Python-dict]]
-    - [[Python-list]]
-    - [[Python-set]]
-    - [[Python-str]]
-    - [[Python-tuple]]
-  - Python-标准库
-    - [[Python-collections]]
-    - [[Python-flake8]]
-    - [[Python-functools]]
-    - [[Python-future]]
-    - [[Python-itertool]]
-    - [[Python-logging]]
-    - [[Python-math]]
-    - [[Python-operator]]
-    - [[Python-os]]
-    - [[Python-random]]
-    - [[Python-re]]
-    - [[Python-shutil]]
-    - [[Python-tempfile]]
-    - [[Python-unittest]]
-    - [[Python-warning]]
-  - Python-第三方库
-    - [[Python-doctest]]
-    - [[Python-pylint]]
-    - [[Python-requests]]
-    - [[Python-zope.deprecation]]
-  - book
-    - [[python-books]]
-  - [[Python-FAQ]]
-  - [[Python-import]]
-  - [[Python-pip]]
-  - [[Python-range-and-xrange]]
-  - [[Python-内置函数]]
-  - [[Python-异常]]
-  - [[Python-时间相关]]
-  - [[Python-类]]
-  - [[Python-装饰器]]
-  - [[Python-迭代器和生成器]]
-  - [[Python-魔术方法]]
-- Web
-  - [[HTTP请求]]
-  - [[Restful_api]]
+Apache
+- Airflow
+  - [[Airflow-contrib]]
+  - [[Airflow-dev]]
+  - [[Airflow-user]]
+  - [[How-to-join-airflow-slack-china]]
+- Hadoop
+  - [[HDFS]]
+  - [[MapReduce]]
+- Hive
+  - [[Beeline教程]]
+  - [[HIVE-ddl]]
+  - [[HIVE-dml]]
+  - [[HIVE基础]]
+  - [[Hive之UDF及MR]]
+- Spark
+  - [[spark-on-yarn]]
+  - [[spark-sql]]
+- [[Ambari]]
+- [[Apache指南]]
+- [[Parquet]]
+- [[Yarn]]
+- [[Zookeeper]]
+- [[本地测试环境启动备忘]]
