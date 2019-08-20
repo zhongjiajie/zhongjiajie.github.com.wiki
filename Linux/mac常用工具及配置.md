@@ -1,5 +1,11 @@
 # mac常用工具及配置
 
+## Todo
+
+* PDF浏览器要不要
+* 设置默认是列表的形式显示
+* 电量提醒
+
 ## 必要配置相关
 
 * 默认显示全部文件: 命令行中运行`defaults write com.apple.finder AppleShowAllFiles YES`
@@ -12,6 +18,11 @@
 * 全键盘控制模式: 用于弹窗时使用键盘切换选项`System Preferences->Keyboard->Shortcuts->All controls`
 * 配置hot Corners: 鼠标移动屏幕四个角落时能触发指定效果`System Preferences->Desktop & Screen Saver->Screen Saver->Hot Corners`
 * 调整屏幕分辨率: `System Preferences->Displays->Display->Scaled`
+* 显示finder路径: `Finder->view->Show Path Bar`
+* 显示finder打开的全部tab: `Finder->view->Show Tab Bar`
+* 显示finder的状态栏: `Finder->view->Show Status Bar`
+* 设置更短的密码: 命令行运行`pwpolicy -clearaccountpolicies`然后输入密码,最后使用`passwd`配置新密码
+* 删除mac默认的输入法: [查看这里][11]
 
 ## 相关快捷键
 
@@ -22,6 +33,30 @@
 * 显示或者隐藏隐藏文件: `command + shift + .`
 * 调节键盘背光情况: `fn + F5/F6`
 * finder中返回上一层目录: `command+方向上键` 进入下一层目录: `command+方向下键`
+* 显示finder打开的全部Tab: `shift + command + \`
+
+### 命令行快速编辑快捷键
+
+[参见][13]
+
+| 操作 | 快捷键 |
+| ------ | ------ |
+| 重新定位插入点 | 在按住 Option 键的同时将指针移到新的插入点 |
+| 将插入点移到行的开头 | Control-A |
+| 将插入点移到行的结尾 | Control-E |
+| 将插入点前移一个字符 | 右箭头键 |
+| 将插入点后移一个字符 | 左箭头键 |
+| 将插入点前移一个字词 | Option-右箭头键 |
+| 将插入点后移一个字词 | Option-左箭头键 |
+| 删除到行的开头 | Control-U |
+| 删除到行的结尾 | Control-K |
+| 向前删除到字词的结尾 | Option-D（这个自己修改） |
+| 向前删除到字词的开头 | Control-W (这个自己修改的 原文是向后删除) |
+| 删除一个字符 | Delete |
+| 向前删除一个字符 | 向前删除（或使用 Fn-Delete） |
+| 转置两个字符 | Control-T |
+
+注意: 向前向后如果使用item2会导致Option-左右箭头键的快捷方式失效,这时可以自定义快捷键实现和原始terminal一样的功能,参考[ITerm2快捷键配置](#ITerm2快捷键配置)
 
 ### chrome快捷键
 
@@ -40,7 +75,8 @@
 
 #### rime配置相关
 
-[官网配色推荐][7]
+* [官网配色推荐][7]
+* 我使用的配色
 
 ```yaml
 style:
@@ -95,6 +131,10 @@ Dash是一个API文档浏览器,以及代码片段管理工具,查API文档操�
 
 ### 数据库相关
 
+#### datagrip
+
+关系型数据库非常常用的一个工具
+
 #### mysql-client
 
 [参考][8]
@@ -102,6 +142,14 @@ Dash是一个API文档浏览器,以及代码片段管理工具,查API文档操�
 * 安装`brew install mysql-client`
 * 检查`ls /usr/local/opt/mysql-client/bin`
 * 配置到环境变量`.zshrc`或者`.bashrc` `export PATH="/usr/local/opt/mysql-client/bin:$PATH"`
+
+#### Redis Desktop Manager(RDM)
+
+个人发行的客户端,目前要收费,但是网上可以找到不用收费的版本
+
+#### dbeaver
+
+数据库建模工具,直接去官网下载dmg文件或者使用cask下载`brew cask install dbeaver-community`
 
 ### 命令行相关
 
@@ -130,6 +178,15 @@ Dash是一个API文档浏览器,以及代码片段管理工具,查API文档操�
 * 切换tab: `command + <对应的number>`
 * 重命名tab: `command + i`
 
+##### ITerm2快捷键配置
+
+* [Use option work on jump forwards / backwards words in iTerm 2, on OS X][12]
+* 想要实现[向后删除一个单词][14]
+
+### 机场
+
+一般的机场是使用`shadowsocksx-ng-r8`,但是还是要按照机场的配置来配置比较好
+
 ### SizeUp
 
 窗口管理软件,将整个屏幕切成对应的窗口
@@ -147,6 +204,16 @@ Dash是一个API文档浏览器,以及代码片段管理工具,查API文档操�
 时间屏保,官网下载
 
 * 如果想要不显示小的时间可以将屏保中的**show with clock**去掉
+
+### apple下载
+
+* 微信
+* qq
+* 网易云音乐
+* wps
+* slack
+* imovie
+* iwork
 
 ## FAQ
 
@@ -188,6 +255,32 @@ Dash是一个API文档浏览器,以及代码片段管理工具,查API文档操�
 
 `System Preferences -> general -> default web browser`
 
+### 系统相关的问题
+
+#### 如果删除mac上的管理员
+
+[如果删除mac上的管理员][9]
+
+#### 更改 macOS 用户帐户和个人文件夹的名称
+
+[更改 macOS 用户帐户和个人文件夹的名称][10]
+
+### app系统通知
+
+所有的App系统通知都可以通过`System preference -> Notifications`选择对应的App设置对应的通知类型完成,如:
+
+* 网易云: 下一首歌曲提示
+* 微信: 接收通知提醒, 及详细内容提醒
+* slack: 接收内容提醒
+
+### MacBook Pro休眠掉电问题
+
+参考[这里][15]
+
+### 如何清洗mac
+
+[如何清洁 Apple 产品][16]
+
 ---
 
 [1]: https://mirrors.tuna.tsinghua.edu.cn/help/homebrew/
@@ -198,3 +291,11 @@ Dash是一个API文档浏览器,以及代码片段管理工具,查API文档操�
 [6]: https://superuser.com/a/1160589
 [7]: https://www.v2ex.com/t/413553
 [8]: https://stackoverflow.com/a/55692783/7152658
+[9]: https://discussionschinese.apple.com/thread/6338
+[10]: https://support.apple.com/zh-cn/HT201548
+[11]: https://discussionschinese.apple.com/thread/140140900
+[12]: https://coderwall.com/p/h6yfda/use-and-to-jump-forwards-backwards-words-in-iterm-2-on-os-x
+[13]: https://support.apple.com/zh-cn/guide/terminal/trmlshtcts/mac
+[14]: https://apple.stackexchange.com/a/316087/333614
+[15]: https://www.v2ex.com/t/361578#reply5
+[16]: https://support.apple.com/zh-cn/HT204172#portables

@@ -104,6 +104,12 @@ recommends using HiveServer2 and a JDBC client (such as Beeline) as the **primar
 
 `beeline -u jdbc:hive2://host:10000/default --outputformat=[table/vertical/csv/tsv/dsv/csv2/tsv2]`可以设置相应的outputformat,详细输出例子见[beeline-outputformat][6]
 
+## FAQ
+
+### 命令行导入文件
+
+`LOAD DATA LOCAL INPATH './examples/files/kv2.txt' OVERWRITE INTO TABLE table_name PARTITION (ds='2008-08-15');`
+
 ## Ref
 
 * [SQLLine CLI][1]

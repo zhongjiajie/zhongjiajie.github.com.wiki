@@ -74,6 +74,8 @@
 * 感谢提出这个想法: thanks for brining this up
 * 通过某人澄清: Clarify with someone
 * 如果我错了请指正: Correct me if I'm wrong
+* 谢谢你保持警惕: Thanks for being vigilant
+* 对这个更改没有太强力的建议: Don't have very strong opinion on whether to change the context like this
 
 #### 缩写
 
@@ -99,18 +101,9 @@
 * `fork:true`: 被fork过
 * `minitest filename:test_helper path:test language:ruby`: 在test目录中搜索包含minitest且文件名匹配"test_helper"的ruby代码
 
-### 参与问题讨论和pr
+## FAQ
 
-* 如何参加到github社区的讨论,并提交pr的模块: [Collaborating with issues and pull requests][15]
-
-#### 将别人的pr拉到自己的分支
-
-[github help-Checking out pull requests locally][20]
-
-* `git fetch origin pull/ID/head:BRANCHNAME`: 将PR拉取到本地
-* `git checkout BRANCHNAME`: 切换到本地分支
-
-#### review PR
+### review PR
 
 [github help-Reviewing proposed changes in a pull request][16]是关于如何对别的pr进行review和discuss的部分.其流程大致是(review目前仅支持单行的review,显示的内容是选中行及选中行的前三行):
 
@@ -128,6 +121,25 @@
   * Approve: 提交review,并且同一合并pr.Select Approve to submit your feedback and approve merging the changes proposed in the pull request.
   * Request changes: 要完成你的反馈才能将pr合并到分支中.Select Request changes to submit feedback that must be addressed before the pull request can be merged.
 * 点击*Submit review*
+
+### 怎么在review中引用多行代码
+
+根据[How to select/comment on a range of lines in github pull request][22]得知,目前github暂不支持这个功能
+
+### 参与问题讨论和pr
+
+* 如何参加到github社区的讨论,并提交pr的模块: [Collaborating with issues and pull requests][15]
+
+#### 将别人的pr拉到自己的分支
+
+[github help-Checking out pull requests locally][20]
+
+* `git fetch origin pull/ID/head:BRANCHNAME`: 将PR拉取到本地
+* `git checkout BRANCHNAME`: 切换到本地分支
+
+### 创建一个draft的PR
+
+[如何创建draft-PR][21]: 创建成为draft的PR不能被merge,直到将这个PR的Draft标签去掉
 
 ---
 
@@ -151,3 +163,5 @@
 [17]: https://help.github.com/articles/creating-a-permanent-link-to-a-code-snippet/?from=singlemessage&isappinstalled=0
 [19]: https://github.com/apache/airflow/pull/4457
 [20]: https://help.github.com/en/articles/checking-out-pull-requests-locally
+[21]: https://github.blog/2019-02-14-introducing-draft-pull-requests/
+[22]: https://stackoverflow.com/a/51286724/7152658

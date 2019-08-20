@@ -1,5 +1,18 @@
 # spark-sql
 
+## DDL
+
+* 删除非空数据库: `drop database <DATABASE> if exists cascade`
+
+## NaN值
+
+在字段类型是`float`以及`double`的时候对`not-a-number (NaN)`进行了特殊的处理
+
+* NaN = NaN returns true.
+* In aggregations, all NaN values are grouped together.
+* NaN is treated as a normal value in join keys.
+* NaN values go last when in ascending order, larger than any other numeric value.
+
 ## FAQ
 
 * 缓存表,实现hive的`with <table_name> as (<select clause>)`,两者都只对当前session有效,spark最好手动删除cache表,hive with clause会在当前session退出的时候自动注销with创建的表.

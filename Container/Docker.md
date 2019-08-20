@@ -105,6 +105,50 @@ Copy files/folders between a container and the local filesystem.
 
 ## Dockerfile
 
+### multi-stage build
+
+Dockerfile 的 multi-stage build 属性允许你创建更小的镜像,更好的使用cache,为每个特定的镜像编写更加小的entrypoint,了解更多查看[这里][23]
+
+```Dockerfile
+# 在dockerfile文件中指定镜像的版本 可以在构建镜像时使用 `--build-arg UBUNTU_VERSION=value` 修改镜像的版本
+# 如果么有传对应的值 则会以默认的版本(18.6)进行构建
+ARG UBUNTU_VERSION=18.6
+
+# 可以对当前的 stage 进行别名方便后面的 stage 调用
+FROM ubuntu:${UBUNTU_VERSION} AS base
+RUN apt-get update && apt-get install git
+
+# 可以从之前的 stage 中来
+FROM base AS src1
+RUN git clone …
+
+FROM alpine
+# --from 可以直接从已有的镜像中拿对应的值
+# 也可以使用之前已经完成的stage,如 `--from=base`
+COPY --from=linuxkit/ca-certificates / /
+
+# 可以使用更加有意义的别名 如对 release 镜像衍生出 dev-env test 镜像分别用于开发和测试
+FROM scratch AS release
+FROM golang:alpine AS dev-env
+COPY --from=release / /
+ENTRYPOINT ["ash"]
+FROM golang:alpine AS test
+COPY --from=release / /
+RUN go test …
+```
+
+#### 先编译然后复制编译后的值
+
+```Dockerfile
+FROM nodejs as builder
+WORKDIR /usr/src/app
+COPY . .
+RUN npm build
+
+FROM nginx
+COPY --from=builder /usr/src/app/build/ /nginx_home
+```
+
 ## docker-compose
 
 ### ulimits
@@ -132,6 +176,14 @@ Copy files/folders between a container and the local filesystem.
 * [docker Hub Automated Build with specify tag][10]
 * docker build如果上一次运行成功,下次再运行会直接使用cache,`docker build --no-cache`可以指定不使用cache,[How to force docker for clean build of an image][12]
 * docker默认的registry地址`https://index.docker.io/v1/`,可以通过`docker info | grep -i registry`得到docker中所有的信息.如果国内镜像仓库中部分镜像没有更新(例如自己编译的镜像没有及时更新),`docker pull registry.hub.docker.com/library/busybox`
+
+### 不要以root用户运行容器
+
+docker的其中一个最佳实践就是不要已root用户运行容器,因为容器中的root和宿主机中的root(uid 0)是同一个,这意味着在容器用户可以对宿主机文件目录进行读写,这样会导致很多可能的问题.相见[这里][22]
+
+### docker模拟网址
+
+[play-with-docker][21]: t’s an online playground where you can test all the latest Docker features without having to install anything locally
 
 ## Tips
 
@@ -209,3 +261,6 @@ Copy files/folders between a container and the local filesystem.
 [18]: https://docs.docker.com/engine/reference/commandline/system_prune
 [19]: https://stackoverflow.com/a/50217666/7152658
 [20]: https://blog.adriel.co.nz/2018/01/25/change-docker-data-directory-in-debian-jessie
+[21]: https://labs.play-with-docker.com/
+[22]: https://medium.com/better-programming/running-a-container-with-a-non-root-user-e35830d1f42a
+[23]: https://medium.com/@tonistiigi/advanced-multi-stage-build-patterns-6f741b852fae

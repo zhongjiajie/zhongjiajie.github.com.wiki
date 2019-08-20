@@ -222,6 +222,19 @@ grep -v 'pattern' jvm.log
 * `-n`: --line-number 查看匹配中的行号 从1开始`grep -n 'pattern' filename`
 * `-q`: --quiet, --silent,静默输出如果命令运行成功返回0,失败则返回非0值.一般用于条件测试`grep -q 'pattern' filename`
 
+## chown
+
+更改文件和文件夹拥有者
+
+* `chown -R username:groupname directory`: 更改directory目录所有文件和文件夹至用户`username:groupname`
+
+## chmod
+
+更改文件夹读写权限
+
+* `chmod 777 directory`: 更改directory目录为777读写权限
+* `chmod a+x directory`: 更改directory目录为进入和执行权限
+
 ## rsync
 
 ```sh
@@ -243,7 +256,24 @@ SYNOPSIS
        Usages with just one SRC arg and no DEST arg will list the source files instead of copying.
 ```
 
+## test
+
+测试条件是否成立
+
+```sh
+if test <condition>
+then
+    echo True
+else
+    echo false
+fi
+```
+
 ## FAQ
+
+### How to use find command to find all files with extensions from list
+
+`find /path/to -regex ".*\.\(jpg\|gif\|png\|jpeg\)" > log`
 
 ### leetcode-195 获取一个文件的第十行
 

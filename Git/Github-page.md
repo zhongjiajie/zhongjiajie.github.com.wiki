@@ -46,7 +46,7 @@ github page
 
 ```sh
 # 安装 hexo
-npm install hexo-cli -g
+h
 # 从 github clone 博客项目
 git clone git@github.com:zhongjiajie/zhongjiajie.github.com.git
 # 切换到源目录分支

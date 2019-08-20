@@ -68,10 +68,13 @@
 * `git checkout -- <FIELNAME>`: 撤销FILENAM的修改,(`--`很重要,如果没有就会变成切换分支),这里撤销修改有两个情况
   * FIELNAME已经添加到暂存区(stage)后,又作了修改,撤销修改就回到添加到暂存区(stage)后的状态
   * FIELNAME一直没有被放到暂存区(stage),撤销修改就回到和版本库状态
+* 撤销修改:
+  * `git checkout -- .`: 撤销当前目录的修改
+  * `git checkout -- /specific/path`: 撤销指定目录的修改
 
 ## fetch pull
 
-* [Git fetch和git pull区别][8]: fetch 只拉取远程commit数据，改变了remote里面的commit id，不会自动合并；pull拉取最新commit并将其merge
+* [Git fetch和git pull区别][8]: fetch 只拉取远程commit数据，改变了remote里面的commit id，不会自动合并；pull拉取最新commit并将其merge,简单的讲`git pull = git fetch + git merge`
 * fork项目开发,同步代码`git fetch upstream; git <merge|rebase> upstream/master; git push origin/master`: [Git fork 项目后，上游项目更新了 同时更新自己的项目][7]
 * 将origin/upstream的PR远端拉到本地review: `git fetch origin/upstream pull/ID/head:BRANCHNAME`
 
@@ -118,6 +121,10 @@
 * `git merge <BRANCH>`: 将BRANCH分支合并到当前分支
 * `git merge --ff-only <BRANCH>`: 将BRANCH分支仅以`fast-forward`的方式合并到当前分支
 * `git merge --allow-unrelated-histories <BRANCH>`: 允许将两个没有相关历史的分支进行合并
+* `--squash`的使用
+  * `git checkout master`: 切换到master
+  * `git merge --squash bugfix`: merge带上`squash`标识符,会将多个commit合并成一个commit
+  * `git commit`: 因为合并成一个commit,所以要重新commit一下,此时的commit信息是可编辑的
 
 ## rebase
 
@@ -178,7 +185,7 @@ diff显示两个版本之间的差异
 * `git diff HEAD^ HEAD`: 查看上次和上上次提交的差别
 * `git diff origin/branch-1 [filename]`: 比较branch-1本地分支和远端分支的区别
 * `git diff <commit_hash1> <commit_hash2>`: 比较同一分支上两个commit的diff
-* `git diff <branch1> <branch2>`: 比较两个分支上最新的提交的diff
+* `git diff <branch1>..<branch2>`: 比较两个分支上最新的提交的diff
 * `git diff --stat`: 查看简单的diff结果,以文件改变的数量显示
 * 查看两个分支的不同:
   * [查看修改了什么文件][32]: `git diff --name-status <BRANCH_ONE>..<BRANCH_TWO>`,如果是当前分支和master`git diff --name-status master`
@@ -187,6 +194,11 @@ diff显示两个版本之间的差异
 * `git diff --check`: 检查git中是否存在结尾的空格,[How to not leave trailing whitespace (using your editor or Git)][38],或者使用git的pre-commit钩子
 
 ## stash
+
+使用场景是:
+
+* 如果发现在上次提交中忘记了某些内容,并且已经开始在同一分支中处理下一个提交了
+* 在别的分支中工作时,接到非常紧急的需求需要快速完成
 
 stash将在工作目录(Working tree)和暂存区(staged index)的文件暂存起来.stash的存储方式是stack,所以最新的暂存信息会存储在最上面,`stash@{<stash_num>}`的值越小
 
@@ -263,7 +275,14 @@ git cherry-pick --quit
 git cherry-pick --abort
 ```
 
-* `-x`: 保留原来的commit hash,可以使得cherry-pick之后的hash码保持和原来分支中的一样,对于开源项目来说很重要方便检查整体cherry-pick情况
+* `-x`: 保留原来的commit hash,可以使得cherry-pick之后的hash码保持和原来分支中的一样,对于开源项目来说很重要方便检查整体cherry-pick情况,对公共分支来说非常重要
+
+## rev-parse
+
+Pick out and massage parameters
+
+* `git rev-parse --short HEAD`: 获取HEAD的短hash值
+* `git rev-parse --abbrev-ref HEAD`: 获取HEAD所属的分支名
 
 ## rm
 
@@ -330,6 +349,23 @@ git-update-index: Register file contents in the working tree to the index
 * 一般直接修改文件名就能使得git追踪到重命名
 * 也可以通过cli进行修改,重命名git追踪的文件`git mv <folder|file> <folder|file>`如果是更改大小写但是平台是不区分大小写的话要引入中间变量`git mv src_file tmp; git mv tmp dest_file`[In a Git repository, how to properly rename a directory][15]
 
+### 怎么写好commit message
+
+* [How to Write a Git Commit Message][43]
+
+### 获取当前的分支名
+
+* `git branch | grep \* | cut -d ' ' -f2`
+* `git rev-parse --abbrev-ref HEAD`
+
+### fork branch clone的区别
+
+[so-区别][44]
+
+* fork: 对存储仓库（repository）进行的远程的、服务器端的拷贝，从源头上就有所区别。复刻实际上不是 Git 的范畴。它更像是个政治/社会概念
+* clone: 是个对某个远程仓库的本地拷贝。克隆时，实际上是拷贝整个源存储仓库，包括所有历史记录和分支
+* branch: 是git的一种机制,处理单一存储仓库中的变更，并最终目的是用于与其他部分代码合并
+
 ---
 
 [1]: http://blog.csdn.net/u013068377/article/details/52168434
@@ -372,3 +408,5 @@ git-update-index: Register file contents in the working tree to the index
 [40]: https://rogerdudler.github.io/git-guide/index.zh.html
 [41]: https://stackoverflow.com/questions/9794931/keep-file-in-a-git-repo-but-dont-track-changes
 [42]: https://stackoverflow.com/questions/18570926/do-git-update-index-assume-unchanged-rules-propagate-to-clients-on-pull
+[43]: https://chris.beams.io/posts/git-commit/#seven-rules
+[44]: https://stackoverflow.com/questions/3329943/what-are-the-differences-between-git-branch-fork-fetch-merge-rebase-and-clon

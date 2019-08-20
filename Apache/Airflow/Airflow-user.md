@@ -248,6 +248,20 @@ for connection in conf.get('connection'):
 
 * [手动触发了任务之后是否会影响调度任务][27]
 
+### BashOperator调用shell模板渲染失败
+
+jinjia模板解析问题，调用shell脚本的时候，需要在*.sh后补一个空格，举例：
+
+```py
+task_id='01_onions_first_ready_collecion',
+bash_command='/bin/bash /home/test.sh ', #注意这后面有个空格
+dag=dag
+```
+
+### 渲染模板同时有变量和模板
+
+渲染模板中(如`BahsOperator`如果`command`)要使用`python`字符串命名变量的形式（如'{foo}_{bar}'.format(bar=bar, foo=foo),并且要用模板变量时，命令就要写成类似这样 'python {file} "{{{{ ds }}}}"'.format(file=file) 正常的字符串替换用一层`{}`，模板变量用四层`{}`。 另外一个小提示是，ds 这种时间变量两边要带上引号，否则2017-02-13 00:00:00的变量会被 shell 认为是两个参数， 当然这可不是 airflow 的锅。
+
 ## Ref
 
 * [解密 Airbnb 的数据流编程神器：Airflow 中的技巧和陷阱][3]

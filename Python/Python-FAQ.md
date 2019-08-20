@@ -1,5 +1,9 @@
 # Python-FAQ
 
+## python官方文档
+
+[Python Documentation contents][7]
+
 ## 相关概念
 
 * 交互式控制台:　Python相比静态语言最大的特点是有一个交互式控制台(REPL)(read-eval-print loop,读取、求值、输出的循环)
@@ -13,6 +17,16 @@
 ## 查看函数和属性
 
 * 内置方法，查看某个模块的属性和方法`dir(sys)`，查看方法的详情`help(sys)`
+
+## python下划线定义
+
+双下划线(dunder)
+
+* `_var`: 单前导下划线
+* `var_`: 单末尾下划线
+* `__var`: 双前导下划线
+* `__var__`: 双前导和末尾下划线
+* `_`: 单下划线
 
 ## 查看变量或者属性是否存在
 
@@ -52,6 +66,16 @@ else:
 ## 进制转换
 
 * 将10进制的20转成获取3进制: `int('20', base=3)`结果是6, 相当于`20 / 10 * 3 = 6`
+
+## 安装第三方包
+
+如果使用zsh安装第三方包,包名中有`[]`的话要使用引号引用`pip install 'requests[security]'`
+
+## 数据类型
+
+### int
+
+python3中纯粹的int类型没有没有界限,但是机器的最大值是有界限的,可以通过`sys.maxsize`,如果是python2的话则是`sys.maxint`
 
 ## 运算符
 
@@ -203,5 +227,7 @@ python3 -m http.server
 ---
 
 [1]: https://stackoverflow.com/questions/89228/calling-an-external-command-in-python
+[2]: https://stackoverflow.com/a/7604981/7152658
 [5]: https://stackoverflow.com/a/843293/7152658
 [6]: https://stackoverflow.com/a/230986/7152658
+[7]: https://docs.python.org/3/contents.html

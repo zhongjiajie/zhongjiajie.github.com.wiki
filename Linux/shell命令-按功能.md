@@ -308,6 +308,17 @@ listVar="1 2 3"
 for i in $listVar; do
     echo "$i"
 done
+
+
+## declare an array variable
+declare -a arr=("element1" "element2" "element3")
+## now loop through the above array
+for i in "${arr[@]}"
+do
+   echo "$i"
+   # or do whatever with individual element of the array
+done
+# You can access them using echo "${arr[0]}", "${arr[1]}" also
 ```
 
 ## 文件相关
@@ -775,7 +786,7 @@ chmod a+x exampleName.AppImage
 `alt + F4`: 关闭当前窗口
 
 `alt + tab`： 切换不用应用
-`alt + ``： 同一应用（多开）切换另一个独立窗口
+`alt + \``： 同一应用（多开）切换另一个独立窗口
 `alt + tab`： 同一应用（单开）切换另一个窗口
 ``
 
@@ -940,6 +951,56 @@ grep -c ^processor /proc/cpuinfo
 free -g
 ```
 
+### 修改echo的颜色输出并加提示
+
+```sh
+# color hint echo
+checho() {
+    # color
+    RED="\033[0;31m"
+    GREEN="\033[0;32m"
+    YELLOW="\033[1;33m"
+    # ... ADD MORE COLORS
+    NC="\033[0m"   # No Color
+
+    # hint
+    BIG="====>"
+    SMALL="  -->"
+
+    printf "${!1}${!2} ${3} ${NC}\n"
+}
+```
+
+### 获取当前运行文件的全路径
+
+```sh
+DIR="$( cd "$( dirname "${BASH_SOURCE[0]}" )" && pwd )"
+```
+
+### 判断命令行是否执行正确
+
+* [How to check if a command succeeded][19]
+
+```sh
+some_command
+if [ $? -eq 0 ]; then
+    echo OK
+else
+    echo FAIL
+fi
+```
+
+### 判断是否是子字符串
+
+* [How to check if a string contains a substring in Bash][20]
+
+```sh
+string='My long string'
+if [[ $string == *"My long"* ]]; then
+  echo "It's there!"
+fi
+```
+
 ---
 
 [1]: http://blog.csdn.net/mvpboss1004/article/details/55803557
@@ -960,3 +1021,5 @@ free -g
 [16]: https://unix.stackexchange.com/a/10602
 [17]: https://stackoverflow.com/a/8385669/7152658
 [18]: https://stackoverflow.com/a/46592486/7152658
+[19]: https://askubuntu.com/a/29379
+[20]: https://stackoverflow.com/a/229606/7152658

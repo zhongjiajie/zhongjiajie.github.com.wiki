@@ -947,6 +947,18 @@ if (i > p) {
 * i++ 先运算在赋值,例如 a=i++,先运算a=i,后运算i=i+1,所以结果是a==1
 * ++i 先赋值在运算,例如 a=++i,先运算i=i+1,后运算a=i,所以结果是a==2
 
+### 类型转换提醒
+
+Idea提醒: `Type safety: Unchecked cast from Object to HashMap`, 出现这个提醒的目的是为了保证**变量类型安全**,[参考这里][6]
+
+```java
+// 可以在报错提醒之前使用`@SuppressWarnings("unchecked")`解决
+@SuppressWarnings("unchecked")
+Map<String, Number> map = getMap();
+for (String s : map.keySet());
+for (Number n : map.values());
+```
+
 ### 为java的函数设置默认值
 
 [is it possible to declare default argument in java in string][5]
@@ -961,5 +973,6 @@ if (i > p) {
 [3]: https://stackoverflow.com/a/25642884/7152658
 [4]: https://blog.csdn.net/ithomer/article/details/7669843
 [5]: https://stackoverflow.com/a/23093356/7152658
+[6]: https://stackoverflow.com/a/509288/7152658
 [11]: https://stackoverflow.com/a/3571239/7152658
 [12]: https://stackoverflow.com/a/3886/7152658

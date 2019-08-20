@@ -116,3 +116,29 @@ working to the front*.  If maxsplit is given, at most maxsplit
 splits are done. If sep is not specified, any whitespace string
 is a separator.
 ```
+
+### find
+
+```py
+find(...)
+    S.find(sub [,start [,end]]) -> int
+
+    Return the lowest index in S where substring sub is found,
+    such that sub is contained within S[start:end].  Optional
+    arguments start and end are interpreted as in slice notation.
+
+    Return -1 on failure.
+```
+
+### rfind
+
+```py
+rfind(...)
+    S.rfind(sub [,start [,end]]) -> int
+
+    Return the highest index in S where substring sub is found,
+    such that sub is contained within S[start:end].  Optional
+    arguments start and end are interpreted as in slice notation.
+
+    Return -1 on failure.
+```

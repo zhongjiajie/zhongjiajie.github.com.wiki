@@ -48,6 +48,10 @@ rebase on master,即`git rebase master`: `VSC -> Git -> rebase`在onto中选择�
 
 有时候需要显示ide的空格,比如以缩进分块的python或者rst文件,路径如下: `Settings | Editor | General | Appearance | Show whitespace`,详情见[官网-Show whitespaces][3]
 
+## 善用下侧栏
+
+Jetbrains公司的下边栏可以实现很多功能, 如:`typo terminal database vcs`,要善于利用里面的功能
+
 ---
 
 [1]: https://stackoverflow.com/a/19034899/7152658

@@ -51,3 +51,13 @@ Map
   * HashMap是非线程安全的,HashTable是线程安全的
   * StringBuilder是非线程安全的,StringBuffer是线程安全的
   * `Collections.synchronizedMap`: 获取一个线程安全的集合 实现了Map接口 实际上操作的还是我们传入的HashMap实例
+
+## FAQ
+
+### int和double对象的比较
+
+可以使用对应的包装类对对象进行排序,如`Integer.compare`或者`Double.compare`,参考[这里][1]
+
+---
+
+[1]: https://stackoverflow.com/a/20142268/7152658

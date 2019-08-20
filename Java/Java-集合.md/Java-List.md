@@ -1,10 +1,27 @@
 # Java-List
 
+## List基础
+
+### 常用方法
+
 * `set`: 替换List中对应index的元素,`list.set(index, element)`
 * `add`: 增加元素`list.add(E e)`
 * `remove`: 删除元素`list.remove(Object o)`
 * `for`: 遍历列表`for (Object o: list)`
 * `removeAll`: 対两个列表做减法`list1.removeAll(list2)`,将list2中的全部元素在list1中移除
+
+### 功能实现
+
+#### 初始化list
+
+```java
+// 初始化空list
+List myList = new ArrayList();
+// 初始化一个非空固定长度的list
+List<Integer> list = Arrays.asList(1, 2);
+// 初始化一个非空非固定长度list
+List<Integer> list = new ArrayList<>(Arrays.asList(3, 4));
+```
 
 ## ArrayList
 
@@ -78,6 +95,35 @@ setA.removeAll(setB);
 // 其实简化版可以不创建bd对象,直接
 Set<Date> setA = new HashSet<Date>(a);
 setA.removeAll(bd);
+```
+
+### 对非基础对象的列表进行排序
+
+一般使用`Collections`中的sort功能, 并且自定义一个`Comparator`进行指定数据的排序
+
+```java
+List<Map<String, String>> list = new ArrayList<>();
+//Add entries
+Collections.sort(list, new Comparator<Map<String, String>>() {
+    public int compare(Map<String, String> o1, Map<String, String> o2) {
+        Collection<String> values1 = o1.values();
+        Collection<String> values2 = o2.values();
+        if(!values1.isEmpty() && !values2.isEmpty()){
+            return values1.iterator().next().compareTo(values2.iterator().next());
+        }else{
+            return 0;
+        }
+    }
+});
+```
+
+BTW: `compare`中的源码是返回`-1 0 1`的值,源码如下
+
+```java
+// this.values < other.value 返回 -1 默认升序
+public static int compare(int x, int y) {
+    return (x < y) ? -1 : ((x == y) ? 0 : 1);
+}
 ```
 
 ---

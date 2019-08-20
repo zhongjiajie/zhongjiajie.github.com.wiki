@@ -25,6 +25,10 @@ Programmers can configure logging in three ways:
 * Creating a logging config file and reading it using the fileConfig() function.
 * Creating a dictionary of configuration information and passing it to the dictConfig() function.[logging-config.dictConfig][4]
 
+### dictConfig例子
+
+官网的dictConfig有点抽象,[这里][5]有一个可以直接复制粘贴的dictConfig的例子
+
 ## FAQ
 
 ### log('%s', var) 和 log('{}'.format(var)) 区别
@@ -37,3 +41,4 @@ The logger does know `str.format()` but it's **best practice** in Python to use 
 [2]: https://stackoverflow.com/questions/30228370/how-to-create-daily-log-folder-in-python-logging
 [3]: https://docs.python.org/3/howto/logging.html
 [4]: https://docs.python.org/3/library/logging.config.html#logging.config.dictConfig
+[5]: https://stackoverflow.com/a/7507842/7152658

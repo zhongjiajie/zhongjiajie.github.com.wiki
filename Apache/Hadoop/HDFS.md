@@ -77,6 +77,29 @@ hive或者spark的文件保存到HDFS时,会产生了`_SUCCESS`以及`_metadata`
 * `sc.hadoopConfiguration.set("mapreduce.fileoutputcommitter.marksuccessfuljobs", "false")`
 * `sc.hadoopConfiguration.set("parquet.enable.summary-metadata", "false")`
 
+### Non DFS used是什么意思
+
+* [What exactly Non DFS Used means][6]
+
+Non DFS used的计算公式是: **Non DFS Used = Configured Capacity - Remaining Space - DFS Used**
+
+* 因为**Configured Capacity = Total Disk Space - Reserved Space**,所以**Non DFS used = (Total Disk Space - Reserved Space) - Remaining Space - DFS Used**
+* reserved space对应的配置是`dfs.datanode.du.reserved`
+
+**下面是一个具体例子:**
+
+> Let's take a example. Assuming I have 100 GB disk, and I set the reserved space (`dfs.datanode.du.reserved`) to 30 GB.
+>
+> In the disk, the system and other files used up to 40 GB, DFS Used 10 GB. If you run df -h , you will see the available space is 50GB for that disk volume.
+>
+> In HDFS web UI, it will show
+>
+> `Non DFS used = 100GB(Total) - 30 GB(Reserved) - 10 GB (DFS used) - 50GB(Remaining) = 10 GB` 也可以理解成`40 GB - 30 GB(Reserved)`
+>
+> So it actually means, you initially configured to reserve 30G for non dfs usage, and 70 G for HDFS. However, it turns out non dfs usage exceeds the 30G reservation and eat up 10 GB space which should belongs to HDFS!
+>
+> The term "Non DFS used" should really be renamed to something like `How much configured DFS capacity are occupied by non dfs use`
+
 ---
 
 [1]: https://hadoop.apache.org/docs/current/hadoop-project-dist/hadoop-common/FileSystemShell.html
@@ -84,3 +107,4 @@ hive或者spark的文件保存到HDFS时,会产生了`_SUCCESS`以及`_metadata`
 [3]: https://issues.apache.org/jira/browse/SPARK-15719
 [4]: https://stackoverflow.com/a/34385634/7152658
 [5]: https://www.appsflyer.com/blog/the-bleeding-edge-spark-parquet-and-s3/
+[6]: https://stackoverflow.com/a/25154053/7152658

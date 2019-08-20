@@ -1,5 +1,7 @@
 # Python-collections
 
+[collections][2]
+
 ## namedtuple
 
 自Python 2.6开始,namedtuple就加入到python里,用以**只有少数属性**但是没有方法的对象
@@ -95,6 +97,11 @@ for k, v in d.items():
   print(k, v)
 ```
 
+### 相关方法
+
+* `popitem(last=True)`: 移除首位对象, 如果last=ture则是第一位
+* `move_to_end(key, last=True)`: 将对应的key移到有序字典的最后面
+
 ### OrderedDict判断是否相等
 
 除了判断内容是否相等外,还要判断顺序是否相等
@@ -161,3 +168,4 @@ cm.get('zhongjiajie')  # 100
 * [什么时候使用 namedtuple][1]
 
 [1]: https://mp.weixin.qq.com/s/g2M2W8QgCL5fiV6xZ7Vf1Q
+[2]: https://docs.python.org/3/library/collections.html

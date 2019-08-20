@@ -51,6 +51,13 @@ String s2 = Long.toString(b);
    0.comapreTo(1) (return:-1)
    ```
 
+### 最值
+
+* `Integer.MIN_VALUE`: Integer的最小值
+* `Integer.MAX_VALUE`: Integer的最大值
+
+## Double
+
 ## FAQ
 
 ### 获取数字类型的最大值和最小值
@@ -79,6 +86,17 @@ IntStream.range(0, 10).forEach(
 IntStream.range(0, 10).forEach(System.out::println);
 ```
 
+### 格式化double成两位小数
+
+[这里][2]
+
+```java
+// Note the "00", meaning exactly two decimal places.
+// If you use "#.##" (# means "optional" digit), it will drop trailing zeroes - ie new DecimalFormat("#.##").format(3.0d); prints just "3", not "3.00".
+DecimalFormat df = new DecimalFormat("#.00");
+```
+
 ---
 
 [1]: https://stackoverflow.com/a/22903362/7152658
+[2]: https://stackoverflow.com/a/8819889/7152658

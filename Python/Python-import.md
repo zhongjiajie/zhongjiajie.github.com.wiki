@@ -1,18 +1,5 @@
 # python-import
 
-## 理解import的前提
-
-* 如何引用: 引用模块使用`import module_name`和`from module_name import module_element`两条语句都是可行的
-* 引用的结果: 引用了模块后,`sys.modules`里记录了当前 run time 下所有已经导出的 module
-* 判断一个模块是否在当前的run time中: `"module" in sys.modules`
-* 如果 module_name 不在 sys.modules 中,那 import module_name 将会执行:
-  * sys.modules[module_name] = [empty pyc file]
-  * execute module_name to generate a module_name.pyc file
-  * sys.modules[module_name] = module_name.pyc file path
-* 如果 module_name 已经在 sys.moudles 中,那会去 load 对应的 pyc file,但关键就在这里的 pyc 文件,有两种情况:
-  * 上面第一步生成的 pyc 文件,大多数循环引用导致 `AttributeError` 错误的原因; **循环引用就会存在这样的问题** 此时因为module_name文件还没有运行完
-  * 上面第三部生成的 pyc 文件,正常情况,不会出异常.
-
 [一个关于import的经典引论][4]
 
 > Imports are pretty straightforward really. Just remember the following:
@@ -26,6 +13,65 @@
 > Finally, the executing script runs in a module named `__main__`, importing the script under its own name will create a new module unrelated to `__main__`.
 >
 > Take that lot together and you shouldn't get any surprises when importing modules.
+
+## 理解import的前提
+
+* import的工作流程, 拿`import abc`作为说明
+  * The first thing Python will do is look up the name abc in `sys.modules`. This is a cache of all modules that have been previously imported.
+  * If the name isn’t found in the module cache
+    * Python will proceed to search through a list of built-in modules. These are modules that come pre-installed with Python and can be found in the [Python Standard Library][6].
+    * If the name still isn’t found in the built-in modules, Python then searches for it in a list of directories defined by `sys.path`. This list usually includes the current directory, which is searched first.
+  * When Python finds the module, it binds it to a name in the local scope. This means that abc is now defined and can be used in the current file without throwing a `NameError`.
+* 如何引用: 引用模块使用`import module_name`和`from module_name import module_element`两条语句都是可行的
+* 引用的结果: 引用了模块后,`sys.modules`里记录了当前 run time 下所有已经导出的 module, 也就是说在我们使用`import`的时候,python会先去`sys.modules`查看将要被引用的模块在不在里面
+* 判断一个模块是否在当前的run time中: `"module" in sys.modules`
+* 如果 module_name 不在 sys.modules 中,那 import module_name 将会执行:
+  * sys.modules[module_name] = [empty pyc file]
+  * execute module_name to generate a module_name.pyc file
+  * sys.modules[module_name] = module_name.pyc file path
+* 如果 module_name 已经在 sys.moudles 中,那会去 load 对应的 pyc file,但关键就在这里的 pyc 文件,有两种情况:
+  * 上面第一步生成的 pyc 文件,大多数循环引用导致 `AttributeError` 错误的原因; **循环引用就会存在这样的问题** 此时因为module_name文件还没有运行完
+  * 上面第三部生成的 pyc 文件,正常情况,不会出异常.
+
+## import的排序顺序
+
+* Imports should always be written at the top of the file, after any module comments and docstrings.
+* Imports should be divided according to what is being imported. There are generally three groups:
+  * standard library imports (Python’s built-in modules)
+  * related third party imports (modules that are installed and do not belong to the current application)
+  * local application imports (modules that belong to the current application)
+* Each group of imports should be separated by a blank space.
+
+```py
+"""Illustration of good import statement styling.
+
+Note that the imports come after the docstring.
+
+"""
+
+# Standard library imports
+import datetime
+import os
+
+# Third party imports
+from flask import Flask
+from flask_restful import Api
+from flask_sqlalchemy import SQLAlchemy
+
+# Local application imports
+from local_module import local_class
+from local_package import local_function
+```
+
+## 相对引用和绝对引用
+
+### 相对引用
+
+以资源当前路径为相对路径,通过相对路径引用别的资源,使用`.`区分相对引用和绝对引用`from .some_module import some_class`
+
+### 绝对引用
+
+绝对引用是以当前项目的根为开始,使用全路径的引用`from package1 import module1`,但是如果路径过长会导致引用的语句过长难以阅读
 
 ## FAQ
 
@@ -132,3 +178,4 @@ AttributeError: 'module' object has no attribute 'x'
 [3]: https://stackoverflow.com/a/744410/7152658
 [4]: https://stackoverflow.com/a/744403/7152658
 [5]: https://datagrok.org/python/circularimports/
+[6]: https://docs.python.org/3/library/

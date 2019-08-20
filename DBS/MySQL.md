@@ -218,6 +218,20 @@ DROP [TEMPORARY] TABLE [IF EXISTS]
     [RESTRICT | CASCADE]
 ```
 
+### 外键约束
+
+外键约束更新/删除一般有四个可选的参数`no action` `set null` `set default` `cascade`
+`restrict`: 当在主键表中删除对应记录时,首先检查该记录是否有对应外键,如果有则不允许删除
+`no action`: 表示不做任何操作
+`set null`: 表示在外键表中将相应字段设置为null
+`set default`: 表示设置为默认值
+`cascade`: 表示`级联`操作，就是说，如果主键表中被参考字段更新，外键表中也更新，主键表中的记录被删除，外键表中改行也相应删除
+
+外键`on cascade`约束,当对应主键表的字段改变时同时改变外键表中的字段,一般常用的为`on update cascade`(级联更新)和`on delete cascade`(级联删除)
+
+* 级联更新: 当主键表中的记录更新时候更新外键表
+* 级联删除: 当主键表中的记录删除时删除外键表
+
 ## DML
 
 * insert 多条记录 `insert into table_name values (1),(2),(3),(4),(5);`

@@ -4,7 +4,7 @@
 
 * 错误提醒: New Memory allocation 1044273 bytes is smaller than the minimum allocation size of 1048576 bytes.
 * 解决方式: `hiveContext.setConf("parquet.memory.min.chunk.size", (1024 * 32).toString)`
-* [Parquet异常问题排查][2]
+* [Parquet异常问题排查][1]
 
 ## Container exited with a non-zero exit code 143
 
@@ -20,6 +20,8 @@
 spark.yarn.executor.memoryOverhead 4096
 spark.yarn.driver.memoryOverhead   8192
 ```
+
+* [memoryOverhead issue in Spark][3]
 
 ### memory
 
@@ -43,4 +45,4 @@ spark.driver.cores    4
 ---
 
 [1]: https://gsamaras.wordpress.com/code/spark-container-exited-with-a-non-zero-exit-code-143/
-[2]: https://gsamaras.wordpress.com/code/spark-container-exited-with-a-non-zero-exit-code-143/
+[3]: https://gsamaras.wordpress.com/code/memoryoverhead-issue-in-spark/

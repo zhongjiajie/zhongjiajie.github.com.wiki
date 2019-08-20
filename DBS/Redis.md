@@ -7,6 +7,10 @@
 * [Redis doc zh][4]: 最全
 * [Redis命令参考简体中文版][3]
 
+## 开发规范
+
+* [阿里云Redis开发规范][17]
+
 ## Redis基础
 
 * 清空命令: `flushdb`clears currently active database, `flushall`clears all the existing databases
@@ -98,7 +102,7 @@ select 0/1/2/3/4/5
 
 ## FAQ
 
-## 危险命令及处理
+### 危险命令及处理
 
 redis中比较危险的命令有`keys *; flushdb; flushall;`,因为`keys *`会导致redis锁住且cpu占有量飙升,`flushdb flushall`会删除当前或者全部的数据库,处理方式为在`redis.conf`的`security`部分重命名这些危险命令
 
@@ -143,3 +147,4 @@ redis完全基于内存,单线程避免了上下文切换的性能消耗,多路�
 [14]: https://yq.aliyun.com/articles/57953?do=login&do=login&do=login&accounttraceid=8ce687ea-a1c5-40cd-8e2f-3057722bb821
 [15]: https://github.com/AliyunContainerService/redis-cluster
 [16]: https://medium.com/@mustafa.ileri/redis-clustering-with-redis-sentinel-on-docker-1090ab876f97
+[17]: https://yq.aliyun.com/articles/531067
