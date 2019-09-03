@@ -110,6 +110,8 @@ from src_table
 可能会导致`GC Overhead or Heap space error`,原因是插入同一分区的记录要求`select`语句中的字段是一样的,如果不一致会导致在插入的过程中hive要做很多判断,要避免这样的情况发生要保证同一分区的记录在同一个reduce中,可以将sql改成如下形式
 
 ```sql
+set hive.exec.dynamic.partition.mode=nonstrict;
+set spark.sql.shuffle.partitions=2000;
 insert overwrite table partition(part_desc)
 select *
 from src_table
@@ -222,6 +224,10 @@ from table_name_1
 distribute by rand();
 ```
 
+### left semi join和inner join及left outer join的区别
+
+left semi join是查看仅仅会保留主表的记录,不能取右表中的记录,也不会因为右表有多个关联的值而使得主表的记录重复,[查看][6]
+
 ---
 
 [1]: https://cwiki.apache.org/confluence/display/Hive/LanguageManual+Joins
@@ -229,3 +235,4 @@ distribute by rand();
 [3]: http://blog.csdn.net/bitcarmanlee/article/details/51926530
 [4]: https://stackoverflow.com/a/45279528/7152658
 [5]: https://www.analyticshut.com/big-data/hive/pivot-rows-to-columns-in-hive/
+[6]: https://stackoverflow.com/a/43099771/7152658

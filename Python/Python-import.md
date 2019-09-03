@@ -14,6 +14,21 @@
 >
 > Take that lot together and you shouldn't get any surprises when importing modules.
 
+## python结构
+
+[python-modules-packages][7]: python的模块化编程(modular programming)主要包括了两个较为重要的概念 **modules** 以及 **packages**,模块化编号的目的是将大而复杂的代码切分成多个小而简单的代码,是代码的迭代和维护更加简单,模块编程的优点有:
+
+* 简单的: 可以编写简单的函数而不是针对庞大的复杂问题
+* 易于维护的: 因为函数是简单的,可以更好的写测试来维护代码的功能
+* 可重复使用的: 其他程序可以将简单的调用模块中的程序,因为他是一个比较抽象的功能而不是具体的实现
+* 更加有范围的: 可以使得类 函数 变量更加有范围
+
+### modules
+
+定义了python一些成员的文件
+
+### packages
+
 ## 理解import的前提
 
 * import的工作流程, 拿`import abc`作为说明
@@ -179,3 +194,4 @@ AttributeError: 'module' object has no attribute 'x'
 [4]: https://stackoverflow.com/a/744403/7152658
 [5]: https://datagrok.org/python/circularimports/
 [6]: https://docs.python.org/3/library/
+[7]: https://realpython.com/python-modules-packages/

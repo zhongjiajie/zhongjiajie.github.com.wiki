@@ -1,4 +1,4 @@
-#! /usr/python
+#!/bin/python3
 # -*- coding:utf-8 -*-
 
 from pathlib import Path

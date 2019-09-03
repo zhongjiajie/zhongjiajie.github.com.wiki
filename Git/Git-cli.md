@@ -366,6 +366,13 @@ git-update-index: Register file contents in the working tree to the index
 * clone: 是个对某个远程仓库的本地拷贝。克隆时，实际上是拷贝整个源存储仓库，包括所有历史记录和分支
 * branch: 是git的一种机制,处理单一存储仓库中的变更，并最终目的是用于与其他部分代码合并
 
+### 找回已经删除的分支
+
+[详情看这里][45]
+
+* 先通过`reflog`找到对应的SHA1值
+* 然后通过`git checkout [sha]`切换到这个SHA1都应的commit, 再使用`git checkout -b [branchname]`切换成对应的分支名.或者直接使用`git checkout -b <branch> <sha>`一步到位将对应的SHA1值切换成对应的分支
+
 ---
 
 [1]: http://blog.csdn.net/u013068377/article/details/52168434
@@ -410,3 +417,4 @@ git-update-index: Register file contents in the working tree to the index
 [42]: https://stackoverflow.com/questions/18570926/do-git-update-index-assume-unchanged-rules-propagate-to-clients-on-pull
 [43]: https://chris.beams.io/posts/git-commit/#seven-rules
 [44]: https://stackoverflow.com/questions/3329943/what-are-the-differences-between-git-branch-fork-fetch-merge-rebase-and-clon
+[45]: https://stackoverflow.com/a/3640806/7152658

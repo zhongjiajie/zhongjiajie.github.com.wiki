@@ -144,6 +144,10 @@ d3.select("svg g#dig").transition().duration(10000).attr("transform","translate(
 
 https://github.com/puckel/docker-airflow/issues/323
 
+##### dbapi hook mysql 使用多个sql的时候会报错
+
+`_mysql_exceptions.ProgrammingError: (2014, "Commands out of sync; you can't tun this command now")` 应该是两个sql是有关联的,下一个sql的表由上一个sql生成,这样的话两个
+
 #### HUE
 
 导出记录的数量不对(HUE版本3.12.0)
