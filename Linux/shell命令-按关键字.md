@@ -117,6 +117,8 @@ tail -f file_name.log
 tail -100f fileName.log
 ```
 
+* 跳过文件的前面几行: 跳过前面2行`tail -n +3 <filename>`,跳过前面N行`tail -n +$((x+1)) <filename>`
+
 ## sed
 
 ```sh
@@ -130,8 +132,10 @@ SYNOPSIS
 相关的option:
 
 * `-n`: By default, each line of input is echoed to the standard output after all of the commands have been applied to it.  The -n option suppresses this behavior.
-* `-i extension`: Edit files in-place, saving backups with the specified extension. If a zero-length extension is given, no backup will be saved.  It is not recommended to give a zero-length extension when in-place editing files, as you risk corruption or partial content in situations where disk space is exhausted, etc.
+* `-i extension`: Edit files in-place, saving backups with the specified extension. If a zero-length extension is given, no backup will be saved.  It is not recommended to give a zero-length extension when in-place editing files, as you risk corruption or partial content in situations where disk space is exhausted, etc.`sed -i s/before/after/g FILE_NAME`,如果是mac需要在在i后面增加一个空字符串`sed -i '' s/before/after/g FILE_NAME`
 * `-f command_file`: Append the editing commands found in the file command_file to the list of commands.  The editing commands should each be listed on a separate line.
+
+* 查看文件除了前面几行: `sed 1,Nd <file_name>`
 
 ### sed function
 
@@ -143,8 +147,8 @@ Sed function:
 * `c`: 取代,c 的後面可以接字串,這些字串可以取代 n1,n2之間的行
 * `d`: 刪除,d 後面通常不接任何字串
 * `i`: 插入,i 的後面可以接字串,這些字串會在目前的上一行出現
-* `p`: 列印,將某個選擇的資料印出。通常 p 會與參數 sed -n 一起運作
-* `s`: 取代,s 的動作可以搭配正規表示法。例如 1,20s/old/new/g
+* `p`: 列印,將某個選擇的資料印出.通常 p 會與參數 sed -n 一起運作
+* `s`: 取代,s 的動作可以搭配正規表示法.例如 1,20s/old/new/g
 
 ## crontab
 
@@ -222,6 +226,8 @@ grep -v 'pattern' jvm.log
 * `-n`: --line-number 查看匹配中的行号 从1开始`grep -n 'pattern' filename`
 * `-q`: --quiet, --silent,静默输出如果命令运行成功返回0,失败则返回非0值.一般用于条件测试`grep -q 'pattern' filename`
 
+## top
+
 ## chown
 
 更改文件和文件夹拥有者
@@ -269,6 +275,141 @@ else
 fi
 ```
 
+## 解压压缩
+
+[What's the difference between .tar.gz and .gz, or .tar.7z and .7z][1]中有关于各个压缩格式的区别,其中比较重要的两点是
+
+* windows里面归档(多个文件合成一个文件)和压缩是一起的,但是linux里面归档和压缩是分开的,tar只负责归档,gzip只负责压缩,所以要实现归档和压缩,就要先 tar 再 gzip,所以最后的文件是`.tar.gz`
+* 压缩比率排名`tar.bz2>tar.gz>zip>tar`,压缩率越高,压缩以及解压的时间也就越长
+
+### tar
+
+tar是linux中最常用的归档命令.`tar`命令可用于处理后缀名为`tar`,`tar.gz`,`tgz`,`tar.Z`,`tar.bz2`的文件.这些包的特点是都是以`tar`归档,但是创建压缩文件的方式不一样
+
+```sh
+$ man tar
+NAME
+     tar -- manipulate tape archives
+
+# 注意事项: `tar`所有的解压或者压缩都要带`-f`且放在最后，因为它指定了压缩包名字，否则会出现解压或压缩失败
+SYNOPSIS
+     tar [bundled-flags <args>] [<file> | <pattern> ...]
+     tar {-c} [options] [files | directories]
+     tar {-r | -u} -f archive-file [options] [files | directories]
+     tar {-t | -x} [options] [patterns]
+
+$ tar --help
+tar(bsdtar): manipulate archive files
+First option must be a mode specifier:
+  -c Create  -r Add/Replace  -t List  -u Update  -x Extract
+Common Options:
+  -b #  Use # 512-byte records per I/O block
+  -f <filename>  Location of archive
+  -v    Verbose
+  -w    Interactive
+Create: tar -c [options] [<file> | <dir> | @<archive> | -C <dir> ]
+  <file>, <dir>  add these items to archive
+  -z, -j, -J, --lzma  Compress archive with gzip/bzip2/xz/lzma
+  --format {ustar|pax|cpio|shar}  Select archive format
+  --exclude <pattern>  Skip files that match pattern
+  -C <dir>  Change to <dir> before processing remaining files
+  @<archive>  Add entries from <archive> to output
+List: tar -t [options] [<patterns>]
+  <patterns>  If specified, list only entries that match
+Extract: tar -x [options] [<patterns>]
+  <patterns>  If specified, extract only entries that match
+  -k    Keep (don't overwrite) existing files
+  -m    Don't restore modification times
+  -O    Write entries to stdout, don't restore to disk
+  -p    Restore permissions (including ACLs, owner, file flags)
+```
+
+* 解压文件: `tar -xzvf tarball.tar.gz`,这个是`tar.gz`文件,如果别的压缩类型就将`-z`参数替换成别的
+  * 指定解压目录: `tar -xzvf tarball.tar.gz -C /PATH/TO/TARGET`
+  * 仅解压指定的文件: `tar -xzvf test.tar.gz log/1.log`
+  * 不覆盖以存在文件: `-k`
+  * 去掉文件夹层数: `tar -xzvf test.tar.gz --strip-components=1`,strip NUMBER leading components from file names on extraction
+* 归档并压缩: `tar -czvf test.tar.gz folder file *.log`,支持文件夹,文件,正则表达式,增加了`-z`参数会将归档压缩.如果没有则只是做归档,归档不压缩占用的空间更大.这个是压缩成`tar.gz`包,如果需要压缩成别的则替换`-z`参数
+  * 删除原文件: `tar -czvf tarball.tar.gz file/folder && rm -rf file/folder`
+  * 除开指定文件: `tar -czvf tarball.tar.gz --exclude=test/*.log test/*`,打包test目录下所有文件，排除以.log结尾的文件
+* 查看压缩包中的文件: `tar -tvf tarball.tar`
+* 修改压缩包中的文件: `tar -rvf tarball.tar file_name`,向压缩包中增加/替换file_name文件
+* 删除压缩包中的文件: `tar --delete -f tarball.tar file_name`,删除tar包中的file_name文件/夹
+
+### gzip
+
+```sh
+# 解压
+gzip -dv test.gz
+ungzip < zipfile.gz > outputfile  # 更加通用的方法 Pass the file to gunzip as stdin
+# Use zcat (or, on older systems, gzcat)
+zcat file.gz > file
+
+# 压缩 gzip对文本的压缩率约有60%~70%
+gzip -k ./*          # 当前目录下所有文件进行压缩，每个文件一个gz包
+gzip -rkv ./*        # 递归压缩
+```
+
+相关options:
+
+* `-k, --keep`: keep (don't delete) input files, after version 1.6
+* `-d, --decompress`: decompress
+* `-r, --recursive`: operate recursively on directories
+* `-v, --verbose`: verbose mode
+
+### zip/unzip
+
+zip和unzip命令主要用于处理zip包
+
+```sh
+# 解压
+unzip -l test.zip         # 可以看到压缩包中的文件名，日期等信息
+unzip -v test.zip         # 查看更多信息，例如crc校验信息等
+# 解压到指定目录
+unzip -o test.zip -d dir  # 将test.zip解压到dir目录 并覆盖原来存在的文件
+# 解压压缩包中的指定文件
+unzip -o test.zip "1.log" -d dir   # 解压包中的1.log文件到dir目录
+unzip -o tet.zip "*.log" -d dir    # 解压包中所有的log文件
+# 解压jar包
+unzip -o java.jar -d dir  # 解压jar包到指定目录
+
+# 压缩文件
+zip -r test.zip test/     # 打包test目录下的文件
+zip -rj test.zip test/    # 打包test目录下文件，且压缩包不带test目录
+# 指定压缩率打包文件
+zip -r8 test.zip test/*   # 数值（1-9）越大，压缩率越高，耗时越长
+
+# 向压缩包中增加或更新文件
+zip -u test.zip test2     # 向test.zip 包中增加test2文件
+# 删除压缩包的特定文件
+zip -d test.zip test      # 删除test.zip包中的test文件
+
+# 压缩时加密
+zip -r test.zip test1 test -P 66666 # 使用密码66666加密
+```
+
+相关的option:
+
+* `-r`: recurse into directories
+* `-j`: junk (`don't record`) directory names
+* `-o`: overwrite files WITHOUT prompting
+
+### rar 包
+
+```sh
+# 解压 rar 包
+unrar e file_name.rar   # 直接解压文件到当前文件夹
+unrar x file_name.rar   # 解压文件夹保持原本的目录结构
+unrar x file_name.rar /path/to/extract  # 保持原本的目录结构并解压到/path/to/extract目录
+```
+
+相关的option:
+
+* `e`: Extract files without archived paths
+* `x`: Extract files with full path
+* `v[t[a],b]`: Verbosely list archive contents [technical[all],bare]
+* `p`: Print file to stdout
+
 ## FAQ
 
 ### How to use find command to find all files with extensions from list
@@ -294,3 +435,63 @@ tail -n +10 file.txt | head -1
   * `awk '/(^[0-9]{3}-[0-9]{3}|^\([0-9]{3}\) [0-9]{3})-[0-9]{4}$/' file.txt`
 * grep
   * `egrep '^(\([0-9]{3}\)\ |[0-9]{3}-)[0-9]{3}-[0-9]{4}$' file.txt`
+
+### 本地运行远程服务器的命令
+
+目前有两种方法,如果有变量需要从本机传输到远程的机器,建议使用方法二
+
+* 方法一,使用`<< 'COMMAND'`命令框起来,可是实现多级嵌套
+
+  ```sh
+  ssh user@host << 'ENDSSH'
+  #commands to run on remote host
+  ENDSSH
+
+  # 多级嵌套
+  ssh user@host <<-'ENDSSH'
+    #commands to run on remote host
+    ssh user@host2 <<-'END2'
+        # Another bunch of commands on another host
+        wall <<-'ENDWALL'
+            Error: Out of cheese
+        ENDWALL
+        ftp ftp.secureftp-test.com <<-'ENDFTP'
+            test
+            test
+            ls
+        ENDFTP
+    END2
+  ENDSSH
+  ```
+
+* 方法二,使用`ssh -t`方法运行远程命令
+
+  ```sh
+  ssh -t root@srv "
+  # your command here
+  "
+
+  ssh -t root@srv "
+  echo $HOST_VAR_COULD_BE_USE
+  # your command here
+  "
+  ```
+
+### 实现bash脚本遇到返回值非0时立马退出
+
+详见[这里][2]
+
+```sh
+set -e
+# 加上使用 && ||
+```
+
+### 怎么跳过文件的前面几行
+
+* 本篇[tail](#tail)有说明,使用`tail -n +$((x+1)) <filename>`跳过文件的前N行
+* 也可是使用`sed`: `sed 1,Nd <filename>`,如果是通过管道获取的数据,使用这个会更加方便
+
+---
+
+[1]: https://askubuntu.com/questions/122141/whats-the-difference-between-tar-gz-and-gz-or-tar-7z-and-7z
+[2]: https://askubuntu.com/questions/122141/whats-the-difference-between-tar-gz-and-gz-or-tar-7z-and-7z

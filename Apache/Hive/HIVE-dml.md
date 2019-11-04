@@ -107,7 +107,7 @@ select *
 from src_table
 ```
 
-可能会导致`GC Overhead or Heap space error`,原因是插入同一分区的记录要求`select`语句中的字段是一样的,如果不一致会导致在插入的过程中hive要做很多判断,要避免这样的情况发生要保证同一分区的记录在同一个reduce中,可以将sql改成如下形式
+可能会导致`GC Overhead or Heap space error`,原因是插入同一分区的记录要求`select`语句中的字段是一样的,如果不一致会导致在插入的过程中hive要做很多判断,要避免这样的情况发生要保证同一分区的记录在同一个reduce中,可以将sql改成如下形式,`shuffle`数量最好大于或者等于动态分区数,加上`DISTRIBUTE BY`之后可以按照分区字段进行分片,最后一个select的字段要是分区字段
 
 ```sql
 set hive.exec.dynamic.partition.mode=nonstrict;

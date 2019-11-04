@@ -52,8 +52,15 @@ rebase on master,即`git rebase master`: `VSC -> Git -> rebase`在onto中选择�
 
 Jetbrains公司的下边栏可以实现很多功能, 如:`typo terminal database vcs`,要善于利用里面的功能
 
+## FAQ
+
+### 破解激活
+
+[详见这里-持续更新][4]
+
 ---
 
 [1]: https://stackoverflow.com/a/19034899/7152658
 [2]: https://www.jetbrains.com/help/pycharm/project-structure-dialog.html
 [3]: https://www.jetbrains.com/help/idea/settings-editor-appearance.html
+[4]: https://zhile.io/2018/08/25/jetbrains-license-server-crack.html

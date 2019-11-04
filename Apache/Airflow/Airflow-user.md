@@ -262,6 +262,19 @@ dag=dag
 
 渲染模板中(如`BahsOperator`如果`command`)要使用`python`字符串命名变量的形式（如'{foo}_{bar}'.format(bar=bar, foo=foo),并且要用模板变量时，命令就要写成类似这样 'python {file} "{{{{ ds }}}}"'.format(file=file) 正常的字符串替换用一层`{}`，模板变量用四层`{}`。 另外一个小提示是，ds 这种时间变量两边要带上引号，否则2017-02-13 00:00:00的变量会被 shell 认为是两个参数， 当然这可不是 airflow 的锅。
 
+### 向opeartor的template中传参
+
+大部分的operator都有template参数,有部分operator同时有param参数用于传参,但是有部分operator没有param参数,这个使用应该使用baseoperator中的params参数进行传参,因为template只是Jinja2,参考[这里][30],以及[官网][31],使用方式直接添加一个params参数就行
+
+```py
+sshOperator(
+    task_id='task_1_data_file_cleanup',
+    bash_command="python cleanup.py --date {{ params.date }} 2>&1 >>  /tmp/airflow/data_dir_cleanup.log",
+    params = {'date' : 'this-should-be-a-date'},
+    dag=dag
+)
+```
+
 ## Ref
 
 * [解密 Airbnb 的数据流编程神器：Airflow 中的技巧和陷阱][3]
@@ -303,3 +316,5 @@ dag=dag
 [27]: https://apache-airflow.slack.com/archives/CCQ7EGB1P/p1557259740309300
 [28]: https://www.zillow.com/data-science/airflow-at-zillow/
 [29]: https://medium.com/bluecore-engineering/were-all-using-airflow-wrong-and-how-to-fix-it-a56f14cb0753
+[30]: https://stackoverflow.com/a/42022065/7152658
+[31]: http://airflow.apache.org/tutorial.html#templating-with-jinja

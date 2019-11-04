@@ -186,6 +186,10 @@ AttributeError: 'module' object has no attribute 'x'
   * 合并就是将循环引用的代码写到一个文件中
   * 分离就是把需要import的资源提取到第三方文件去
 
+### 项目在Pycharm中运行成功,但是在terminal中报错modulenotfounderror
+
+Pycharm在运行python代码(运行python console)的时候做了一定处理,他将项目的根目录放到了`PYTHONPATH`中,这样就能import没有在`site-package`的,自己写的了
+
 ---
 
 [1]: https://stackoverflow.com/questions/21657685/python-importerror-cannot-import-name-itemgetter
@@ -195,3 +199,4 @@ AttributeError: 'module' object has no attribute 'x'
 [5]: https://datagrok.org/python/circularimports/
 [6]: https://docs.python.org/3/library/
 [7]: https://realpython.com/python-modules-packages/
+[8]: https://stackoverflow.com/a/46743695/7152658

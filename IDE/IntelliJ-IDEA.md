@@ -3,6 +3,7 @@
 ## 设置
 
 * gradle/maven下载jar包慢: 可以[设置代理][1]加快速度(本来应该拿官网)
+* 设置格式化代码时import不要使用import *: `setting -> code style -> Java -> imports`,其中的`class count to use import with '*'`以及`Names count to use static import with '*'`均设成500或者更大
 
 ## 快捷键
 
@@ -11,6 +12,7 @@
 * `sout`: System.out.println
 * 自动生成getter和setter: `右键bean文件 -> Generate -> ConStructor -> 选择需要生成的属性`
 * 创建测试用例: `ctrl + shift + t`->`Create New Test`->`choose member to test`->`chick ok`.或者用`Navigate`->`test`->`Create New Test`
+* 将idea的terminal换成git-bash: `file -> Setting -> Tools -> Terminal -> Shell path`提换成`C:/Program Files/Git/bin/bash.exe`
 
 ## 插件
 

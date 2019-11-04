@@ -102,10 +102,13 @@ style:
 * 安装: `brew install <package>`
 * 查看安装软件的信息: `brew info <package>`查看软件的信息,例如怎么配置的(autojump的配置信息就在里面)
 
-#### 国内镜像
+#### brew安装及更新慢
 
-* [清华大学homebrew镜像][1]
-* [中科大homebrew镜像][2]
+* 使用terminal代理(**推荐**)
+  * 使用命令行代理功能,实现命令行翻墙`ALL_PROXY=sock5://127.0.0.1:1087`,[这里][17],或者直接写到`.zshrc`文件中`alias proxy='export HTTP_PROXY=http://127.0.0.1:1087; export HTTPS_PROXY=https://127.0.0.1:1087;export ALL_PROXY=sock5://127.0.0.1:1087'`
+* 国内镜像
+  * [清华大学homebrew镜像][1]
+  * [中科大homebrew镜像][2]
 
 #### Homebrew Cask
 
@@ -114,26 +117,6 @@ Homebrew Cask就是这样一款终端下的程序管理器，它扩展了Homebre
 * 安装: `brew install caskroom/cask/brew-cask`
 * 搜索: `brew cask search <package>`
 * 安装: `brew cask install <package>`
-
-### docker
-
-* **安装**: [官网下载][3]dmg安装包,然后安装即可.
-* **配置国内源**: 启动docker后,点击图标,preferences->daemon->registry mirrors增加如下对应内容
-  * `http://registry.docker-cn.com`: docker官方国内源,使用HTTP可以避免产生证书问题
-  * `http://docker.mirrors.ustc.edu.cn`: dockerhub中科大源
-  * [阿里云dockerhub官网][4]中找对应的源链接
-
-### Dash
-
-Dash是一个API文档浏览器,以及代码片段管理工具,查API文档操作可能是写代码人每日都要做的动作
-
-将Das绑定了`shift+space`快捷键之后就能在ide中直接使用快捷键调用Dash进行文档的查询
-
-### 数据库相关
-
-#### datagrip
-
-关系型数据库非常常用的一个工具
 
 #### mysql-client
 
@@ -146,42 +129,6 @@ Dash是一个API文档浏览器,以及代码片段管理工具,查API文档操�
 #### Redis Desktop Manager(RDM)
 
 个人发行的客户端,目前要收费,但是网上可以找到不用收费的版本
-
-#### dbeaver
-
-数据库建模工具,直接去官网下载dmg文件或者使用cask下载`brew cask install dbeaver-community`
-
-### 命令行相关
-
-#### zsh
-
-#### oh-my-zsh
-
-更好配置zsh的工具,需要安装的插件是:
-
-* git: 自带并默认配置
-* autojump: 自动跳转文件目录(使用`brew info autojump`查看怎么配置对应的zsh)
-
-#### ITerm2
-
-更好的命令行客户端
-
-相关配置:
-
-* 配置显示title:
-  * `Preferences -> Profiles -> Terminal, uncheck "Allow terminal to report window title"`
-  * `Preferences -> Appearance -> Window & Tab Titles: tick 'Show profile name'`
-
-相关快捷键:
-
-* 新建tab: `command + t`
-* 切换tab: `command + <对应的number>`
-* 重命名tab: `command + i`
-
-##### ITerm2快捷键配置
-
-* [Use option work on jump forwards / backwards words in iTerm 2, on OS X][12]
-* 想要实现[向后删除一个单词][14]
 
 ### 机场
 
@@ -199,21 +146,95 @@ Dash是一个API文档浏览器,以及代码片段管理工具,查API文档操�
 * `control+option + 方向键左键`: 将当前窗口发送到左边显示器屏幕
 * `control+option + 方向键右键`: 将当前窗口发送到右边显示器屏幕
 
-### Fliqlo
+### 工作相关
 
-时间屏保,官网下载
+* idea
+* pycharm
+* datagrip
+* dbeaver: 数据库建模工具,直接去官网下载dmg文件或者使用cask下载`brew cask install dbeaver-community`
+* mysql-client
+* Redis Desktop Manager(RDM): redis链接工具
+* vscode
+* postman
+* dash: Dash是一个API文档浏览器,以及代码片段管理工具,查API文档操作可能是写代码人每日都要做的动作
+  * 将Das绑定了`shift+space`快捷键之后就能在ide中直接使用快捷键调用Dash进行文档的查询
+* docker
+  * **安装**: [官网下载][3]dmg安装包,然后安装即可.
+  * **配置国内源**: 启动docker后,点击图标,preferences->daemon->registry mirrors增加如下对应内容
+    * `http://registry.docker-cn.com`: docker官方国内源,使用HTTP可以避免产生证书问题
+    * `http://docker.mirrors.ustc.edu.cn`: dockerhub中科大源
+    * [阿里云dockerhub官网][4]中找对应的源链接
 
-* 如果想要不显示小的时间可以将屏保中的**show with clock**去掉
+#### 命令行相关
 
-### apple下载
+##### zsh
+
+##### oh-my-zsh
+
+更好配置zsh的工具,需要安装的插件是:
+
+* git: 自带并默认配置
+* autojump: 自动跳转文件目录(使用`brew info autojump`查看怎么配置对应的zsh)
+
+##### ITerm2
+
+更好的命令行客户端
+
+相关配置:
+
+* 配置显示title:
+  * `Preferences -> Profiles -> Terminal, uncheck "Allow terminal to report window title"`
+  * `Preferences -> Appearance -> Window & Tab Titles: tick 'Show profile name'`
+
+相关快捷键:
+
+* 新建tab: `command + t`
+* 切换tab: `command + <对应的number>`
+* 重命名tab: `command + i`
+
+###### ITerm2快捷键配置
+
+* [Use option work on jump forwards / backwards words in iTerm 2, on OS X][12]
+* 想要实现[向后删除一个单词][14]
+
+###### ITerm2使用技巧
+
+* 将远程链接放到`Profiles`目录,方便下次使用
+  * 永久设置session名称`Preference->Appearance->Show profile name`打勾,然后`Preference->Profiles->Terminal may set tab/window name`取消
+
+### 效率工具
+
+* chrome
+* iPic: 图片储蓄
+* iPaste: 粘贴板工具
+* The unarchiver
+* Alfred
+* dropbox
+* 百度云网盘
+* cleanMyMac X
+
+### 实时沟通
 
 * 微信
 * qq
-* 网易云音乐
-* wps
 * slack
+* TweetDeck
+
+### 办公相关
+
+* wps
+* iwork三件套
 * imovie
-* iwork
+* XMind-ZEN
+* XMind 8
+* EdrawMax
+
+### 娱乐相关
+
+* VLC
+* 网易云音乐
+* 腾讯视频
+* 迅雷
 
 ## FAQ
 
@@ -224,6 +245,7 @@ Dash是一个API文档浏览器,以及代码片段管理工具,查API文档操�
 * `command + c`: 复制文件到剪贴板
 * `command + v`: 粘贴文件,源文件仍保留
 * `command + option + v`: 粘贴文件,删除源文件,相当于剪切功能
+* `option + command + c`: 复制文件路径
 
 #### 退出编辑时选择不保存或者取消
 
@@ -281,6 +303,10 @@ Dash是一个API文档浏览器,以及代码片段管理工具,查API文档操�
 
 [如何清洁 Apple 产品][16]
 
+### 关闭dashboard
+
+`System Preferences -> Mission Control -> dashboard -> off`
+
 ---
 
 [1]: https://mirrors.tuna.tsinghua.edu.cn/help/homebrew/
@@ -299,3 +325,4 @@ Dash是一个API文档浏览器,以及代码片段管理工具,查API文档操�
 [14]: https://apple.stackexchange.com/a/316087/333614
 [15]: https://www.v2ex.com/t/361578#reply5
 [16]: https://support.apple.com/zh-cn/HT204172#portables
+[17]: https://nusr.github.io/post/2019/2019-04-13-mac-homebrew/

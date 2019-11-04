@@ -185,6 +185,18 @@ docker的其中一个最佳实践就是不要已root用户运行容器,因为容
 
 [play-with-docker][21]: t’s an online playground where you can test all the latest Docker features without having to install anything locally
 
+### docker中中文乱码
+
+进入对应image生成的容器中,输入`locale`查看支持什么编码, `C.UTF-8`以及`zh_CN.UTF-8`都可以,但是大部分docker镜像都只有`C.UTF-8`,之后在dockerfile中增加一行`ENV LANG C.UTF-8`即可,如果还不行就增加
+
+```dockerfile
+ENV LANGUAGE C.UTF-8
+ENV LANG C.UTF-8
+ENV LC_ALL C.UTF-8
+ENV LC_CTYPE C.UTF-8
+ENV LC_MESSAGES C.UTF-8
+```
+
 ## Tips
 
 * 当遇到部分 `Dockerfile` 没有办法没有正确写出来的时候，可以去 github 搜索一下 `base images + pkg_to_install`

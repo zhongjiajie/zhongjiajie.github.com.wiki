@@ -100,6 +100,16 @@ Non DFS used的计算公式是: **Non DFS Used = Configured Capacity - Remaining
 >
 > The term "Non DFS used" should really be renamed to something like `How much configured DFS capacity are occupied by non dfs use`
 
+### HDFS几个block的含义
+
+详细查看[这里][7]
+
+* **Over-replicated blocks:** These are blocks that exceed their target replication for the file they belong to. Normally, over-replication is not a problem, and HDFS will automatically delete excess replicas.
+* **Under-replicated blocks:** These are blocks that do not meet their target replication for the file they belong to. HDFS will automatically create new replicas of under-replicated blocks until they meet the target replication. You can get information about the blocks being replicated (or waiting to be replicated) using hdfs dfsadmin -metasave .
+* **Misreplicated blocks:** These are blocks that do not satisfy the block replica placement policy (see Replica Placement). For example, for a replication level of three in a multirack cluster, if all three replicas of a block are on the same rack, then the block is misreplicated because the replicas should be spread across at least two racks for resilience. HDFS will automatically re-replicate misreplicated blocks so that they satisfy the rack placement policy.
+* **Corrupt blocks:** These are blocks whose replicas are all corrupt. Blocks with at least one noncorrupt replica are not reported as corrupt; the namenode will replicate the noncorrupt replica until the target replication is met.
+* **Missing replicas:** These are blocks with no replicas anywhere in the cluster.
+
 ---
 
 [1]: https://hadoop.apache.org/docs/current/hadoop-project-dist/hadoop-common/FileSystemShell.html
@@ -108,3 +118,4 @@ Non DFS used的计算公式是: **Non DFS Used = Configured Capacity - Remaining
 [4]: https://stackoverflow.com/a/34385634/7152658
 [5]: https://www.appsflyer.com/blog/the-bleeding-edge-spark-parquet-and-s3/
 [6]: https://stackoverflow.com/a/25154053/7152658
+[7]: https://stackoverflow.com/a/40020676

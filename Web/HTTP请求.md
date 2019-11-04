@@ -1,5 +1,31 @@
 # HTTP-请求
 
+## web初识
+
+### url的组成
+
+url(uniform resource locator)是统一资源定位系统的简称,url的组成分为:`schema://host:port/path?query-string#anchor`
+
+* schema: 代表访问的协议
+* host: 
+* port: 
+* path: 
+* query-string: 
+* anchor: 
+
+### web服务器 应用服务器 应用服务框架
+
+* web服务器: 处理http/https请求, 响应静态文件, 常见的有Apache, Nginx, IIS
+* 应用服务器: 处理业务逻辑的服务器, 不能直接通过web服务器处理, 常见的有uwsgi, tomcat
+* 应用服务框架: 某种语言封装了常用的web功能的框架, 如python中的falsk,Django, Java中的spring boot和SSH
+
+## http和https的区别
+
+* https是在http的基础上增加了加密的情况
+* 默认端口号
+  * http: 80
+  * https: 443
+
 ## POST方法数据的提交方式
 
 常见的是四种提交方式`application/x-www-form-urlencoded` `multipart/form-data` `application/json` `text/xml`

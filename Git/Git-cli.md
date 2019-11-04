@@ -125,6 +125,7 @@
   * `git checkout master`: 切换到master
   * `git merge --squash bugfix`: merge带上`squash`标识符,会将多个commit合并成一个commit
   * `git commit`: 因为合并成一个commit,所以要重新commit一下,此时的commit信息是可编辑的
+* 合并遇到冲突时使用他们的分支内容,[详见这里][46]: `git merge --strategy-option theirs`
 
 ## rebase
 
@@ -373,6 +374,10 @@ git-update-index: Register file contents in the working tree to the index
 * 先通过`reflog`找到对应的SHA1值
 * 然后通过`git checkout [sha]`切换到这个SHA1都应的commit, 再使用`git checkout -b [branchname]`切换成对应的分支名.或者直接使用`git checkout -b <branch> <sha>`一步到位将对应的SHA1值切换成对应的分支
 
+### 合到release或者hotfix分支的合并规则
+
+为了保持原有的规则,一般是使用`git checkout release|hotfix; git merge master`的方式合并的
+
 ---
 
 [1]: http://blog.csdn.net/u013068377/article/details/52168434
@@ -418,3 +423,4 @@ git-update-index: Register file contents in the working tree to the index
 [43]: https://chris.beams.io/posts/git-commit/#seven-rules
 [44]: https://stackoverflow.com/questions/3329943/what-are-the-differences-between-git-branch-fork-fetch-merge-rebase-and-clon
 [45]: https://stackoverflow.com/a/3640806/7152658
+[46]: https://stackoverflow.com/a/10697551/7152658

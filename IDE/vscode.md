@@ -7,8 +7,7 @@
 ## setting
 
 * [How to execute Python code from within Visual Studio Code][2]
-* [vscode显示中文乱码][3]
-* 自动文件编码: `files.autoGuessEncoding=true`
+* 自动文件编码: `files.autoGuessEncoding=true`[这里][3]
 * 显示全部符号包括空格: `"editor.renderWhitespace": "all",`
 * 设置vscode使用的python环境[这里][18],vscode默认使用`pyhton3 -m venv env`
 

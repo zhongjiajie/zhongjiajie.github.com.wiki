@@ -163,6 +163,10 @@ sh -c 'exec mysqldump test -uroot -p"$MYSQL_ROOT_PASSWORD"' \
   alter table tablename drop index `key`;
   ```
 
+### 索引最佳实践
+
+* [MySQL best practices to follow as a developer][22]
+
 ## DDL
 
 ### 用户及数据库
@@ -488,6 +492,84 @@ for (Map m : hourStats) {
 * 如果查询的两个表大小相当,那么用in和exists差别不大
 * 如果两个表中一个较小一个较大,则子查询表大的用exists,子查询表小的用in
 
+### mysql累加和累减
+
+可以将要累/减的主键自关联,并通过聚合得到累加/减的情况
+
+#### 累加
+
+```sql
+-- 初始化
+drop table if exists cum_demo;
+CREATE TABLE cum_demo (id INT,money INT,starttime int,PRIMARY KEY (id));
+insert into cum_demo(id,money,starttime) values (1,10, 201901),(2,20, 201902),(3,30, 201903),(4,40, 201904);
+```
+
+```sql
+-- 自关联及其结果
+select *
+from cum_demo a
+left outer join cum_demo b
+  on a.starttime >= b.starttime;
+```
+
+```sql
+-- 统计的结果
+select a.starttime
+     , sum(b.money) as asum
+from cum_demo a
+left outer join cum_demo b
+  on a.starttime >= b.starttime
+group by a.starttime
+```
+
+#### 累减
+
+### ddl中的not null default和想象中的可能不太一样
+
+看看[这个问题][19], 详细的解释有[这个][20], 但是如果插入多行记录中有null值就没问题,[见这里][21]
+
+```sql
+-- 创建一张有default value的表
+create table table_name(
+  id int,
+  name varchar(100) not null,
+  sex char(1) not null defalut 'M'
+);
+
+-- 下面的insert语句会报错 sex不能为null值 因为ddl中声明了不能为null
+insert into table_name(id, name, sex) value(1, 'myName', null);
+-- 正确的做法应该是用default关键字声明使用默认值 或者在table后面不加对应的字段
+insert into table_name(id, name, sex) value(1, 'myName', default);
+insert into table_name(id, name) value(1, 'myName');
+
+-- 不会报错但是有2个warning
+-- 这是另外一个问题了
+-- 这时 mysqld 的配置问题 sql_mode 没有声明成 strict_all_tables, 声明了之后也会报错 见[21]
+insert into table_name(id, name, sex) values(1, 'myName', 'F'), (2, 'yourName', null);
+
+-- 如果想要实现我们预想的情况 可以写一个插入前的触发器 就能处理在插入前转换值了
+CREATE TRIGGER `trg_table_name_sex_default_value` BEFORE INSERT ON `table_name`
+  FOR EACH ROW
+  BEGIN
+    IF (NEW.`sex` IS NULL) THEN
+      SET NEW.`sex` := (
+        SELECT `COLUMN_DEFAULT`
+        FROM `information_schema`.`COLUMNS`
+        WHERE `TABLE_SCHEMA` = DATABASE()
+          AND `TABLE_NAME` = 'table_name'
+          AND `COLUMN_NAME` = 'sex'
+      );
+    END IF;
+  END
+-- 或者在应用的层名做 每次调用插入的时候先检查插入的字段是否有空值 有的话将其变成设置的默认值(推荐)
+```
+
+### 正则匹配
+
+* 匹配数字: `[0-9]` 或者 `[[:digit:]]`
+* 匹配前面多个数字: `[0-9]{10}` 或者 `[[:digit:]]{10}`
+
 ## Ref
 
 * [st-How should I tackle --secure-file-priv in MySQL][1]
@@ -512,3 +594,7 @@ for (Map m : hourStats) {
 [16]: https://dev.mysql.com/doc/refman/8.0/en/explain-output.html
 [17]: https://stackoverflow.com/questions/3844899/difference-between-key-primary-key-unique-key-and-index-in-mysql
 [18]: https://stackoverflow.com/a/289759/7152658
+[19]: https://stackoverflow.com/questions/26023246/inserting-null-into-not-null-columns-with-default-value
+[20]: https://stackoverflow.com/a/41927048/7152658
+[21]: https://www.noelherrick.com/blog/mysql-quirk-not-null-defaults
+[22]: https://wpdatatables.com/mysql-best-practices/
