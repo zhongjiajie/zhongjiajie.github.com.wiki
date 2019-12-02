@@ -197,6 +197,20 @@ ENV LC_CTYPE C.UTF-8
 ENV LC_MESSAGES C.UTF-8
 ```
 
+### docker开放远程API调用
+
+* 开启docker远程调用API端口
+  * MAC: 根据[docker/for-mac:ISSUE-770][24],默认不开启远程调用端口,可以fork一个容器开启端口`docker run -d -v /var/run/docker.sock:/var/run/docker.sock -p 127.0.0.1:2375:2375 bobrik/socat TCP-LISTEN:2375,fork UNIX-CONNECT:/var/run/docker.sock`,然后`export DOCKER_HOST=unix:///var/run/docker.sock`
+  * Linux: 
+  * Windows: 点击docker图标,在`设置->通用`选项勾选`Expose daemon on tcp://localhost:2375 without TLS`
+* 在docker-deamon运行的机器中,检查端口是否开放`netstat -anp | grep 2375`或者`lsof -i:2375`
+* 在docker-deamon运行的机器中,检查能否通过tcp访问docker-deamon,`docker -H tcp://localhost:2375 images`
+* 在需要调用remote-api的机器检查2375端口是否开启,`telnet <IP>:2375`,如果上面都能成功倒是这步不成功,就是服务器防火墙没有开放2375端口,开放端口即可
+
+### pycharm中使用docker中的解释器
+
+参照[Configure a remote interpreter using Docker][25],需要根据[docker开放远程API调用](#docker开放远程API调用)先启动远程调用端口,然后新增配置解释器配置.如果是离线的话需要`busybox:latest`以及`pycharm_helper:PY-<对应的版本号>`
+
 ## Tips
 
 * 当遇到部分 `Dockerfile` 没有办法没有正确写出来的时候，可以去 github 搜索一下 `base images + pkg_to_install`
@@ -276,3 +290,5 @@ ENV LC_MESSAGES C.UTF-8
 [21]: https://labs.play-with-docker.com/
 [22]: https://medium.com/better-programming/running-a-container-with-a-non-root-user-e35830d1f42a
 [23]: https://medium.com/@tonistiigi/advanced-multi-stage-build-patterns-6f741b852fae
+[24]: https://github.com/docker/for-mac/issues/770
+[25]: https://www.jetbrains.com/help/pycharm/using-docker-as-a-remote-interpreter.html

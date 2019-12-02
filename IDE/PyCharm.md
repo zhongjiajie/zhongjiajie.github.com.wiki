@@ -3,6 +3,7 @@
 ## 相关设置
 
 * 代码过长 设置换行 `View -> Active Editor -> Use Soft Wraps`
+* 设置Pycharm代码长度提示: [How do I set the maximum line length in PyCharm][2]: `File -> Settings -> Editor -> Code Style -> General: Right margin (columns)`
 
 ## 相关快捷键
 
@@ -37,3 +38,4 @@ idea文件及内容默认不再项目中显示,如果要修改`.idea`文件的�
 ---
 
 [1]: https://stackoverflow.com/a/34359948/7152658
+[2]: https://stackoverflow.com/a/17319775/7152658

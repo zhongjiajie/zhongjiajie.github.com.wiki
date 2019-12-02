@@ -40,6 +40,7 @@
 * 开启给 git 输出着色: `git config --global color.ui true`
 * `git config credential.helper store`: 保存需要输入账户密码的链接,例如以https的方式链接的,设置了credential.helper store之后只要再输入一次账户密码就会记住了
 * windows中文乱码解决办法: [中文乱码][1]
+* 访问github更加快: `git config --global https.proxy 'socks5://127.0.0.1:<PORT>'`
 
 ## config
 
@@ -321,6 +322,7 @@ git-update-index: Register file contents in the working tree to the index
 根据[Do git update-index --assume-unchanged rules propagate to clients on pull][42]知道`update-index`仅对当前的本地库有效,因为index仅仅是存在本地中
 
 * `git update-index [--skip-worktree | --assume-unchanged] <FILE_NAME>` : 将文件保留在git中但是不追踪他的改变.因为在[gitignore](#gitignore)中的文件将不会在git中,如果要保持文件在git中,但是不追踪文件的改变可以使用`update-index`.根据[Keep file in a Git repo, but don't track changes][41],应该使用`--skip-worktree`更好,如果想要恢复改变可以使用`--no-skip-worktree/--no-assume-unchanged`
+* `git update-index --chmod=+x path/to/file`: 修改文件`path/to/file`变成可执行文件, 想要将文件从可执行变成不可执行使用`git update-index --chmod=-x path/to/file`
 
 ## FAQ
 
@@ -378,6 +380,16 @@ git-update-index: Register file contents in the working tree to the index
 
 为了保持原有的规则,一般是使用`git checkout release|hotfix; git merge master`的方式合并的
 
+### 调整commit的顺序
+
+[Reordering of commits][47]: 使用`git rebase -i <HASH>`,然后调整顺序,善用`ddkP`以及`ddp`命令能有效完成部分操作
+
+### git是否保持文件权限
+
+根据[Does git store the read, write, execute permissions for files][28],**So git stores only the content in the file and the execute bit.**,即仅保持文件的内容和文件是否可执行的状态
+
+如果需要修改已经在git仓库中文件的可执行属性,可以使用[update-index](#update-index)中的`--chmod=+x`或者`--chmod=-x`
+
 ---
 
 [1]: http://blog.csdn.net/u013068377/article/details/52168434
@@ -424,3 +436,5 @@ git-update-index: Register file contents in the working tree to the index
 [44]: https://stackoverflow.com/questions/3329943/what-are-the-differences-between-git-branch-fork-fetch-merge-rebase-and-clon
 [45]: https://stackoverflow.com/a/3640806/7152658
 [46]: https://stackoverflow.com/a/10697551/7152658
+[47]: https://stackoverflow.com/a/58087338/7152658
+[48]: https://stackoverflow.com/a/39666624/7152658

@@ -141,6 +141,14 @@
 
 [如何创建draft-PR][21]: 创建成为draft的PR不能被merge,直到将这个PR的Draft标签去掉
 
+### 创建Co-authored的提交
+
+如果一个commit涉及到了多个作者,可以使用github的`Co-authored-by`功能,详见[creating-a-commit-with-multiple-authors][23],即在commit信息中增加合作者名称`Co-authored-by: name <name@example.com>`,相关的真实案例见[AIRFLOW-5749][24]
+
+### 创建一个draft PR
+
+在[创建PR][26]的时候不要直接创建,而是使用`Create Draft Pull Request,`的方式创建,就是一个`draft PR`,如果PR已完成,可以让大家帮忙查看了,就可以使用[changing-the-stage-of-a-pull-request][25]修改PR的状态
+
 ---
 
 [0]: https://help.github.com
@@ -165,3 +173,7 @@
 [20]: https://help.github.com/en/articles/checking-out-pull-requests-locally
 [21]: https://github.blog/2019-02-14-introducing-draft-pull-requests/
 [22]: https://stackoverflow.com/a/51286724/7152658
+[23]: https://help.github.com/en/github/committing-changes-to-your-project/creating-a-commit-with-multiple-authors
+[24]: https://github.com/apache/airflow/pull/6418
+[25]: https://help.github.com/en/github/collaborating-with-issues-and-pull-requests/changing-the-stage-of-a-pull-request
+[26]: https://help.github.com/en/github/collaborating-with-issues-and-pull-requests/creating-a-pull-request

@@ -1,9 +1,9 @@
 #!/usr/bin/env bash
 
-set -e
+set -euo pipefail
 
 SPARK_HOME="/Users/zhongjiajie/Documents/dist/spark-2.3.4-bin-hadoop2.7"
-SPARK_HOSTNAME="MBP"
+SPARK_HOSTNAME="localhost"
 
 # color hint echo
 checho() {

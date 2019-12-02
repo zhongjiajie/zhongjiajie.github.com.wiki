@@ -1,5 +1,9 @@
 # shell命令-按关键字
 
+## 资料
+
+* [bash-手册][4]
+
 ## shell命令与全称对应表
 
 | shell命令 | 对应的全称 |
@@ -58,16 +62,36 @@
 | dpkg | debian package manager |
 | apt | advanced package tool |
 
+## cd
+
+切换目录
+
+* `cd /path`: 切换到对应的目录
+* `cd -`: 切换到上一级目录,上一个目录会以环境变量`$OLDPWD`存储起来,`cd -`等同于`cd $OLDPWD`
+
 ## curl
 
+* curl模拟get请求: `curl -XGET 127.0.0.1/api`或者不带任何参数`curl https://www.example.com`
+* curl模拟post请求
+  * 发送键值对参数: `curl -XPOST 127.0.0.1/api -d "param1=value1&param2=value2"`
+  * 发送json格式参数: `curl -XPOST 127.0.0.1/api -H "Content-type: application/json" -d '{"param1":"value1","param2": "value2"}'`
 * curl的部分参数:
+  * `-X`: 指定HTTP请求
   * `-i`: 显示全部信息
   * `-l`: 只显示头部信息
   * `-v`: 显示get请求全过程解析
-* curl模拟get请求: `curl -XGET 127.0.0.1/api`
-* curl模拟post请求
-  * 接收键值对参数: `curl -XPOST 127.0.0.1/api -d "param1=value1&param2=value2"`
-  * 接收json格式参数: `curl -XPOST 127.0.0.1/api -H "Content-type: application/json" -d '{"param1":"value1","param2": "value2"}'`
+  * `-d`: 发送POST请求数据体`curl -X POST -d'login=emma＆password=123' https://google.com/login`,使用`-d`参数curl会默认是post请求,所以可以省略`POST`关键字.且会在header中加入`Content-Type : application/x-www-form-urlencoded`
+  * `-A`: `User-Agent`,`-A 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/76.0.3809.100 Safari/537.36'`将User-Agent改成chrome浏览器
+  * `-H`: 访问的`headers`,可以指定任意的header,例如`-H 'User-Agent: php/1.0'`
+  * `-F`: 上传二进制文件,`curl -F 'file=@photo.png' https://google.com/profile`,且可以指定类型`curl -F 'file=@photo.png;type=image/png' https://google.com/profile`,以及指定名称`curl -F 'file=@photo.png;filename=me.png' https://google.com/profile`
+  * `-G`: 构造查询参数,`curl -G -d 'q=kitties' -d 'count=20' https://google.com/search`等同于`https://google.com/search?q=kitties&count=20`的`GET`请求,如果删除`-G`会变成一个`POST`请求
+  * `-x`: 使用代理,`curl -x socks5://127.0.0.1:1086 https://www.example.com`,使用代理访问网站,也是`brew`命令能翻墙的原理
+  * `-o`: 将服务器回应保存成一个文件,相等于`wget`,`curl -o example.html https://www.example.com`,会生成一个`example.html`文件
+  * `-O`: 将服务器回应保存成一个文件且URL最后部分作为文件名,`curl -O https://www.example.com/foo/bar.html`会生成一个`bar.html`文件名
+  * `-b`: 发送cookie,`curl -b 'foo=bar' -b 'foo2=baz' https://google.com`,从文件中读取cookie`curl -b cookies.txt https://www.google.com`
+  * `-c`: 将返回的cookie写入文件`curl -c cookies.txt https://www.google.com`
+  * `-e`: Referer请求的来源,`curl -e 'https://google.com?q=example' https://www.example.com`
+  * `-u`: 设置服务器的用户名/密码,`curl -u 'bob:12345' https://google.com/login`
 
 ## ls
 
@@ -479,19 +503,76 @@ tail -n +10 file.txt | head -1
 
 ### 实现bash脚本遇到返回值非0时立马退出
 
-详见[这里][2]
+详见[这里][2],在shell脚本之前设置`set -e`即可,如果象牙更多的设置,使用`set -euxo pipefail`,[bash-手册][4]关于`set`部分有详细的说明,也可以看[Safer bash scripts with 'set -euxo pipefail'][5]
 
 ```sh
 set -e
 # 加上使用 && ||
 ```
 
+* `-e`: exits on error
+* `-u`: errors on undefined variables
+* `-x`: print each command before executing it
+* `-o pipefail`: exits on command pipe failures
+
 ### 怎么跳过文件的前面几行
 
 * 本篇[tail](#tail)有说明,使用`tail -n +$((x+1)) <filename>`跳过文件的前N行
 * 也可是使用`sed`: `sed 1,Nd <filename>`,如果是通过管道获取的数据,使用这个会更加方便
 
+### 在命令行运行shell脚本中的函数
+
+参照[这里][3],在shell脚本后面增加`"$@"`,运行函数的时候可以直接`bash <SCRIPT_NAME>.sh <FUNCTION_NAME>`
+
+```sh
+testA() {
+  echo "TEST A $1";
+}
+testB() {
+  echo "TEST B $2";
+}
+"$@"
+```
+
+### 编写shell时推荐使用env二进制文件
+
+It is often recommended to use the env command in the shebang:
+
+```sh
+#!/usr/bin/env bash
+```
+
+The env command will determine the path to the bash binary in the current environment. (i.e. using the current PATH) This is useful when the script has to run in various environments where the location of the bash binary is unknown, in other words across multiple Unix and Unix-like platforms. However, this renders the actual version of bash that will interpret the script unpredictable.
+
+### 更加高级的切换目录
+
+#### pushd
+
+* `pushd /path`: 会将当前目录`current_path`和`/path`目录放到一个虚拟堆栈中,通过[dirs](#dirs)命令可以查看虚拟堆栈的情况
+* `pushd`: 在虚拟堆栈中顶部的两个堆栈进行切换,并将两个路径的位置调换顺序
+* `pushd +n`: 切换到指定目录中,`n`代表虚拟堆栈的编号,可以通过[dirs](#dirs)查看编号.切换的方式是将虚拟堆栈逐一出栈,插入栈底,知道取出虚拟位置的路径为止
+
+#### popd
+
+* `popd`: 将虚拟堆栈中的栈顶元素出栈
+* `popd +n`: 将虚拟堆栈中的指定位置的元素出栈,元素位置可以通过[dirs](#dirs)查看编号
+
+#### dirs
+
+* `dirs`: 查看虚拟堆栈的情况
+* `dirs -p - v`: 每行显示一个虚拟堆栈的路径情况,上面是栈顶,下面是栈底,并带上符号
+
+### 查看端口是否被占用
+
+* `netstat`:
+  * Linux: `netstat -anp | grep <PORT>`
+  * MAC: `netstat -an | grep <PORT>`
+* `lsof`: `lsof -i:<PROT>`
+
 ---
 
 [1]: https://askubuntu.com/questions/122141/whats-the-difference-between-tar-gz-and-gz-or-tar-7z-and-7z
-[2]: https://askubuntu.com/questions/122141/whats-the-difference-between-tar-gz-and-gz-or-tar-7z-and-7z
+[2]: https://stackoverflow.com/a/2871034/7152658
+[3]: https://stackoverflow.com/a/16159057/7152658
+[4]: https://www.gnu.org/software/bash/manual/bash.html
+[5]: https://vaneyckt.io/posts/safer_bash_scripts_with_set_euxo_pipefail/

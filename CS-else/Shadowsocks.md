@@ -63,6 +63,16 @@
 * [chinaz][13]
 * [ipip][14]
 
+### 命令行使用代理
+
+将下面的命令放到`bashrc`或者`zshrc`,需要命令行翻墙的时候使用`proxy`命令,不需要使用的时候使用`unproxy`
+
+```sh
+# proxy list
+alias proxy='export HTTP_PROXY=http://127.0.0.1:1087; export ALL_PROXY=sock5://127.0.0.1:1087'
+alias unproxy='unset ALL_PROXY; unset HTTP_PROXY;'
+```
+
 ---
 
 [1]: https://github.com/shadowsocks/shadowsocks/tree/master

@@ -134,38 +134,152 @@ sh -c 'exec mysqldump test -uroot -p"$MYSQL_ROOT_PASSWORD"' \
 * `mysql索引两种主要结构`:
   * `hash`: hash索引在mysql比较少用,他以把数据的索引以hash形式组织起来,因此当查找某一条记录的时候,速度非常快.但是因为是hash结构,每个键只对应一个值,而且是散列的方式分布.所以他并**不支持范围查找和排序**等功能.
   * `B+树`: b+tree是mysql使用**最频繁**的一个索引数据结构,数据结构以**平衡树**的形式来组织,因为是树型结构,所以更适合用来**处理排序 范围查找**等功能.相对hash索引,B+树在查找单条记录的速度虽然比不上hash索引,但是因为更适合排序等操作,所以他更受用户的欢迎.毕竟不可能只对数据库进行单条记录的操作.
-* `常见的索引`:
-  * `普通索引(INDEX)`: 最基本的索引,没有任何限制**可以有重复**,对数据按照索引的规则进行排序,加快查询速度.`ALTER TABLE table_name ADD INDEX index_name(column_name)`
-  * `唯一索引(UNIQUE)`: 与**普通索引**类似,不同的就是,索引列的值必须**唯一**,但**允许有空值**.`ALTER TABLE table_name ADD UNIQUE(column_name)`
-  * `主键索引(PRIMARY KEY)`: 它是一种特殊的唯一索引,**不允许有空值**.`ALTER TABLE table_name ADD PRIMARY KEY(column_name)`
-  * `全文索引(FULLTEXT)`: 仅可用于`MyISAM`表,针对较大的数据,生成全文索引很耗时好空间.`ALTER TABLE table_name ADD FULLTEXT(column_name)`
-  * `组合索引(INDEX)`: 为了更多的提高mysql效率可建立组合索引,遵循**最左前缀**原则.`ALTER TABLE table_name ADD INDEX index_name(column1, column2, column3)`
-  * 主键和唯一索引的区别:
-    * 主键是一种约束,唯一索引是一种索引,两者**本质**上是不同的
-    * 主键创建后一定包含一个唯一性索引,称为主键索引
-    * 一个表最多只能创建一个主键,但可以创建多个唯一索引
-    * 主键更适合那些不容易更改的唯一标识,如自动递增列、身份证号
-    * 主键可以被其他表引用为外键,而唯一索引不能
-* 通过alter命令增加索引
 
-  ```sql
-  -- 创建主键
-  alter table tablename add primary key (`column`);
-  -- 创建unique索引
-  alter table tablename add unique index (`key`);
-  -- 创建普通索引
-  alter table tablename add index index_name (`column`);
-  -- 创建全局索引
-  alter table tablename add fulltext (`column`);
-  -- 添加多列索引
-  alter table tablename add index index_name (`column1`, `column2`, `column3`);
-  -- 删除key键 unique索引
-  alter table tablename drop index `key`;
-  ```
+### 常见的索引类型
+
+* `聚集索引 主键索引(PRIMARY KEY)`: 它是一种特殊的唯一索引,**不允许有空值**,不能重复,很少改变,经常被检索,不能太长,建议使用**snowflake**生成.`ALTER TABLE table_name ADD PRIMARY KEY(column_name)`
+* `唯一索引(UNIQUE)`: 与**普通索引**类似,不同的就是,索引列的值必须**唯一**,但**允许有空值**.`ALTER TABLE table_name ADD UNIQUE(column_name)`
+* `普通索引(INDEX)`: 最基本的索引,没有任何限制**可以有重复**,对数据按照索引的规则进行排序,加快查询速度.`ALTER TABLE table_name ADD INDEX index_name(column_name)`
+* `全文索引(FULLTEXT)`: 仅可用于`MyISAM`表,针对较大的数据,生成全文索引很耗时好空间.`ALTER TABLE table_name ADD FULLTEXT(column_name)`,查询的时候应该使用`SELECT * FROM article WHERE MATCH(title, content) AGAINST('查询字符串')`
+* `组合索引(INDEX)`: 为了更多的提高mysql效率可建立组合索引,遵循**最左前缀**原则.`ALTER TABLE table_name ADD INDEX index_name(column1, column2, column3)`
+
+#### 主键和唯一索引的区别
+
+[difference-between-key-primary-key-unique-key-and-index-in-mysql][17]
+
+* 主键是一种约束,唯一索引是一种索引,两者**本质**上是不同的
+* 主键创建后一定包含一个唯一性索引,称为主键索引(十一个特殊的唯一索引)
+* 主键不**能为空**,唯一所以可以为空
+* 一个表**最多**只能创建一个主键,但可以创建多个唯一索引
+* 主键更适合那些不容易更改的唯一标识,如自动递增列、身份证号
+* 主键可以被其他表引用为外键,而唯一索引不能
+
+### 主键的相关问题
+
+* InnoDB建表时,可不可以不声明主键
+  * 可以不声明主键,但必须要有聚集索引(主键和聚集索引不是一个东西,不要混淆)
+    * 有主键,主键是聚集索引
+    * 没有主键,首个非空唯一列是聚集索引
+    * 没有符合条件的列,row-id是聚集索引
+* InnoDB建表时,可不可以不声明主键非空
+  * 可以不声明主键非空,会自动加上非空限制
+  * 如果没有设置自增的话,会使用默认值,`int`会是0
+* InnoDB建表时,可不可以选择多个字段做主键
+  * 可以使用联合主键,组合列唯一即可
+* InnoDB插入时,可不可以主动插入自增主键
+  * 可以指定自增列的值,但可能导致空洞
+* InnoDB建表时,可不可以使用联合自增主键
+  * 可以,但自增ID必须在联合主键的第一列
+
+### 几个为什么
+
+#### 为什么要存在索引
+
+用于提升数据库的查找速度,如果没有索引就要通过遍历来查找数据,如果有索引可以通过索引缩小查找的范围
+
+#### 哈希(hash)比树(tree)更快 索引结构为什么要设计成树型
+
+* 哈希,例如HashMap,`查询/插入/修改/删除`的平均时间复杂度都是`O(1)`
+* 树,例如平衡二叉搜索树,`查询/插入/修改/删除`的平均时间复杂度都是`O(lg(n))`
+
+为什么所以不设计成哈希而要设计成树呢?其实和sql的需求有关,其本质是**tree是有序的数据结构 方便范围查询**:
+
+* 如果所有的查询都是进行单行查询`select * from t where name="shenjian";`hash时间复杂度是`O(1)`,tree时间复杂度是`O(lg(n))`,哈希确实比树快多了(**如果业务仅仅需要查询单行记录,确实可以使用hash索引,效率更高**)
+* 但是如果查询中存在`group by, order by, between, <、>`时,hash时间复杂度会退化为`O(n)`,而有序型的tree时间复杂度是`O(log(n))`,而范围查询在sql的时间里是很多的,所以索引选择了使用tree而不是hash作为索引的数据格式(另外`InnoDB`**不支持哈希索引**)
+
+#### 这么多树为什么选择B+ tree
+
+* 二叉搜索树
+  * 当数据量大的时候,树的**高度会比较高**,数据量大的时候,查询会比较慢
+  * 每个节点只存储一个记录,可能导致一次查询有很多次磁盘IO
+* B树(被创造出来就是为了解决索引的数据结构)(**B for balance**)
+  * 不再是二叉搜索,而是m叉搜索
+  * 叶子节点,非叶子节点,都存储数据
+  * **中序遍历**,可以获得所有节点
+* B+树(在B-tree基础上做了优化的数据结构)
+  * 和b-tree一样是m叉搜索
+  * 仅叶子节点存储数据,非叶子节点不储存数据(仅储存在同一层的叶子节点中)
+  * 叶子之间,增加了链表,获取所有节点,不再需要中序遍历
+
+B+树比B树更优的原因:
+
+* 范围查找更优: 定位`min`与`max`之后,链表两端的中间叶子节点,就是结果集,不用中序回溯(**范围查询在SQL中用得很多,这是B+树比B树最大的优势**)
+* 储存更加紧密: 叶子节点存储实际记录行,记录行相对比较**紧密的存储**,适合大数据量磁盘存储
+* 索引更小适合放进内存: 非叶子节点存储记录的PK,用于查询加速,适合内存存储.不存储实际记录,而只存储记录的KEY的话,那么在**相同内存**的情况下,B+树能够存储更多索引
+
+#### B树和B+树的特点
+
+
+#### B+ tree为什么非常适合数据库索引
+
+* 很适合磁盘存储,能够充分利用局部性原理,磁盘预读
+  * 局部性原理: 软件设计要尽量遵循"数据读取集中"与"使用到一个数据,大概率会使用其附近的数据",这样磁盘预读能充分提高磁盘IO
+  * 磁盘预读的思路: 磁盘读写并**不是按需读取**,而是**按页预读**,一次会读一页的数据,每次加载更多的数据,以便未来减少磁盘IO
+* 很低的树高度,能够存储大量数据
+* 索引本身占用的内存很小
+* 能够很好的支持单点查询,范围查询,有序性查询
 
 ### 索引最佳实践
 
 * [MySQL best practices to follow as a developer][22]
+
+### 索引名
+
+* 索引名的作用域是每个表,不能在同一个表中有相同的索引名称,但是可以在不同表中使用相同的索引名
+* 索引名对性能没有影响
+* 索引名对可读性影响很大,建议使用可读性更好的索引名
+
+### 更新主键和唯一索引
+
+根据[][28]可知,主键和唯一所以都是可以更新的,原则上说**关系型数据库的全部数据都是允许更新的**,但是这个操作一般是没有意义的(因为大部分的主键是使用无意义的数字作的),另外修改主键会导致聚集索引重建浪费性能
+
+## 存储引擎
+
+### InnoDB和MyISAM怎么发音
+
+`InnoDB`发音方式是`in-no-dee-bee`,`MyISAM`发音方式是`my-eye-sam`
+
+### InnoDB和MyISAM区别是什么
+
+`InnoDB`和`MyISAM`都是使用b+树实现索引的,索引的类别分成**主键索引(Primary Inkex)**与**普通索引(Secondary Index)**,两个data engine都是比较常用的引擎,
+
+* `InnoDB`支持事务,`MyISAM`不支持事务(MySQL将默认存储引擎从MyISAM 变成InnoDB的重要原因之一)
+* `InnoDB`最小的锁粒度是行锁,`MyISAM`最小的锁粒度是表锁.一个更新语句会锁住整张表,导致其他查询和更新都会被阻塞,因此并发访问受限.(MySQL将默认存储引擎从MyISAM 变成InnoDB的重要原因之一)
+* `InnoDB`支持外键,而`MyISAM`不支持
+* `InnoDB`是聚集索引,`MyISAM`是非聚集索引,详情见[1分钟了解MyISAM与InnoDB的索引差异][27]
+  * `MyISAM`: 索引与行记录是分开存储的,叫做**非聚集索引(UnClustered Index)**,`MyISAM`可以没有主键,其主键索引与普通索引没有本质差异：
+    * 有连续聚集的区域**单独存储行记录**(主键和数据分开存储)
+    * 主键索引的叶子节点,存储**主键**,与对应行记录的**指针**
+    * 普通索引的叶子节点,存储**索引列**,与对应行记录的**指针**(普通索引和主键索引没有太大区别)
+    [[/img/MySQL/storage-engine/MyISAM.png|MyISAM-index]]
+  * `InnoDB`: 主键索引与行记录是存储在**一起**的,故叫做**聚集索引(Clustered Index)**
+    * **没有**单独区域存储行记录(主键和数据统一存储)
+    * 主键索引的叶子节点,**存储主键与对应行记录**(而不是指针,InnoDB的主键查询是非常快的)
+    * InnoDB的表**有且只有一个聚集索引**(因为每一个叶子节点都对应一行数据),这个特性导致:
+      * 如果表定义了PK,则PK就是聚集索引
+      * 如果表没有定义PK,则第一个非空unique列是聚集索引
+      * 否则,InnoDB会创建一个隐藏的row-id作为聚集索引
+    * 由上面的特性产生了一个建议: 建议**使用趋势递增**的key做主键,由于数据行与索引一体,这样不至于插入记录时,有大量索引分裂,行记录移动
+    * 普通索引可以有多个,普通索引的叶子节点存储的是**主键**(**innodb不建议使用较长的列做主键 会导致普通索引过于庞大**),所以innodb在普通所以查询的时候其实是差了两次索引树(先从普通索引查找记录的主键, 然后查找聚集索引中的实际数据)
+    [[/img/MySQL/storage-engine/InnoDB.png|InnoDB-index]]
+* `InnoDB`不保存表的具体行数,`MyISAM`用一个变量保存了整个表的行数,`select count(*) from table`时`InnoDB`需要全表扫描,而`MyISAM`只需要读出该变量即可,速度很快
+* `InnoDB`在磁盘中保存成同一个文件其大小受制于操作系统,一般为2GB,`MyISAM`存储成三个文件: 表定义文件`.frm`,数据文件`.MYD`(MYData),索引文件`.MYI`(MYIndex)
+
+## 优化
+
+### 优化的两个方面
+
+在数据库优化上有两个主要方面: 即安全与性能
+
+* **安全**: 数据可持续性
+* **性能**: 数据的高性能访问
+
+### 优化的维度
+
+**硬件**、**系统配置**、**数据库表结构**、**SQL及索引**,其中优化选择为:
+
+* 优化成本: 硬件 > 系统配置 > 数据库表结构 > SQL及索引
+* 优化效果: 硬件 < 系统配置 < 数据库表结构 < SQL及索引
 
 ## DDL
 
@@ -177,7 +291,7 @@ create user 'username'@'localhost' identified by 'password';  -- 如果想要都
 -- 刷新
 flush privileges;
 -- 新建数据库并指定数据库编码以及字符序 CHARSET指定数据库编码 COLLATE指定字符序
--- mysql的字符序遵从命名惯例。以_ci(表示大小写不敏感),以_cs(表示大小写敏感),以_bin(表示用编码值进行比较)
+-- mysql的字符序遵从命名惯例.以_ci(表示大小写不敏感),以_cs(表示大小写敏感),以_bin(表示用编码值进行比较)
 create database test DEFAULT CHARSET utf8 COLLATE utf8_general_ci;
 ```
 
@@ -229,7 +343,7 @@ DROP [TEMPORARY] TABLE [IF EXISTS]
 `no action`: 表示不做任何操作
 `set null`: 表示在外键表中将相应字段设置为null
 `set default`: 表示设置为默认值
-`cascade`: 表示`级联`操作，就是说，如果主键表中被参考字段更新，外键表中也更新，主键表中的记录被删除，外键表中改行也相应删除
+`cascade`: 表示`级联`操作,就是说,如果主键表中被参考字段更新,外键表中也更新,主键表中的记录被删除,外键表中改行也相应删除
 
 外键`on cascade`约束,当对应主键表的字段改变时同时改变外键表中的字段,一般常用的为`on update cascade`(级联更新)和`on delete cascade`(级联删除)
 
@@ -242,6 +356,10 @@ DROP [TEMPORARY] TABLE [IF EXISTS]
 * Mysql条件语句in与or效率对比:
   * 如果in和or所在列*有索引或者主键*的话,or和in没啥差别,*执行计划*和执行时间都几乎一样
   * 如果in和or所在列*没有索引*的话,性能差别就很大了,in胜出
+
+### 设置变量
+
+* `set`命令: `SET @var_name = value`或者使用`SET @var := value`
 
 ### 查看执行计划
 
@@ -368,9 +486,9 @@ where t1.col1 = '2017-09-20'
 
 ### replace
 
-一个表建立了唯一索引,当我们再向这个表中使用已经存在的键值insert一条记录,那将会抛出一个主键冲突的错误。如果想要用新记录的值来覆盖原来的记录值。方法一是使用`delete`语句删除原先的记录,然后再使用insert新的记录。方法二是使用`replace`语句。
+一个表建立了唯一索引,当我们再向这个表中使用已经存在的键值insert一条记录,那将会抛出一个主键冲突的错误.如果想要用新记录的值来覆盖原来的记录值.方法一是使用`delete`语句删除原先的记录,然后再使用insert新的记录.方法二是使用`replace`语句.
 
-使用`replace`插入一条记录时,如果不重复,replace就和insert的功能一样,如果有重复记录,REPLACE就使用新记录的值来替换原来的记录值。使用REPLACE的最大好处就是可以将delete和insert合二为一,形成一个原子操作。这样就可以不必考虑在同时使用DELETE和INSERT时添加事务等复杂操作了。
+使用`replace`插入一条记录时,如果不重复,replace就和insert的功能一样,如果有重复记录,REPLACE就使用新记录的值来替换原来的记录值.使用REPLACE的最大好处就是可以将delete和insert合二为一,形成一个原子操作.这样就可以不必考虑在同时使用DELETE和INSERT时添加事务等复杂操作了.
 
 **注意:**在使用REPLACE时,表中必须有唯一索引,而且这个索引所在的字段不能允许空值,否则REPLACE就和INSERT完全一样的
 
@@ -478,13 +596,6 @@ for (Map m : hourStats) {
 }
 ```
 
-### 主键和唯一索引的区别
-
-[difference-between-key-primary-key-unique-key-and-index-in-mysql][17]
-
-* 主键不**能为空**,唯一所以可以为空
-* 一张表只能定义**一个**主键,但是多个唯一索引
-
 ### in和exists的区别
 
 **in**是把外表和内表作hash连接,而e**xists**是对外表作loop循环,每次loop循环再对内表进行查询.不能认为exists比in的效率高
@@ -570,6 +681,63 @@ CREATE TRIGGER `trg_table_name_sex_default_value` BEFORE INSERT ON `table_name`
 * 匹配数字: `[0-9]` 或者 `[[:digit:]]`
 * 匹配前面多个数字: `[0-9]{10}` 或者 `[[:digit:]]{10}`
 
+### 运行mysql的查询结果
+
+* 在mysql里面时.使用`INTO OUTFILE`到指定的文件,然后`source`文件,详见[这里][23]
+
+```sql
+SELECT CONCAT('OPTIMIZE TABLE `', ist.TABLE_SCHEMA,'`.',  ist.TABLE_NAME, ';')
+FROM INFORMATION_SCHEMA.TABLES ist
+WHERE table_schema = 'my_schema'
+INTO OUTFILE '/tmp/my_optimization';
+SOURCE 'tmp/my_optimization';
+```
+
+* 如果想要直接在shell中调用
+
+```sh
+# 这个会产生很多无用的输入 如果仅想要保存自己需要的文件到 /path/to/results.txt 可以在重定向前增加 grep -E 进行正则过滤
+mysql -vv -u usr -p pwd < sql_file_name > /path/to/results.txt
+```
+
+### datetime和timestamp的选择
+
+[官方文档说明][24]
+
+```doc
+The DATETIME type is used when you need values that contain both date and time information. MySQL retrieves and displays DATETIME values in 'YYYY-MM-DD HH:MM:SS' format. The supported range is '1000-01-01 00:00:00' to '9999-12-31 23:59:59'.
+
+...
+
+The TIMESTAMP data type has a range of '1970-01-01 00:00:01' UTC to '2038-01-09 03:14:07' UTC. It has varying properties, depending on the MySQL version and the SQL mode the server is running in.
+```
+
+* `datetime`是一个常量,`timestamp`是一个随着`time_zone`变化的变量,是一个确切的时间(相对UTC)的时间
+* 应该使用`datetime`作为元数据的记录字段,因为范围更加广,且是固定值,不会随着时区变化而变化.如果想要配置插入和更新的默认值,使用`datetime not null default current_timestamp on update current_timestamp`
+* `timestamp`经常用于追踪记录的变化,记录每次更新他也会更新.如果想要储蓄具体的时间请使用`datetime`
+* `datetime`代表日期(如日历所见)和时间(如时钟所见),`timestamp`代表具体的带有时区的时间点
+* 对`datetime`查询不会被缓存,但是对`timestamp`查询会被缓存
+* 如果想在应用中使用`unixtime`,还是应该使用`datetime`类型,因为可以方便的使用`select unix_timestamp('2019-01-01')`
+
+### mysql紧急情况处理
+
+* 突然的业务办理卡顿,无法进行正常的业务处理
+
+   ```sql
+   -- 查看进程列表
+   show processlist
+   -- 查看执行计划
+   explain select id ,name from stu where name='clsn';
+   -- 查看表的索引
+   show index from table;
+   -- 通过执行计划判断,索引问题（有没有、合不合理）或者语句本身问题
+
+   -- 查看锁状态
+   show status  like '%lock%';
+   -- 杀掉有问题的session
+   kill SESSION_ID;
+   ```
+
 ## Ref
 
 * [st-How should I tackle --secure-file-priv in MySQL][1]
@@ -598,3 +766,9 @@ CREATE TRIGGER `trg_table_name_sex_default_value` BEFORE INSERT ON `table_name`
 [20]: https://stackoverflow.com/a/41927048/7152658
 [21]: https://www.noelherrick.com/blog/mysql-quirk-not-null-defaults
 [22]: https://wpdatatables.com/mysql-best-practices/
+[23]: https://stackoverflow.com/a/16014411/7152658
+[24]: https://dev.mysql.com/doc/refman/8.0/en/datetime.html
+[25]: https://mp.weixin.qq.com/s/jVwDvpfP84YbCIdKCjrGxQ
+[26]: https://mp.weixin.qq.com/s/FUXPXKfKyjxAvMUFHZm9UQ
+[27]: https://mmbiz.qpic.cn/mmbiz_png/YrezxckhYOzaFEbhaCuVRlaia4wNntsw1dyQHl745gn5v8R0MyPUtW9mzMuYkobiaF0I0S8Lvca0O3ZicRXn3sGTg/640?wx_fmt=png&tp=webp&wxfrom=5&wx_lazy=1&wx_co=1
+[28]: https://stackoverflow.com/a/16451558/7152658

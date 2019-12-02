@@ -105,7 +105,7 @@ style:
 #### brew安装及更新慢
 
 * 使用terminal代理(**推荐**)
-  * 使用命令行代理功能,实现命令行翻墙`ALL_PROXY=sock5://127.0.0.1:1087`,[这里][17],或者直接写到`.zshrc`文件中`alias proxy='export HTTP_PROXY=http://127.0.0.1:1087; export HTTPS_PROXY=https://127.0.0.1:1087;export ALL_PROXY=sock5://127.0.0.1:1087'`
+  * 使用命令行代理功能,实现命令行翻墙`ALL_PROXY=sock5://127.0.0.1:1087`,[这里][17],或者直接写到`.zshrc`文件中`alias proxy='export HTTP_PROXY=http://127.0.0.1:1087; export ALL_PROXY=sock5://127.0.0.1:1087'`,然后加上一个取消proxy的命令`alias unproxy='unset HTTP_PROXY; unset ALL_PROXY;'`
 * 国内镜像
   * [清华大学homebrew镜像][1]
   * [中科大homebrew镜像][2]
@@ -167,7 +167,47 @@ Homebrew Cask就是这样一款终端下的程序管理器，它扩展了Homebre
 
 #### 命令行相关
 
+##### 安装bash v5
+
+[Install Bash 5 on macOS][18]
+
 ##### zsh
+
+##### zsh自定义配置
+
+```sh
+##############################################
+# three part confugire
+##############################################
+# set default language
+export LANG="en_GB.UTF-8"
+
+# the fuck configure
+eval $(thefuck --alias)
+
+# virtaulenvwrapper
+VIRTUALENVWRAPPER_PYTHON=$(which python3)    # 这句一定要添加，不然会默认用python2 来解析
+export WORKON_HOME=$HOME/.virtualenvs
+source $(which virtualenvwrapper.sh)
+
+# autojump
+[ -f /usr/local/etc/profile.d/autojump.sh ] && . /usr/local/etc/profile.d/autojump.sh
+
+# mysql client
+export PATH="/usr/local/opt/mysql-client/bin:$PATH"
+
+# openssl is not on the link path by default
+export LIBRARY_PATH="$LIBRARY_PATH:/usr/local/opt/openssl/lib/"
+
+# proxy list
+alias proxy='export HTTP_PROXY=http://127.0.0.1:1087; export ALL_PROXY=sock5://127.0.0.1:1087'
+alias unproxy='unset ALL_PROXY; unset HTTP_PROXY;'
+
+# maven home
+export NVM_DIR="$HOME/.nvm"
+[ -s "$NVM_DIR/nvm.sh" ] && \. "$NVM_DIR/nvm.sh"  # This loads nvm
+[ -s "$NVM_DIR/bash_completion" ] && \. "$NVM_DIR/bash_completion"  # This loads nvm bash_completion
+```
 
 ##### oh-my-zsh
 
@@ -307,6 +347,18 @@ Homebrew Cask就是这样一款终端下的程序管理器，它扩展了Homebre
 
 `System Preferences -> Mission Control -> dashboard -> off`
 
+### mac删除iphone中的图片
+
+[iPhone 上的照片怎么批量删除][19]: 使用 image capture,最好是升级catalina 10.15.1 更加方便使用该功能
+
+### 系统更新后命令行软件不能使用
+
+[after macOS Update (xcrun: error: invalid active developer path (/Library/Developer/CommandLineTools)][20]
+
+### mac备份iphone的路径
+
+根据[Locate backups of your iPhone, iPad, and iPod touch][20],路径在`~/Library/Application Support/MobileSync/Backup/`
+
 ---
 
 [1]: https://mirrors.tuna.tsinghua.edu.cn/help/homebrew/
@@ -326,3 +378,7 @@ Homebrew Cask就是这样一款终端下的程序管理器，它扩展了Homebre
 [15]: https://www.v2ex.com/t/361578#reply5
 [16]: https://support.apple.com/zh-cn/HT204172#portables
 [17]: https://nusr.github.io/post/2019/2019-04-13-mac-homebrew/
+[18]: https://scriptingosx.com/2019/02/install-bash-5-on-macos/
+[19]: https://www.zhihu.com/question/19753989/answer/20637549
+[20]: https://stackoverflow.com/questions/52522565/git-is-not-working-after-macos-update-xcrun-error-invalid-active-developer-pa
+[20]: https://support.apple.com/lv-lv/HT204215#findiTunes

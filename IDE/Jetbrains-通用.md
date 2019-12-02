@@ -58,9 +58,14 @@ Jetbrains公司的下边栏可以实现很多功能, 如:`typo terminal database
 
 [详见这里-持续更新][4]
 
+### jetbrains突然不能打开
+
+运行命令查看具体是什么问题`/Applications/PyCharm.app/Contents/MacOS/pycharm`,详见这里[Can-t-open-IntelliJ-on-MacOs][5]
+
 ---
 
 [1]: https://stackoverflow.com/a/19034899/7152658
 [2]: https://www.jetbrains.com/help/pycharm/project-structure-dialog.html
 [3]: https://www.jetbrains.com/help/idea/settings-editor-appearance.html
 [4]: https://zhile.io/2018/08/25/jetbrains-license-server-crack.html
+[5]: https://intellij-support.jetbrains.com/hc/en-us/community/posts/115000120784-Can-t-open-IntelliJ-on-MacOs

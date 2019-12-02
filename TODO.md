@@ -51,7 +51,12 @@ https://www.jianshu.com/p/1a3625a71118
 * python-mypy
 * vscode插件
 * kerberos
-* 解决文件夹中的tmp文件
+* spark中的执行计划
+* 找大数据工作的相关准备
+  * Hadoop
+  * Hive
+  * Spark
+  * Yarn
 
 ### format
 

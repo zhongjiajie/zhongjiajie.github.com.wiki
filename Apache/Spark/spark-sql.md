@@ -21,6 +21,8 @@
 
 spark查看执行计划和RDBMS一样,使用的是`explain`关键字.执行计划中经常看到的`Tungsten`是[spark 1.4新的储存引擎][3],[这里][4]有关于,如果想要查看**逻辑计划和查询优化器**,使用`explain extended`
 
+如果使用编程的方式,在spark1中使用`sqlContext.sql("your SQL query").explain(true)`,在spark2中使用`spark.sql("your SQL query").explain(true)`
+
 ### 执行计划部分解析
 
 * `distribute by rand()`: 重新分区`TungstenExchange hashpartitioning(_nondeterministic#xxx,<PARTITION_NUM>)`,其中`_nondeterministic`对应的`rand`(如果是具体的filed就是显示`TungstenExchange hashpartitioning(filed#xxx,<PARTITION_NUM>)`),`PARTITION_NUM`和`set spark.shuffle.partitions=<PARTITION_NUM>`,**这个可以检查repartition是否和预想中的一样**
@@ -35,6 +37,7 @@ spark查看执行计划和RDBMS一样,使用的是`explain`关键字.执行计�
     ```sql
     +- Sort
     ```
+
 * `limit <LIMIT_NUM>`: `Limit <LIMIT_NUM>`获取前几条
 
 #### 执行计划注意事项
