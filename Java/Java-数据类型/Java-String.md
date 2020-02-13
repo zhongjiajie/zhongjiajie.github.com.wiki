@@ -36,6 +36,8 @@ System.out.println(output);
 System.out.format(formatString, name, age, hobby);
 ```
 
+如果`String.format`中有`%`不想呀格式化,应该使用`%%`,[这里][2]
+
 ## String常用方法的比较
 
 * `boolean equals(Object anObject)`: 判断内容是否相同
@@ -203,5 +205,5 @@ String padded = String.format("%" + password.length() + "s", "").replace(' ', '*
 
 ---
 
-[1]: https://stackoverflow.com/a/17592905/7152658
 [1]: https://commons.apache.org/proper/commons-lang/javadocs/api-2.6/org/apache/commons/lang/StringUtils.html#leftPad(java.lang.String,%20int)
+[2]: https://stackoverflow.com/a/5011981/7152658

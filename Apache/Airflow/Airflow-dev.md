@@ -11,4 +11,17 @@ You need to take care of when you read Apache Airflow code base.
 
 * 主要逻辑都集中在~~`models.py`~~airflow.models文件夹[PR-5056][1]重构了models的代码和`jobs.py`中
 
+## breeze
+
+* [最新的Breeze文档]
+* 重新拉取最新的images: `./breeze --force-pull-images --force-build-images`
+
+### 常规操作流程
+
+* 进入breeze环境: `./breeze`
+* 在breeze中启动webserver/scheduler: `airflow webserver`,此时的本机`28080`端口就能访问webserver, `airflow scheduelr`可以启动scheduler
+* 运行某些test: `pytest tests/test_core.py`
+* 退出breeze: `./breeze -k`(不再breeze中运行)
+
 [1]: https://github.com/apache/airflow/pull/5056
+[2]: https://github.com/PolideaInternal/airflow/blob/more-gsod-improvements/BREEZE.rst

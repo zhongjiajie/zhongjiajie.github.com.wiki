@@ -1,5 +1,9 @@
 # Jetbrains 通用
 
+## 快捷键
+
+* 跳到特定的行: windows使用`control + g`,mac使用`command + l`
+
 ## git 图形化相关
 
 ### commit

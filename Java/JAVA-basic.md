@@ -967,6 +967,10 @@ for (Number n : map.values());
 
 `java -cp $CLASSPATH` `-cp`参数后面是类路径,是指定给解释器到哪里找到你的.class文件
 
+### interface不需要写public static final
+
+[link][13]
+
 ---
 
 [1]: https://stackoverflow.com/a/33222690/7152658
@@ -976,3 +980,4 @@ for (Number n : map.values());
 [6]: https://stackoverflow.com/a/509288/7152658
 [11]: https://stackoverflow.com/a/3571239/7152658
 [12]: https://stackoverflow.com/a/3886/7152658
+[13]: https://stackoverflow.com/a/17592905/7152658

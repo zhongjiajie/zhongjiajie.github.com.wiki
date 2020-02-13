@@ -445,6 +445,7 @@ alter table tablename drop index `key`;
 ------------------
 -- 修改表名
 alter table old_tablename rename to new_tablename;
+rename table old_table to new_table;
 
 ------------------
 -- 字段相关
@@ -738,6 +739,10 @@ The TIMESTAMP data type has a range of '1970-01-01 00:00:01' UTC to '2038-01-09 
    kill SESSION_ID;
    ```
 
+### not in遇到null时的特殊情况
+
+[MySQL NOT IN query giving wrong results][29]: 如果`not in`遇到null,会返回0条结果
+
 ## Ref
 
 * [st-How should I tackle --secure-file-priv in MySQL][1]
@@ -772,3 +777,4 @@ The TIMESTAMP data type has a range of '1970-01-01 00:00:01' UTC to '2038-01-09 
 [26]: https://mp.weixin.qq.com/s/FUXPXKfKyjxAvMUFHZm9UQ
 [27]: https://mmbiz.qpic.cn/mmbiz_png/YrezxckhYOzaFEbhaCuVRlaia4wNntsw1dyQHl745gn5v8R0MyPUtW9mzMuYkobiaF0I0S8Lvca0O3ZicRXn3sGTg/640?wx_fmt=png&tp=webp&wxfrom=5&wx_lazy=1&wx_co=1
 [28]: https://stackoverflow.com/a/16451558/7152658
+[29]: https://stackoverflow.com/a/53719489/7152658

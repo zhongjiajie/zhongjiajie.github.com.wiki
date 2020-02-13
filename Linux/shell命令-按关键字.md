@@ -299,6 +299,16 @@ else
 fi
 ```
 
+## trap
+
+```sh
+trap [-lp] [[arg] sigspec ...]
+
+The command arg is to be read and executed when the shell receives signal(s) sigspec.
+```
+
+这个在特殊情况非常有用,如果想要程序退出时运行一段函数,就可以按照[How to run a command before a Bash script exits][6]完成
+
 ## 解压压缩
 
 [What's the difference between .tar.gz and .gz, or .tar.7z and .7z][1]中有关于各个压缩格式的区别,其中比较重要的两点是
@@ -576,3 +586,4 @@ The env command will determine the path to the bash binary in the current enviro
 [3]: https://stackoverflow.com/a/16159057/7152658
 [4]: https://www.gnu.org/software/bash/manual/bash.html
 [5]: https://vaneyckt.io/posts/safer_bash_scripts_with_set_euxo_pipefail/
+[6]: https://stackoverflow.com/a/2130323/7152658

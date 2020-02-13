@@ -203,6 +203,8 @@ for connection in conf.get('connection'):
   session.close()
   ```
 
+* 从master中编译或者使用breeze运行时,这样创建用户:`airflow users create --role Admin --username admin --email zhongjiajie955@hotmail.com --firstname jiajie --lastname zhong --password admin`
+
 ## DAG开发流程
 
 ### 调试
