@@ -55,7 +55,16 @@
   }
   ```
 
+## DSL
+
+### aggregation
+
+#### filters aggregation
+
+filters aggregation可以实现对类似条件的多次聚合[filters aggregation][3]
+
 ---
 
 [1]: https://mp.weixin.qq.com/s?__biz=MzIzMTE1ODkyNQ==&mid=2649411618&idx=1&sn=8f7fe7e4635a0336726adc26e7c41000&chksm=f0b615c0c7c19cd61710ed3ac8d3299c77c4eff97fda281ae9cb5f110d22b81454068a4d5a53&mpshare=1&scene=1&srcid=#rd
 [2]: https://www.cnblogs.com/zlslch/p/6440114.html
+[3]: https://www.elastic.co/guide/en/elasticsearch/reference/current/search-aggregations-bucket-filters-aggregation.html

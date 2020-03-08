@@ -7,6 +7,7 @@ You need to take care of when you contribution to Apache Airflow.
 * hook是怎么使用的,如果初始化后存在是会继续保留的么,那对`self.var`赋值之后可以继续使用?[这里][100]
 * test coverage是什么意思?[这里][102]
 * up to 2019-01-28,CI test还是会无缘无故的报错,[目前还没有人有空解决这个问题][23]
+* scheduler中也会将jar包放进解析中
 
 ## email
 

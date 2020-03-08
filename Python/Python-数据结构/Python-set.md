@@ -19,3 +19,20 @@ a = set('abracadabra')  # a = {'a','b','r','a','c','a','d','a','b','r','a'}
 * in a or b but not both: `a ^ b`
 
 和列表解析一样,支持集合解析: `a = {x for x in 'abracadabra' if x not in 'abc'}`
+
+## set基础知识
+
+* set没有对应的literal syntax
+
+  ```py
+  # equal empty list
+  []
+  # empty tuple
+  ()
+  # empty dict
+  {}
+  ```
+
+---
+
+[1]: https://stackoverflow.com/a/6130391/7152658

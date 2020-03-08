@@ -33,61 +33,6 @@
 
 ## 开发者相关
 
-### 表达相关
-
-#### 表达
-
-* 新手: newbie
-* 极好的(表示赞叹惊讶): awesome
-* 会被覆盖: it will get shadowed
-* 有一点奇怪: a little odd
-* 但是有一个问题: one question though
-* 一半的印象(用来形容有一点印象不确定的事): half-memories
-* 范围规则(形容变量或函数的有效范围): scoping rules
-* 用前面的而不是后面的: instead of
-* 我的错: my bad, my fault
-* jira相关的ISSUE: create jira ticket
-* 深入进去挖掘原因: dig in to find out why
-* 次要的,小的: minor
-* 我们思考一下: thoughts
-* 我的意见: my two cents, 通常用法是please find me two cents
-* 重构: refactor .vs. refactoring
-* 并发: concurrent
-* 根据你的建议修改: updated code base on your recommendation
-* 别的建议: additional advice
-* jira中关于issue的分类有: improvement bug
-* 形容找得非常好: Good catch
-* 按照字母排序: alphabetical
-* 我非常同意: I couldn't disagree more
-* 覆盖变量名: overwriting variables
-* 表赞叹: Cheers
-* 提供: provide
-* I would like to hear yours opinion
-* 继承: inherit
-* 合适: appropriate
-* 感谢XXX的澄清说明: Thanks XXX for the clarification
-* 片状测试(单元测试/容易错误的测试?)[PR-4457][19]: flaky test
-* Don't get me wrong, I never think we have done well enough: 不要误会我的意思,我不认为我们已经做得很好了
-* big thanks to someone: 非常感谢xx
-* community over code: AFS 提倡 community over code （社区大于代码）
-* 理解不正确: or I understand incorrectly
-* 感谢提出这个想法: thanks for brining this up
-* 通过某人澄清: Clarify with someone
-* 如果我错了请指正: Correct me if I'm wrong
-* 谢谢你保持警惕: Thanks for being vigilant
-* 对这个更改没有太强力的建议: Don't have very strong opinion on whether to change the context like this
-
-#### 缩写
-
-* **LGTM**: looks good to me,自己没有意见.一般表示认为这个pr符合repo的要求
-* **PTAL**: please take a look,希望别人过来看看自己的代码,一般在提了pr之后希望别人来review
-* **WIP**: work in process, 正在进行中
-* **ASAP**: as soon as possible,尽快
-* **FYI**: for your information, 供您参考
-* **WDYT**: what do you think, 你认为怎么样
-* **thx**: thanks,感谢
-* **PS**: post scrpit,后记
-
 ### 搜索项目
 
 * `path:app/public`: 在app/public directory目录下搜索

@@ -34,6 +34,8 @@
 
 ### 如何设置时间
 
+[How to Set Time, Timezone and Synchronize System Clock Using timedatectl Command][9]
+
 * 硬件时间: `timedatectl set-local-rtc 1`将硬件时间设成localtime,`timedatectl set-local-rtc 0`将硬件时间设成UTC
 * 设置系统时间: `timedatectl set-time "2012-10-30 18:17:16"`
 
@@ -73,18 +75,24 @@
 
 * 开启了服务后，用`nmap`查看对口开启，本地能`telnet`通，远端不能`telnet`端口号，显示**no route to host**： [局域网no route to host 解决][4]
 
-## 各种压缩包的区别
+## 其他
 
-* [What's the difference between .tar.gz and .gz, or .tar.7z and .7z](https://askubuntu.com/questions/122141/whats-the-difference-between-tar-gz-and-gz-or-tar-7z-and-7z): windows里面归档（多个文件合成一个文件）和压缩是一起的，但是linux里面归档和压缩是分开的，tar只负责归档，gzip只负责压缩，所以要实现归档也压缩，就要先 tar 再 gzip，所以最后的文件是`.tar.gz`
+### crontab
 
-* Linux关机顺序:
-  * `who`: 查看有没有其他用户登录
-  * `sync`: 为了加快对磁盘文件的读写速度，位于内存中的文件数据不会立即同步到磁盘上，因此关机之前需要先进行 sync 同步操作
-  * `shutdown`: `shutdown [-krhc] 时间 [信息]`
+* crontab配置方便的网站[这里][10]
+* crontab日志的路径一般为`/var/log/cron*`
+
+### NTP服务器
+
+Linux的时间是从1970-01-01开始计算秒数的，这个是软体时间。BIOS内部芯片也有一个时间，叫做硬体时间，但是有BIOS芯片本身的原因，导致时间存在差异，此时就需要一个机制用于时间的同步，NTP(Network Time Protocol)服务器就是做这件事的。
 
 ## TMP
 
 * 通过命令链接在后台运行的进程[1]: `jobs`看看有什么进程，`fg %进程号`接入进程，**ps：要在同一个terminal里面**
+* Linux关机顺序:
+  * `who`: 查看有没有其他用户登录
+  * `sync`: 为了加快对磁盘文件的读写速度，位于内存中的文件数据不会立即同步到磁盘上，因此关机之前需要先进行 sync 同步操作
+  * `shutdown`: `shutdown [-krhc] 时间 [信息]`
 
 ---
 
@@ -95,3 +103,5 @@
 [6]: https://xanmanning.co.uk/2017/05/29/best-practice-for-mounting-an-lvm-logical-volume-with-etc-fstab.html
 [7]: https://linux.cn/article-3965-1.html
 [8]: https://linux.cn/article-3974-1.html
+[9]: https://www.tecmint.com/set-time-timezone-and-synchronize-time-using-timedatectl-command/
+[10]: https://crontab.guru/

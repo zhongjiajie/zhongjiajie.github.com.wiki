@@ -39,10 +39,14 @@ spark.driver.memory   4G
 ```sh
 spark.executor.cores  4
 spark.driver.cores    4
-
 ```
+
+### spark在内存不够的时候如果在大规模计算
+
+[内存有限的情况下 Spark 如何处理 T 级别的数据][2]
 
 ---
 
 [1]: https://gsamaras.wordpress.com/code/spark-container-exited-with-a-non-zero-exit-code-143/
+[2]: https://www.zhihu.com/question/23079001/answer/23569986
 [3]: https://gsamaras.wordpress.com/code/memoryoverhead-issue-in-spark/

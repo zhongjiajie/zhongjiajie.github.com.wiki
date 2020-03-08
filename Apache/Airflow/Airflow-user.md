@@ -277,6 +277,10 @@ sshOperator(
 )
 ```
 
+### 外部触发DAG并传递参数
+
+参考[这里][32]，通过`--conf`flag传递参数，如`{{ dag_run.conf['key'] }}`，如果operator中要使用时，就`context['dag_run'].conf['key']`拿回对应的参数
+
 ## Ref
 
 * [解密 Airbnb 的数据流编程神器：Airflow 中的技巧和陷阱][3]
@@ -320,3 +324,4 @@ sshOperator(
 [29]: https://medium.com/bluecore-engineering/were-all-using-airflow-wrong-and-how-to-fix-it-a56f14cb0753
 [30]: https://stackoverflow.com/a/42022065/7152658
 [31]: http://airflow.apache.org/tutorial.html#templating-with-jinja
+[32]: https://stackoverflow.com/a/45987981/7152658

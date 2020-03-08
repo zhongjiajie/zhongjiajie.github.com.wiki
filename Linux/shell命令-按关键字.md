@@ -223,8 +223,11 @@ grep -v 'pattern' jvm.log
 查找内容
 
 * `-name`: 查找名称
+* `-iname`: 查找后缀名
 
 * `find . -name '.py'`: 查找文件夹下面所有py结尾的文件
+* `find . -type f -iname '*.pdf'`: 查找当前文件夹下类型为文件，且扩展名是`pdf`的文件
+* `find /path -name "*.py" -o -name "*.html"`: 查看路径下py结尾或者html结尾的文件
 * `find . -name '.py' | xargs wc -l | sort -nr | head -n 30`: 查看文件夹下py文件行数前30行数和相对路径
 * `find /path -type d -ctime +10`: 查看指定路径下创建时间是1天前的文件夹
 
@@ -250,7 +253,75 @@ grep -v 'pattern' jvm.log
 * `-n`: --line-number 查看匹配中的行号 从1开始`grep -n 'pattern' filename`
 * `-q`: --quiet, --silent,静默输出如果命令运行成功返回0,失败则返回非0值.一般用于条件测试`grep -q 'pattern' filename`
 
+## shift
+
+移动参数的位置`shift 3`会将原来的$4现在变成$1，示例代码如下
+
+```sh
+# $ cat x_shift
+until [ $# -eq 0 ]; do
+  echo "第一个参数为: $1 参数个数为: $#"
+  shift
+done
+
+# $ ./x_shift.sh 1 2 3 4
+
+# 结果显示如下：
+# 第一个参数为: 1 参数个数为: 4
+# 第一个参数为: 2 参数个数为: 3
+# 第一个参数为: 3 参数个数为: 2
+# 第一个参数为: 4 参数个数为: 1
+```
+
 ## top
+
+display Linux tasks.输入了top之后可以进行如下操作
+
+| 输入      | 说明                                                                             |
+| :-------- | :------------------------------------------------------------------------------- |
+| h         | 获取帮助信息 or ?                                                                |
+| q         | 退出top监控页面 or ctrl + c                                                      |
+| u         | 某一用户启动的所有进程                                                           |
+| c         | 显示/取消，进程执行的详细信息，在COMMAND字段显示                                 |
+| k         | kill指定PID的进程                                                                |
+| 1(数字1)  | 列出所有的单个CPU负载情况                                                        |
+| O         | 排序，设置排序字段；n:Mem，k:CPU                                                 |
+| P         | 排序，按照CPU                                                                    |
+| M         | 排序，按照内存                                                                   |
+| T         | 排序，按照时间/累计时间                                                          |
+| R         | 倒序；即，如果原来按从小到大排序，则，变为从大到小排序                           |
+| Z         | top显示颜色 设置窗口颜色配置方案                                                 |
+| x         | 类似高亮显示，在z显示模式下效果才会更明显                                        |
+| H         | 显示线程                                                                         |
+| W         | 保存当前top命令的设置                                                            |
+| i         | 忽略闲置和僵尸进程                                                               |
+| d         | 自定义top命令的刷新时间                                                          |
+| shift </> | 上下翻页                                                                         |
+| A         | 分类显示各种系统资源高的进程。可用于快速识别系统上的性能要求极高的任务，推荐使用 |
+
+* [TOP内容及命令详解][19]
+* [Top基本介绍][21]
+
+部分常见的解释：
+
+* `%CPU`: CPU Usage, The percentage of your CPU that is being used by the process. By default, top displays this as a percentage of a single CPU[understanding-cpu-while-running-top-command][20]. You can toggle this behavior by hitting `Shift` `i` while top is running to show the overall percentage of available CPUs in use.
+* `%MEN`: 该进程占用的物理内存占总内存的百分比
+
+## paste
+
+将行数据拼接成一列数据
+
+* `echo 'zhong\njia\njie' | paste -sd% -`: 常规用法，将多行数据链接成一行数据，并通过`%`链接
+* 如果`cat files.txt | xargs ls -l | cut -c 23-30`返回的是
+
+    ```sh
+    151552
+    319488
+    1536000
+    225280
+    ```
+
+  想要得到这列数据的和，`... | paste -sd+ - | bc`
 
 ## chown
 
@@ -286,6 +357,21 @@ SYNOPSIS
        Usages with just one SRC arg and no DEST arg will list the source files instead of copying.
 ```
 
+## eval
+
+construct command by concatenating arguments，通过连接的方式来构造参数
+
+```sh
+foo=10
+x=foo
+y='$'$x
+echo $y
+$foo
+eval y='$'$x
+echo $y
+10
+```
+
 ## test
 
 测试条件是否成立
@@ -308,6 +394,9 @@ The command arg is to be read and executed when the shell receives signal(s) sig
 ```
 
 这个在特殊情况非常有用,如果想要程序退出时运行一段函数,就可以按照[How to run a command before a Bash script exits][6]完成
+
+* `trap <FUNCTION> EXIT`: 设置在退出之前运行函数`FUNCTION`
+* `trap '' EXIT`: 将退出的回调函数置为空。如果设置了`trap <FUNCTION> EXIT`会导致全部的退出都会运行函数`FUNCTION`，如果遇到部分函数不需要退出时运行`FUNCTION`则使用这句，参考[这里][18]
 
 ## 解压压缩
 
@@ -375,7 +464,7 @@ Extract: tar -x [options] [<patterns>]
 ```sh
 # 解压
 gzip -dv test.gz
-ungzip < zipfile.gz > outputfile  # 更加通用的方法 Pass the file to gunzip as stdin
+gunzip < zipfile.gz > outputfile  # 更加通用的方法 Pass the file to gunzip as stdin
 # Use zcat (or, on older systems, gzcat)
 zcat file.gz > file
 
@@ -579,6 +668,113 @@ The env command will determine the path to the bash binary in the current enviro
   * MAC: `netstat -an | grep <PORT>`
 * `lsof`: `lsof -i:<PROT>`
 
+### 列表的声明和遍历
+
+[这里][7]
+
+```sh
+## declare an array variable
+declare -a arr=("element1" "element2" "element3")
+
+## now loop through the above array
+for i in "${arr[@]}"
+do
+   echo "$i"
+   # or do whatever with individual element of the array
+done
+
+# You can access them using echo "${arr[0]}", "${arr[1]}" also
+```
+
+### 列表转成指定字符串
+
+参照[这里][8]，推荐使用的方法是
+
+```sh
+arr=('s1' 's2' 's3' 's4 4 4')
+# %s\n" 可以换成对应的各个符号
+printf -v var "%s\n" "${arr[@]}"
+```
+
+### 查看字符串是否另一个的子字符串
+
+详见[这里][9]
+
+```sh
+string='My long string'
+if [[ ${string} == *"My long"* ]]; then
+  echo "It's there!"
+fi
+```
+
+### if..else if... else怎么写
+
+[这里][10]
+
+```sh
+if [ "$seconds" -eq 0 ];then
+   $timezone_string="Z"
+elif [ "$seconds" -gt 0 ]; then
+   $timezone_string=`printf "%02d:%02d" $seconds/3600 ($seconds/60)%60`
+else
+   echo "Unknown parameter"
+fi
+```
+
+### bash 日期格式化
+
+[这里][11]
+
+```sh
+printf -v date '%(%Y-%m-%d %H:%M:%S)T\n' -1
+```
+
+### bash脚本解析参数
+
+使用`getopts`或者`getopt`处理参数，详见[这里][12]
+
+### bash读取用户输入
+
+[这里][13]
+
+```py
+# fullname="USER INPUT"
+read -p "Enter fullname: " fullname
+# user="USER INPUT"
+read -p "Enter user: " user
+```
+
+### 字符串大小写转化
+
+[这里][14]
+
+```sh
+x="HELLO"
+echo $x  # HELLO
+
+y=${x,,}
+echo $y  # hello
+
+z=${y^^}
+echo $z  # HELLO
+```
+
+### 切割字符串并获得最后一个字段
+
+[这里][15]
+
+```sh
+echo 'maps.google.com' | awk -F. '{print $NF}'
+```
+
+### bash脚本获得可选参数
+
+[这里][16]
+
+```sh
+somecommand ${1:-foo}
+```
+
 ---
 
 [1]: https://askubuntu.com/questions/122141/whats-the-difference-between-tar-gz-and-gz-or-tar-7z-and-7z
@@ -587,3 +783,18 @@ The env command will determine the path to the bash binary in the current enviro
 [4]: https://www.gnu.org/software/bash/manual/bash.html
 [5]: https://vaneyckt.io/posts/safer_bash_scripts_with_set_euxo_pipefail/
 [6]: https://stackoverflow.com/a/2130323/7152658
+[7]: https://stackoverflow.com/a/8880633/7152658
+[8]: https://superuser.com/a/462400/1142429
+[9]: https://stackoverflow.com/a/229606/7152658
+[10]: https://stackoverflow.com/a/16034814/71526580
+[11]: https://stackoverflow.com/a/1401495/7152658
+[12]: http://www.zmonster.me/2014/08/09/pare-arguments-in-shell-function.html
+[13]: https://stackoverflow.com/a/18546416/7152658
+[14]: https://stackoverflow.com/a/11392248/7152658
+[15]: https://stackoverflow.com/a/48032204/7152658
+[16]: https://stackoverflow.com/a/9333006/7152658
+[17]: https://stackoverflow.com/a/18141152/7152658
+[18]: https://stackoverflow.com/a/31201592/7152658
+[19]: http://ningg.top/linux-top/
+[20]: https://unix.stackexchange.com/a/145249
+[21]: http://kumu-linux.github.io/blog/2013/06/02/top/

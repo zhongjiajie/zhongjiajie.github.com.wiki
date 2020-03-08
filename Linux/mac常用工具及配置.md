@@ -359,6 +359,10 @@ export NVM_DIR="$HOME/.nvm"
 
 根据[Locate backups of your iPhone, iPad, and iPod touch][20],路径在`~/Library/Application Support/MobileSync/Backup/`
 
+### 如何取消mac的音效-如复制时候音效
+
+`系统偏好设置 -> 声音 -> 声音效果`，详见[这里][21]
+
 ---
 
 [1]: https://mirrors.tuna.tsinghua.edu.cn/help/homebrew/
@@ -382,3 +386,4 @@ export NVM_DIR="$HOME/.nvm"
 [19]: https://www.zhihu.com/question/19753989/answer/20637549
 [20]: https://stackoverflow.com/questions/52522565/git-is-not-working-after-macos-update-xcrun-error-invalid-active-developer-pa
 [20]: https://support.apple.com/lv-lv/HT204215#findiTunes
+[21]: https://support.apple.com/zh-hk/guide/mac-help/mchlp2207/mac

@@ -32,6 +32,7 @@
 * 默认的编译器: `git config --global core.editor vim`
 * 保证window和*unix中的换行符一致: `git config --global core.safecrlf true`
 * 设置git push的默认方式,对git 2.X[Git warning: push.default is unset; its implicit value is changing][39]: `git config –global push.default simple`
+* 配置github使用git命令访问慢的情况: `git config --global http.https://github.com.proxy socks5://127.0.0.1:1086; git config --global https.https://github.com.proxy socks5://127.0.0.1:1086`，详见[这里][]
 
 ### 提高效率
 
@@ -187,6 +188,8 @@ diff显示两个版本之间的差异
 * `git diff HEAD^ HEAD`: 查看上次和上上次提交的差别
 * `git diff origin/branch-1 [filename]`: 比较branch-1本地分支和远端分支的区别
 * `git diff <commit_hash1> <commit_hash2>`: 比较同一分支上两个commit的diff
+* `git diff <commit_hash1> <commit_hash2> <filename>`: 比较两个commit某个文件的差别
+* `git diff --name-only <commit_hash1> <commit_hash2>`: 仅显示两个commit不同文件的名称
 * `git diff <branch1>..<branch2>`: 比较两个分支上最新的提交的diff
 * `git diff --stat`: 查看简单的diff结果,以文件改变的数量显示
 * 查看两个分支的不同:
@@ -390,6 +393,10 @@ git-update-index: Register file contents in the working tree to the index
 
 如果需要修改已经在git仓库中文件的可执行属性,可以使用[update-index](#update-index)中的`--chmod=+x`或者`--chmod=-x`
 
+### 仅获取当前分支名
+
+[这里][50]`git rev-parse --abbrev-ref HEAD`
+
 ---
 
 [1]: http://blog.csdn.net/u013068377/article/details/52168434
@@ -438,3 +445,6 @@ git-update-index: Register file contents in the working tree to the index
 [46]: https://stackoverflow.com/a/10697551/7152658
 [47]: https://stackoverflow.com/a/58087338/7152658
 [48]: https://stackoverflow.com/a/39666624/7152658
+[49]: https://stackoverflow.com/a/1552353/7152658
+[50]: https://stackoverflow.com/a/6245587/7152658
+[51]: https://blog.colafornia.me/post/2018/slove-git-clone-speed/

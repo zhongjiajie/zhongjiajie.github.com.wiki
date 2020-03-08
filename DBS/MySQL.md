@@ -51,6 +51,10 @@ skip-name-resolve
 
 mysql可以在ddl的时候设置bool类型,但是mysql解释器会将其转译成`tinyint(1)`,也可以使用`bit`类型实现,[参考][18]
 
+### decimal
+
+* `DECIMAL(13,4)`: This means that the column will have a total size of 13 digits where 4 of these will be used for precision representation. have a max value of: 999999999.9999
+
 ## 数据导入导出
 
 ```sql
@@ -127,6 +131,13 @@ sh -c 'exec mysqldump test -uroot -p"$MYSQL_ROOT_PASSWORD"' \
 | gzip -c > $backupDir/$backupDate.gz
 ```
 
+##### 避免使用mysqldump的时候锁数据库锁表
+
+mysqldump运行的时候默认会锁数据库，要想实现不锁表，[这里][30]:
+
+* MyISAM： 使用`--lock-tables=false`
+* MyISAM： 使用`--single-transaction=true`
+
 ## 索引
 
 * `关于索引的比喻`: 索引就好比一本书的目录,它会让你更快的找到内容,显然目录(索引)并不是越多越好,假如这本书1000页,有500也是目录,它当然效率低,目录是要占纸张的,而索引是要占磁盘空间的
@@ -170,6 +181,11 @@ sh -c 'exec mysqldump test -uroot -p"$MYSQL_ROOT_PASSWORD"' \
   * 可以指定自增列的值,但可能导致空洞
 * InnoDB建表时,可不可以使用联合自增主键
   * 可以,但自增ID必须在联合主键的第一列
+
+### 唯一索引相关问题
+
+* 主键不能为空，唯一索引可以为空
+* 唯一索引允许有多个空值，参考[这里][32]
 
 ### 几个为什么
 
@@ -280,6 +296,61 @@ B+树比B树更优的原因:
 
 * 优化成本: 硬件 > 系统配置 > 数据库表结构 > SQL及索引
 * 优化效果: 硬件 < 系统配置 < 数据库表结构 < SQL及索引
+
+## 管理员
+
+### 查看当前有哪些链接和链接的状态 执行了多少秒
+
+```sql
+show processlist;
+```
+
+## mysql的锁
+
+### 锁的类型
+
+MySQL 里面的锁大致可以分成全局锁、表级锁和行锁三类
+
+#### 全局锁
+
+全局锁就是对整个数据库实例加锁。MySQL 提供了一个加全局读锁的方法，命令是`Flush tables with read lock`(FTWRL)。加了全局读锁后其他线程的以下语句会被阻塞：数据更新语句（数据的增删改）、数据定义语句（包括建表、修改表结构等）和更新类事务的提交语句。其中一个场景是 **全局锁的典型使用场景是，做全库逻辑备份**。通过全局读锁来备份数据库可能面临如下风险
+
+* 如果在主库备份，在备份期间不能更新，业务停摆
+* 如果在从库备份，备份期间不能执行主库同步的binlog，导致主从延迟
+
+为了解决上面的问题，mysql官方提供了`mysqldump`工具，如果使用`--single-transaction`导数据之前就会启动一个事务，来确保拿到一致性视图。而由于 MVCC 的支持，这个过程中数据是可以正常更新的。既然有了`mysqldump`这个参数，为什么还要`FTWRL`？是因为`--single-transaction`仅适用与支持事务的存储引擎，也就是MyISAM不支持，所以这个主要是用来备份MyISAM的，保证其在备份的时候不会导致数据不一致
+
+#### 表级锁
+
+分成两种：表锁、元数据锁。
+
+表锁是在Server层实现的。ALTER TABLE之类的语句会使用表锁，忽略存储引擎的锁机制。表锁的语法是`lock tables … read/write`。与FTWRL类似，可以用`unlock tables`主动释放锁，也可以在客户端断开的时候自动释放。需要注意，lock tables 语法除了会限制别的线程的读写外，也限定了本线程接下来的操作对象。
+
+#### 行锁
+
+### 查找哪个事务导致锁表
+
+有时候数据库没有响应，运行`show processlist`发现有部分状态是`Waiting for table metadata lock`，为了查找是什么事务导致，查看[这里][31]
+
+```sql
+SHOW ENGINE INNODB STATUS \G
+-- Look for the Section -
+TRANSACTIONS
+
+-- 或者查找 INFORMATION_SCHEMA 数据库
+-- all the locks transactions are waiting
+SELECT * FROM INFORMATION_SCHEMA.INNODB_LOCK_WAITS;
+-- list of blocking transactions
+SELECT * FROM INNODB_LOCKS WHERE LOCK_TRX_ID IN (SELECT BLOCKING_TRX_ID FROM INNODB_LOCK_WAITS);
+--
+SELECT INNODB_LOCKS.*
+FROM INNODB_LOCKS
+JOIN INNODB_LOCK_WAITS
+  ON (INNODB_LOCKS.LOCK_TRX_ID = INNODB_LOCK_WAITS.BLOCKING_TRX_ID);
+-- 查看特定的标
+SELECT * FROM INNODB_LOCKS
+WHERE LOCK_TABLE = db_name.table_name;
+```
 
 ## DDL
 
@@ -461,6 +532,8 @@ alter table tablename add id int unsigned not null auto_increment primary key;
 alter table tablename change old_column new_column int not null;
 -- 删除普通字段
 alter table tablename drop column;
+-- 调整字段顺序  使用 after 或者 before 关键字
+alter table table_name modify column column_name varchar(100) comment 'comment' after column_name1;
 ```
 
 ### update
@@ -743,6 +816,60 @@ The TIMESTAMP data type has a range of '1970-01-01 00:00:01' UTC to '2038-01-09 
 
 [MySQL NOT IN query giving wrong results][29]: 如果`not in`遇到null,会返回0条结果
 
+### kill了process id但是还在运行
+
+通过`show processlist`获取了进程id后，通过`kill id`命令删除了进程但是再次运行`show processlist`还能看到id，不过状态是`killed`，那是因为数据库可能在回滚事务，参考[这里][33]
+
+### 使用`range to_days(field)`的分区表任何查询都会检索第一个分区
+
+mysql分区表使用了`range to_days`，如果第一个分区有很多记录，可能会带来性能问题，原因是[这里][34]，mysql的查询优化器无论查询的条件如果都会检索第一个分区，解决办法设置一个条件将第一个分区记录数变成0，这样即使检索第一个分区也不会影响性能。[相关的链接][35]
+
+### mysql索引使用函数
+
+mysql8.0.13之前的都不支持，仅有8.0.13以及之后的才支持，[这里][37]
+
+### 如果分区表中创建了非分区字段的索引会怎么样
+
+在《高性能Mysql》这本书的‘如何使用分区’这一小章中，列举的常见问题中。有以下一个问题：分区列和索引列不匹配如果定义的索引列和分区列不匹配，会导致查询无法进行分区过滤。
+
+假设在列a上定义了索引，而在列b上定义的分区。因为每个分区都有其独立的索引，所以扫描列b上的索引就需要扫描每个分区内对应的索引。要避免这个问题，应该避免建立和分区列不匹配的索引，除非查询中还同时包含了可以过滤分区的条件。
+
+### MySQL慢查询解决思路
+
+#### 原因
+
+* 计算资源不足
+* 系统层面未进行基本的优化，或不同进程间资源抢占
+* MySQL 配置不科学[附神器][38]
+* 垃圾 SQL 满天飞
+
+#### 查看系统层面负载手段
+
+* `top` 查看整体负载情况，快速确认哪个进程系负载高
+* `free` 查看内存情况，是否有内存泄露和用了 `swap` 等风险
+* `vmstat/sar` 查看当前系统瓶颈到底在哪，如 CPU、IO、网络等
+* 终极神器 `perf top` 查看 cpu 消耗在哪些系统调用函数
+
+#### 查看MySQL的整体情况
+
+* 观察 `show processlist` 输出中是否有临时表、排序、大量逻辑读、锁等待等状态
+* 观察 `show engine innodb status` 输出中是否有大事务、长事务、锁等待等状态
+
+#### 干掉垃圾SQL，常用手段
+
+* 用 `explain`、`desc` 观察执行计划
+* 用 profiling 定位 sql 执行的瓶颈
+* 用 pt-query-digest 分析慢 sql
+
+#### 几个窍门
+
+* mysqld 进程消耗 CPU 长时间超过 90% 的话，99.9% 是因为没用好索引
+* cpu 的 %sys 高的话，大概率是 swap 或中断不均衡导致，也可能是有多个索引且超高并发写入(更新)，或者有很严重的锁等待事件
+* **最⼤的瓶颈**通常是在磁盘 I/O 上，因此尽量用高速磁盘设备
+* 如果物理磁盘无法再升级，则通过增加内存提升性能容量
+* 遇到无法诊断的问题时，试试⽤ perf top 来观测跟踪
+* SQL 执行慢，有时未必是效率低，也可能是因为锁等待，甚⾄是磁盘满了
+
 ## Ref
 
 * [st-How should I tackle --secure-file-priv in MySQL][1]
@@ -778,3 +905,12 @@ The TIMESTAMP data type has a range of '1970-01-01 00:00:01' UTC to '2038-01-09 
 [27]: https://mmbiz.qpic.cn/mmbiz_png/YrezxckhYOzaFEbhaCuVRlaia4wNntsw1dyQHl745gn5v8R0MyPUtW9mzMuYkobiaF0I0S8Lvca0O3ZicRXn3sGTg/640?wx_fmt=png&tp=webp&wxfrom=5&wx_lazy=1&wx_co=1
 [28]: https://stackoverflow.com/a/16451558/7152658
 [29]: https://stackoverflow.com/a/53719489/7152658
+[30]: https://stackoverflow.com/a/104628/7152658
+[31]: https://stackoverflow.com/a/13155778/7152658
+[32]: https://stackoverflow.com/a/3712251/7152658
+[33]: https://stackoverflow.com/a/10883979/7152658
+[34]: https://stackoverflow.com/a/25901503/7152658
+[35]: http://datacharmer.blogspot.com/2010/05/two-quick-performance-tips-with-mysql.html
+[36]: https://stackoverflow.com/a/31169872/7152658
+[37]: https://stackoverflow.com/a/10595073/7152658
+[38]: http://imysql.com/my-cnf-wizard.html

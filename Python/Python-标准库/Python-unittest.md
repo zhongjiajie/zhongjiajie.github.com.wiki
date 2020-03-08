@@ -233,6 +233,27 @@ class MyTestCase(unittest.TestCase):
         self.assertRaises(SomeCoolException, mymod.myfunc)
 ```
 
+### unittest测试日志
+
+[这里][10]
+
+```py
+import io
+import unittest
+import unittest.mock
+from .solution import fizzbuzz
+
+class TestFizzBuzz(unittest.TestCase):
+
+    @unittest.mock.patch('sys.stdout', new_callable=io.StringIO)
+    def assert_stdout(self, n, expected_output, mock_stdout):
+        fizzbuzz(n)
+        self.assertEqual(mock_stdout.getvalue(), expected_output)
+
+    def test_only_numbers(self):
+        self.assert_stdout(2, '1\n2\n')
+```
+
 ---
 
 [1]: http://blog.jobbole.com/55180/
@@ -244,3 +265,4 @@ class MyTestCase(unittest.TestCase):
 [7]: https://docs.python.org/3.5/library/unittest.html#unittest.TestCase.assertLogs
 [8]: https://stackoverflow.com/a/7829388
 [9]: https://stackoverflow.com/a/31832447/7152658
+[10]: https://stackoverflow.com/a/46307456/7152658

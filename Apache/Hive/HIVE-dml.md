@@ -25,6 +25,7 @@
 * where中使用正则：`rlike`和`regexp`用的是 Java regular
 * 判断字段field是否是全都是数字的形式: `where field rlike '^\\d+$'`
 * 正则提取连续的数字,[eg][2]: `regexp_extract(field, '[0-9]*', 0)`
+* 正则提取连续的数字,[eg][7]: `regexp_replace(string INITIAL_STRING, string PATTERN, string REPLACEMENT)`
 
 ### 条件相关
 
@@ -236,3 +237,4 @@ left semi join是查看仅仅会保留主表的记录,不能取右表中的记�
 [4]: https://stackoverflow.com/a/45279528/7152658
 [5]: https://www.analyticshut.com/big-data/hive/pivot-rows-to-columns-in-hive/
 [6]: https://stackoverflow.com/a/43099771/7152658
+[7]: https://stackoverflow.com/a/18098996/7152658

@@ -33,6 +33,28 @@ services:
     image: postgres
 ```
 
+### dockerignore
+
+和gitignore一样，用于忽略掉部分不需要的文件，用于加快传输文件到 docker 上下文。写法有很多种：
+
+* 将部分build不需要的文件写入dockerignore文件：这个是按需排除不需要的文件
+* 仅将build需要的文件写入dockerignore文件：反向思考，参考例子是apache-airflow的dockerignore
+
+  ```.dockerignore
+  # Ignore everything
+  **
+
+  # Allow only these directories
+  !airflow
+  !common
+  !dags
+  !dev
+  !docs
+  !licenses
+  !scripts
+  !tests
+  ```
+
 ## 基础命令
 
 ### run
@@ -211,6 +233,26 @@ ENV LC_MESSAGES C.UTF-8
 
 参照[Configure a remote interpreter using Docker][25],需要根据[docker开放远程API调用](#docker开放远程API调用)先启动远程调用端口,然后新增配置解释器配置.如果是离线的话需要`busybox:latest`以及`pycharm_helper:PY-<对应的版本号>`
 
+### docker build 时 apt-get 的速度慢的解决办法
+
+和本机`apt-get`慢是同一解决办法，使用国内的源，使用的方式参考[tenxcloud/docker-debian][27]，将国内源写入`sources.list`文件，使用时在`Dockerfile`中使用`COPY sources.list /path/to/docker_sources.list`替换原来的源，最后在`RUN`中运行`apt clean \ && apt update`
+
+### docker build 中需要使用代理下载
+
+docker在本地build的时候可能需要下载需要翻墙的二进制包，可以参考[SO][26]，在docker的configure中配置proxy属性，然后重启docker就能使用了。如果是mac客户端的话，可以在`Prefrences -> Resources -> PROXIES`开启手动代理配置，然后重启docker
+
+### docker build时COPY ADD提示文件不存在
+
+相关的[SO][]可能原因如下：
+
+* 文件路径写错：文件路径可能比较复杂，导致本地路径写错。此时修改成正确路径即可
+* 运行docker build的路径错了：本应该在指定路径运行docker build的，但却在别的路径下运行了。此时切换到正确的路径即可
+* [dockerignore](#dockerignore)文件错误：要COPY/ADD的文件在dockerignore文件中，或者dockerignore仅允许指定文件发送到docker上下文中。此时检查dockerignore的配置然后修改即可
+
+### docker-compose运行时发现COMPOSE_HTTP_TIMEOUT
+
+更加可配置地方案是，编辑`.env`文件，加入`COMPOSE_HTTP_TIMEOUT=200`项目[SO][29]
+
 ## Tips
 
 * 当遇到部分 `Dockerfile` 没有办法没有正确写出来的时候，可以去 github 搜索一下 `base images + pkg_to_install`
@@ -292,3 +334,7 @@ ENV LC_MESSAGES C.UTF-8
 [23]: https://medium.com/@tonistiigi/advanced-multi-stage-build-patterns-6f741b852fae
 [24]: https://github.com/docker/for-mac/issues/770
 [25]: https://www.jetbrains.com/help/pycharm/using-docker-as-a-remote-interpreter.html
+[26]: https://stackoverflow.com/a/30252882/7152658
+[27]: https://github.com/tenxcloud/docker-debian
+[28]: https://stackoverflow.com/questions/32997269/copying-a-file-in-a-dockerfile-no-such-file-or-directory
+[29]: https://stackoverflow.com/a/38631255/7152658

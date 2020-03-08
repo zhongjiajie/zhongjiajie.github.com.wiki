@@ -66,6 +66,10 @@ Jetbrains公司的下边栏可以实现很多功能, 如:`typo terminal database
 
 运行命令查看具体是什么问题`/Applications/PyCharm.app/Contents/MacOS/pycharm`,详见这里[Can-t-open-IntelliJ-on-MacOs][5]
 
+### 显示idea内存占用
+
+`Preference -> Appearance -> Show memory indicator`选择true
+
 ---
 
 [1]: https://stackoverflow.com/a/19034899/7152658

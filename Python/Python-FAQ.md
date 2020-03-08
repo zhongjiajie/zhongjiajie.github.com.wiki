@@ -224,6 +224,32 @@ python2 -m SimpleHTTPSerer
 python3 -m http.server
 ```
 
+## 基础
+
+* 函数参数传递： Python所有的**变量**都可以理解是内存中一个对象的“引用”，参见[这里][8]
+
+### 可变对象和不可变对象
+
+* “可更改”（mutable）： strings, tuples, numbers
+* “不可更改”（immutable）： list, dict, set
+
+### # -*- coding: utf-8 -*- 在python3中并不需要
+
+`# -*- coding: utf-8 -*-`是python2时代的产物，python3中默认已经是UTF-8编码了，所以并不需要，[详情][9]。使用`pre-commit`中[fix-encoding-pragma][10]可以对相关内容进行修改。但是更加好的方式是使用[pyupgrade][11]配合pre-commit使用。
+
+### 参数类型 unicode
+
+unicode在python2中才有，到了py3中就统一成了str类型了
+
+### Python3 中 io.StringIO 和 open() 的不同
+
+[这里][13]
+
+The difference is: open takes a file name (and some other arguments like mode or encoding), io.StringIO takes a plain string and both return file-like objects.
+
+* Use open to read files ;
+* Use StringIO when you need a file-like object and you want to pass the content of a string.
+
 ---
 
 [1]: https://stackoverflow.com/questions/89228/calling-an-external-command-in-python
@@ -231,3 +257,9 @@ python3 -m http.server
 [5]: https://stackoverflow.com/a/843293/7152658
 [6]: https://stackoverflow.com/a/230986/7152658
 [7]: https://docs.python.org/3/contents.html
+[8]: https://github.com/taizilongxu/interview_python#1-python%E7%9A%84%E5%87%BD%E6%95%B0%E5%8F%82%E6%95%B0%E4%BC%A0%E9%80%92
+[9]: https://github.com/apache/airflow/pull/7338
+[10]: https://github.com/apache/airflow/pull/7347
+[11]: https://github.com/apache/airflow/pull/7343
+[12]: https://stackoverflow.com/a/18034409/7152658
+[13]: https://stackoverflow.com/a/50418544/7152658
