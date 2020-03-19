@@ -25,6 +25,7 @@ INCLUD_EXT = {
     "md"
 }
 SPACE = " "
+HOME = "Home.md"
 TOC = "_Sidebar.md"
 PWD = os.path.dirname(os.path.realpath(__file__))
 
@@ -56,7 +57,10 @@ def write_sort_dir_deep_first(d, writer=None, level=0):
             order_file += toc_symbol(name, level)
     writer.write(order_file)
 
-with open(TOC, "w+") as w:
-    w.write("[[Home]]\n\n")
+with open(HOME, "w+") as w:
+    w.write("# Welcome to zhongjiajie's wiki\n\nzhongjiajie's wiki is a place to take my usual note.\n\n")
     write_sort_dir_deep_first(PWD, w)
 
+with open(TOC, "w+") as w:
+    w.write("[[Home]]\n\n")
+    w.write("[zhongjiajie's Blog](http://www.zhongjiajie.com)\n")

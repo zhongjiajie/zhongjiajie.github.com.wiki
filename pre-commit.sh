@@ -20,7 +20,7 @@ checho() {
 if [[ ! -z $(git diff --cached --name-only) ]]; then
     checho "GREEN" "BIG" "begin git per commit hook"
     $(which python3) gen_sidebar.py
-    checho "YELLOW" "SMALL" "update _Sidebar.md file"
-    git add _Sidebar.md
+    checho "YELLOW" "SMALL" "update Home.md and _Sidebar.md file"
+    git add Home.md _Sidebar.md
     checho "GREEN" "BIG" "finish git per commit hook"
 fi

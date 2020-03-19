@@ -1,3 +1,175 @@
 # Welcome to zhongjiajie's wiki
 
 zhongjiajie's wiki is a place to take my usual note.
+
+- Apache
+  - Airflow
+    - [[Airflow-contrib]]
+    - [[Airflow-dev]]
+    - [[Airflow-user]]
+    - [[How-to-join-airflow-slack-china]]
+  - Hadoop
+    - [[HDFS]]
+    - [[MapReduce]]
+  - Hive
+    - [[Beeline教程]]
+    - [[HIVE-ddl]]
+    - [[HIVE-dml]]
+    - [[HIVE基础]]
+    - [[Hive之UDF及MR]]
+  - Spark
+    - [[Spark-配置]]
+    - [[spark-FAQ]]
+    - [[spark-on-yarn]]
+    - [[spark-sql]]
+  - [[Ambari]]
+  - [[Apache指南]]
+  - [[Parquet]]
+  - [[Yarn]]
+  - [[Zookeeper]]
+  - [[本地测试环境启动备忘]]
+- BigData-expect-apache
+  - Elasticsearch
+    - [[Es-FAQ]]
+    - [[Es-basic]]
+    - [[Es-test]]
+    - [[Es-基础文档学习]]
+    - [[Es-性能相关]]
+  - [[Datax]]
+- CS-else
+  - 数据结构和算法
+    - [[数据结构与算法]]
+  - 机器学习
+    - [[ml-相关资料]]
+    - [[ml常用shell命令]]
+    - [[常用机器学习]]
+  - [[Postman]]
+  - [[Shadowsocks]]
+  - [[Sphinx]]
+  - [[Tool]]
+  - [[office]]
+  - [[架构相关]]
+  - [[计算机基础]]
+- Container
+  - [[Docker]]
+  - [[Docker从入门到实践]]
+- DBS
+  - book
+    - [[SQL必知必会]]
+  - [[MongoDB]]
+  - [[MySQL]]
+  - [[Oracle]]
+  - [[PostgreSQL]]
+  - [[Redis]]
+  - [[SQL]]
+  - [[数据仓库]]
+- Git
+  - [[Git-cli]]
+  - [[Github-help]]
+  - [[Github-page]]
+- IDE
+  - [[DataGrip]]
+  - [[IntelliJ-IDEA]]
+  - [[Jetbrains-通用]]
+  - [[PyCharm]]
+  - [[vscode]]
+- Java
+  - Java-数据类型
+    - [[Java-Array]]
+    - [[Java-Enum]]
+    - [[Java-String]]
+    - [[Java-数字类型]]
+    - [[Java-数据类型综述]]
+  - Java-集合
+    - [[JAVA-集合综述]]
+    - [[Java-List]]
+    - [[Java-Map]]
+    - [[Java-Set]]
+  - Java内置库
+    - [[JAVA-io]]
+    - [[Java-sql]]
+  - Java第三方库
+    - [[Lombok]]
+    - [[MyBatis]]
+    - [[validation]]
+  - Spring boot
+    - [[Spring-boot]]
+  - [[Gradle]]
+  - [[JAVA-basic]]
+  - [[JVM]]
+  - [[Java-JDBC]]
+  - [[Java-学习资源]]
+  - [[Java-日志]]
+  - [[Java-时间]]
+  - [[Maven]]
+- Linux
+  - book
+    - [[Linux工具快速教程]]
+    - [[The-Linux-Command-Line]]
+    - [[shell编程范例]]
+  - [[Linux系统相关]]
+  - [[mac常用工具及配置]]
+  - [[shell命令-按关键字]]
+  - [[shell命令-按功能]]
+  - [[ubuntu常用软件安装和配置]]
+  - [[vim相关操作]]
+- Python
+  - Python-数据结构
+    - [[Python-dict]]
+    - [[Python-list]]
+    - [[Python-set]]
+    - [[Python-str]]
+    - [[Python-tuple]]
+  - Python-标准库
+    - [[Python-argparse]]
+    - [[Python-collections]]
+    - [[Python-flake8]]
+    - [[Python-fnmatch]]
+    - [[Python-functools]]
+    - [[Python-future]]
+    - [[Python-itertool]]
+    - [[Python-logging]]
+    - [[Python-math]]
+    - [[Python-operator]]
+    - [[Python-os]]
+    - [[Python-platform]]
+    - [[Python-random]]
+    - [[Python-re]]
+    - [[Python-shutil]]
+    - [[Python-tempfile]]
+    - [[Python-typing]]
+    - [[Python-unittest]]
+    - [[Python-warning]]
+  - Python-第三方库
+    - [[Python-doctest]]
+    - [[Python-pylint]]
+    - [[Python-requests]]
+    - [[Python-virtualenv]]
+    - [[Python-zope.deprecation]]
+  - book
+    - [[python-books]]
+  - [[Python-FAQ]]
+  - [[Python-import]]
+  - [[Python-pip]]
+  - [[Python-pytest]]
+  - [[Python-range-and-xrange]]
+  - [[Python-内置函数]]
+  - [[Python-异常]]
+  - [[Python-时间相关]]
+  - [[Python-注意事项]]
+  - [[Python-类]]
+  - [[Python-装饰器]]
+  - [[Python-设计模式]]
+  - [[Python-迭代器和生成器]]
+  - [[Python-高阶函数]]
+  - [[Python-魔术方法]]
+- Web
+  - [[HTML]]
+  - [[HTTP请求]]
+  - [[Nginx]]
+  - [[Restful_api]]
+  - [[个人服务器]]
+- script
+- 爬虫
+  - [[爬虫资源]]
+- [[FINISH]]
