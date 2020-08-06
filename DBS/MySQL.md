@@ -148,7 +148,7 @@ mysqldump运行的时候默认会锁数据库，要想实现不锁表，[这里]
 
 ### 常见的索引类型
 
-* `聚集索引 主键索引(PRIMARY KEY)`: 它是一种特殊的唯一索引,**不允许有空值**,不能重复,很少改变,经常被检索,不能太长,建议使用**snowflake**生成.`ALTER TABLE table_name ADD PRIMARY KEY(column_name)`
+* `聚簇索引 主键索引(PRIMARY KEY)`: 它是一种特殊的唯一索引,**不允许有空值**,不能重复,很少改变,经常被检索,不能太长,建议使用**snowflake**生成.`ALTER TABLE table_name ADD PRIMARY KEY(column_name)`
 * `唯一索引(UNIQUE)`: 与**普通索引**类似,不同的就是,索引列的值必须**唯一**,但**允许有空值**.`ALTER TABLE table_name ADD UNIQUE(column_name)`
 * `普通索引(INDEX)`: 最基本的索引,没有任何限制**可以有重复**,对数据按照索引的规则进行排序,加快查询速度.`ALTER TABLE table_name ADD INDEX index_name(column_name)`
 * `全文索引(FULLTEXT)`: 仅可用于`MyISAM`表,针对较大的数据,生成全文索引很耗时好空间.`ALTER TABLE table_name ADD FULLTEXT(column_name)`,查询的时候应该使用`SELECT * FROM article WHERE MATCH(title, content) AGAINST('查询字符串')`
@@ -159,7 +159,7 @@ mysqldump运行的时候默认会锁数据库，要想实现不锁表，[这里]
 [difference-between-key-primary-key-unique-key-and-index-in-mysql][17]
 
 * 主键是一种约束,唯一索引是一种索引,两者**本质**上是不同的
-* 主键创建后一定包含一个唯一性索引,称为主键索引(十一个特殊的唯一索引)
+* 主键创建后一定包含一个唯一性索引,称为主键索引(是一个特殊的唯一索引)
 * 主键不**能为空**,唯一所以可以为空
 * 一个表**最多**只能创建一个主键,但可以创建多个唯一索引
 * 主键更适合那些不容易更改的唯一标识,如自动递增列、身份证号
@@ -168,10 +168,10 @@ mysqldump运行的时候默认会锁数据库，要想实现不锁表，[这里]
 ### 主键的相关问题
 
 * InnoDB建表时,可不可以不声明主键
-  * 可以不声明主键,但必须要有聚集索引(主键和聚集索引不是一个东西,不要混淆)
-    * 有主键,主键是聚集索引
-    * 没有主键,首个非空唯一列是聚集索引
-    * 没有符合条件的列,row-id是聚集索引
+  * 可以不声明主键,但必须要有聚簇索引(主键和聚集索引不是一个东西,不要混淆)
+    * 有主键,主键是聚簇索引
+    * 没有主键,首个非空唯一列是聚簇索引
+    * 没有符合条件的列，内置生成一个row_id是聚簇索引
 * InnoDB建表时,可不可以不声明主键非空
   * 可以不声明主键非空,会自动加上非空限制
   * 如果没有设置自增的话,会使用默认值,`int`会是0
@@ -299,11 +299,23 @@ B+树比B树更优的原因:
 
 ## 管理员
 
+### 赋予权限
+
+`GRANT ALL ON my_db.* TO 'new_user'@'localhost';`
+
+### 收回权限
+
+`REVOKE ALL PRIVILEGES ON phpmyadmin.* FROM 'phpmyadmin'@'localhost';`
+
 ### 查看当前有哪些链接和链接的状态 执行了多少秒
 
 ```sql
 show processlist;
 ```
+
+### 插件相关
+
+如何加载内置/第三方插件，如何限制插件不被卸载。[参考][40]
 
 ## mysql的锁
 
@@ -870,6 +882,16 @@ mysql8.0.13之前的都不支持，仅有8.0.13以及之后的才支持，[这�
 * 遇到无法诊断的问题时，试试⽤ perf top 来观测跟踪
 * SQL 执行慢，有时未必是效率低，也可能是因为锁等待，甚⾄是磁盘满了
 
+### 对过滤字段进行组合会导致索引失效
+
+```sql
+EXPLAIN
+SELECT *
+FROM sszpay_order
+-- 这个组合的in查询会导致 sku_id 和 user_id 的索引失效
+WHERE (sku_id, user_id) IN ((12067, 5), (12583, 5))
+```
+
 ## Ref
 
 * [st-How should I tackle --secure-file-priv in MySQL][1]
@@ -914,3 +936,4 @@ mysql8.0.13之前的都不支持，仅有8.0.13以及之后的才支持，[这�
 [36]: https://stackoverflow.com/a/31169872/7152658
 [37]: https://stackoverflow.com/a/10595073/7152658
 [38]: http://imysql.com/my-cnf-wizard.html
+[40]: https://dev.mysql.com/doc/refman/8.0/en/plugin-loading.html

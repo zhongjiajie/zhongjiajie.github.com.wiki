@@ -3,7 +3,36 @@
 ## 显示系统内容
 
 * `show functions;`: 显示全部已有函数
-* `desc function substr;`: 某函数的描述
+* `[desc|describe] function substr;`: 某函数的描述
+* `[desc|describe] formatted <TABLE>`: 会告知是managed_table还是external_table
+
+## load命令导入数据
+
+load命令不会校验数据和schema的差异，LOCAL和OVERWRITE是可选参数
+
+```sql
+-- omitted LOCAL will find in HDFS
+-- omitted OVERWRITE data files are appended to existing data sets
+LOAD DATA [LOCAL] INPATH './examples/files/kv2.txt' [OVERWRITE] INTO TABLE table_name PARTITION (ds='2008-08-15');
+```
+
+## insert命令导入文件或表
+
+```sql
+-- INSERT 这个关键字可以忽略
+-- omitted LOCAL will insert into HDFS
+INSERT OVERWRITE [LOCAL] DIRECTORY '/tmp/hdfs_out' SELECT a.* FROM invites a WHERE a.ds='2008-08-15';
+```
+
+## MULTITABLE INSERT
+
+```sql
+FROM src
+INSERT OVERWRITE TABLE dest1 SELECT src.* WHERE src.key < 100
+INSERT OVERWRITE TABLE dest2 SELECT src.key, src.value WHERE src.key >= 100 and src.key < 200
+INSERT OVERWRITE TABLE dest3 PARTITION(ds='2008-04-08', hr='12') SELECT src.key WHERE src.key >= 200 and src.key < 300
+INSERT OVERWRITE LOCAL DIRECTORY '/tmp/dest4.out' SELECT src.value WHERE src.key >= 300;
+```
 
 ## 设置相关
 

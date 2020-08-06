@@ -254,6 +254,35 @@ class TestFizzBuzz(unittest.TestCase):
         self.assert_stdout(2, '1\n2\n')
 ```
 
+### 多个雷同单元测试怎么简化
+
+多个雷同的单元测试是非常常见的情况，比如我们要先测试默认`self.db_hook`默认参数和指定参数`{'database': 'abc'}`，这里仅仅是参数不一样，测试逻辑都一样，对于这样的测试之前的使用方式是分成两大块，将两组参数和对应的逻辑都放到单元测试中
+
+```py
+def test_database(self):
+    params = {'database': 'abc'}
+    hook = self.get_hook(**params)
+    assert hook.database == 'abc'
+
+    params = {}
+    hook = self.get_hook(**params)
+    assert hook.database == 'schema'
+```
+
+现在我们可以使用`parameterized`简化这样的操作，如下。这样做的好处的意图更加清晰，可知是对同样的逻辑选用不同的参数测试，单元测试代码更加简洁。**注意**这个会重命名test，在函数名后面增加`_number`
+
+```py
+from parameterized import parameterized
+
+@parameterized.expand([
+    ({'database': 'abc'}, 'abc'),
+    ({}, 'schema'),
+])
+def test_database(self, hook_params, db):
+    hook = self.db_hook(**hook_params)
+    assert hook.database == db
+```
+
 ---
 
 [1]: http://blog.jobbole.com/55180/

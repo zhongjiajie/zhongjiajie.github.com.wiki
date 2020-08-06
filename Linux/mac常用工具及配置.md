@@ -337,7 +337,15 @@ export NVM_DIR="$HOME/.nvm"
 
 ### MacBook Pro休眠掉电问题
 
-参考[这里][15]
+* 参考[这里][15]
+* [Mac合盖休眠掉电快？关掉这个设置再试试][28]
+  * 关闭wifi唤醒选项
+  * 搜狗输入法
+  * 修改电脑休眠模式
+    * `sudo pmset -a hibernatemode 25`
+    * `sudo pmset -b tcpkeepalive 0`
+  * 后台程序阻止休眠
+    * `sudo pmset -b standby 1`
 
 ### 如何清洗mac
 
@@ -363,6 +371,30 @@ export NVM_DIR="$HOME/.nvm"
 
 `系统偏好设置 -> 声音 -> 声音效果`，详见[这里][21]
 
+### 将iphone备份放到外置硬盘
+
+[这里][22]，需要买time machine磁盘买大一点，可以用来当做备份手机外置存储
+
+### 允许本机ssh登陆本机
+
+`System Preferences -> Sharing -> Remote Login`允许
+
+### 多了屏幕dock如何在屏幕间切换
+
+[不能固定，按需出现，鼠标移动到dock的位置即可][24]
+
+### MAC系统CPU资源异常占用怎么办
+
+* [MAC系统CPU资源异常占用怎么办-kernel_task进程][25]
+  * [重置 Mac 上的 NVRAM 或 PRAM][26]
+  * [如何重置 Mac 的 SMC][27]
+
+### 外接鼠键遇到的问题
+
+* 外接了全尺寸键盘后发现原来的 command 键变成了 win，日常操作不太方便，为了恢复全尺寸键盘的日常操作，需要配置外接键盘的 “修饰键”，位置在 `系统偏好设置 -> 键盘 -> 修饰键 -> 选择对应键盘 -> 交换 control 和 command 键`
+* 外接鼠标的滚动方式和之前鼠标的滚动方式不一样，这个滚动方式和触摸屏及触控面板的方式一样，使用的是“自然滚动”的方式。这个方式在触摸板中非常好用，但是外接鼠标不太好，且苹果还不支持分别设置外接鼠标和内置触摸板，解决方式是使用软件[Mos][29]，这个软件还能解决鼠标速度的奇怪问题
+* 外接鼠标的平滑问题，
+
 ---
 
 [1]: https://mirrors.tuna.tsinghua.edu.cn/help/homebrew/
@@ -387,3 +419,11 @@ export NVM_DIR="$HOME/.nvm"
 [20]: https://stackoverflow.com/questions/52522565/git-is-not-working-after-macos-update-xcrun-error-invalid-active-developer-pa
 [20]: https://support.apple.com/lv-lv/HT204215#findiTunes
 [21]: https://support.apple.com/zh-hk/guide/mac-help/mchlp2207/mac
+[22]: http://ken-macosx.blogspot.com/2017/10/iphoneipad.html
+[23]: https://superuser.com/questions/104929/how-do-you-run-a-ssh-server-on-mac-os-x
+[24]: https://www.zhihu.com/question/25277698
+[25]: https://www.bilibili.com/read/cv3843828
+[26]: https://support.apple.com/zh-cn/HT204063
+[27]: https://support.apple.com/zh-cn/HT201295
+[28]: https://post.smzdm.com/p/a83dmxrn
+[29]: https://github.com/Caldis/Mos

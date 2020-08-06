@@ -253,6 +253,15 @@ docker在本地build的时候可能需要下载需要翻墙的二进制包，可
 
 更加可配置地方案是，编辑`.env`文件，加入`COMPOSE_HTTP_TIMEOUT=200`项目[SO][29]
 
+### MAC配置2375端口可以登录
+
+docker的mac默认不启动2375端口，[参考][30]，方便的方式是直接写一个快捷方式到zshrc
+
+```sh
+alias docker-api-start='docker run -d -v /var/run/docker.sock:/var/run/docker.sock -p 127.0.0.1:2375:1234 --name docker-api bobrik/socat TCP-LISTEN:1234,fork UNIX-CONNECT:/var/run/docker.sock'
+alias docker-api-stop='docker rm -f docker-api'
+```
+
 ## Tips
 
 * 当遇到部分 `Dockerfile` 没有办法没有正确写出来的时候，可以去 github 搜索一下 `base images + pkg_to_install`
@@ -338,3 +347,4 @@ docker在本地build的时候可能需要下载需要翻墙的二进制包，可
 [27]: https://github.com/tenxcloud/docker-debian
 [28]: https://stackoverflow.com/questions/32997269/copying-a-file-in-a-dockerfile-no-such-file-or-directory
 [29]: https://stackoverflow.com/a/38631255/7152658
+[30]: https://github.com/docker/for-mac/issues/770

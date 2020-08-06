@@ -3,6 +3,11 @@
 * [what is transient_lastDdlTime - Hive lastDdlTime][1]
 * [HIVE 基础介绍][2]
 
+## 关键要点
+
+* 内部表和外部表最本质的区别：HIVE拥有托管表的数据
+* SerDe, not the DDL, defines the table schema. Some SerDe implementations use the DDL for configuration, but the SerDe can also override that.
+
 ## 相关配置
 
 ### exec配置

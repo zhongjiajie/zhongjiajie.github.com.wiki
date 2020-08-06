@@ -35,6 +35,13 @@ jira默认的过滤条件较为有限,如不支持查看自己watched的issue,�
 * Watched recently: 查看最近watched的项目(包括assignee自己的项目),Advanced为`watcher in (currentUser()) ORDER BY updated DESC`
 * Watched but not assignee: 查看最近watched但是不是assignee自己的项目,这种项目一般不是我跟进但是我感兴趣的,Advanced为`watcher in (currentUser()) AND assignee not in (currentUser()) ORDER BY updated DESC`
 
+## ASF
+
+### 受邀成committer需要的步骤
+
+参考[skyWalking][1]的步骤
+
 ---
 
+[1]: https://skywalking.apache.org/zh/blog/2019-09-12-apache-skyWalking-committer-apply-process.html
 [2]: https://confluence.atlassian.com/jirasoftwareserver076/advanced-searching-941595912.html#Advancedsearching

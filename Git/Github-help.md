@@ -38,7 +38,6 @@
 * `path:app/public`: 在app/public directory目录下搜索
 * `extension:css`: 只找 css 文件的代码
 * `filename:.vimrc commands`: 搜索 文件名匹配.vimrc 并且包含commands的代码
-* `in:file`: 文件中包含***的代码
 * `in:path`: 路径中包含***的代码
 * `language:python`: python相关项目
 * `stars:>300`: 项目stars数大于300
@@ -94,6 +93,22 @@
 
 在[创建PR][26]的时候不要直接创建,而是使用`Create Draft Pull Request,`的方式创建,就是一个`draft PR`,如果PR已完成,可以让大家帮忙查看了,就可以使用[changing-the-stage-of-a-pull-request][25]修改PR的状态
 
+## Github Action
+
+### 如何传递一个bash变量
+
+[这里][27]以获取日期为例
+
+```yml
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Get current date
+        id: date
+        run: echo "::set-output name=date::$(date +'%Y-%m-%d')"
+```
+
 ---
 
 [0]: https://help.github.com
@@ -122,3 +137,4 @@
 [24]: https://github.com/apache/airflow/pull/6418
 [25]: https://help.github.com/en/github/collaborating-with-issues-and-pull-requests/changing-the-stage-of-a-pull-request
 [26]: https://help.github.com/en/github/collaborating-with-issues-and-pull-requests/creating-a-pull-request
+[27]: https://github.community/t5/GitHub-Actions/How-can-I-set-an-expression-as-an-environment-variable-at/m-p/41804/highlight/true#M4751

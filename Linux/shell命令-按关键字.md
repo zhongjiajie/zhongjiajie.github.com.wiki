@@ -104,6 +104,21 @@
 * `-h`: 将文件或文件夹的大小转换成更加易读的格式,如 K M G
 * `-t`: sort by modification time,newest first
 
+## ln
+
+```sh
+NAME
+     link, ln -- make links
+
+SYNOPSIS
+     ln [-Ffhinsv] source_file [target_file]
+     ln [-Ffhinsv] source_file ... target_dir
+     link source_file target_file
+```
+
+* 创建软连接: `ln -s <src> <new_link_dest>`
+* 删除软连接: `unlink <dest>`
+
 ## date
 
 日期函数
@@ -356,6 +371,8 @@ SYNOPSIS
 
        Usages with just one SRC arg and no DEST arg will list the source files instead of copying.
 ```
+
+* `--exclude=build/`: 排除指定路径，[参考][23]
 
 ## eval
 
@@ -775,6 +792,16 @@ echo 'maps.google.com' | awk -F. '{print $NF}'
 somecommand ${1:-foo}
 ```
 
+### 查看字符串是否有换行
+
+[这里][22]常用于从命令行获取参数，然后判断参数是否有多行，如`docker ps -aq`
+
+```sh
+if [[ "$myvar" = *$'\n'* ]]; then
+    echo "multiple lines"
+fi
+```
+
 ---
 
 [1]: https://askubuntu.com/questions/122141/whats-the-difference-between-tar-gz-and-gz-or-tar-7z-and-7z
@@ -798,3 +825,5 @@ somecommand ${1:-foo}
 [19]: http://ningg.top/linux-top/
 [20]: https://unix.stackexchange.com/a/145249
 [21]: http://kumu-linux.github.io/blog/2013/06/02/top/
+[22]: https://unix.stackexchange.com/a/276868
+[23]: https://unix.stackexchange.com/a/83402

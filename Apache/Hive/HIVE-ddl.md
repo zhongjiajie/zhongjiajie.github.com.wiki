@@ -4,6 +4,9 @@
 
 * [Hive 删除所有的分区][3]`alter table table_name drop if exists partition (partition_dec<>'')`
 * 删除一个分区一个范围的值`ALTER TABLE myTable DROP PARTITION (date < 'date1'), PARTITION (date >'date2');`
+* 重命名表: `ALTER TABLE old_name RENAME TO new_name;`
+* 表增加字段: `ALTER TABLE invites ADD COLUMNS (new_col2 INT COMMENT 'a comment');`
+* `ALTER TABLE invites REPLACE COLUMNS (foo INT, bar STRING, baz INT COMMENT 'baz replaces new_col2');`,`REPLACE COLUMNS`替换全部已存在字段且仅改变schema，不包括数据。所以replace columns也可用户删除字段
 
 ## create table
 
@@ -22,6 +25,10 @@
     * When inserting rows to the table, NULL values will be written to the data files as empty fields
     * 如果插入的是空字符串，我的测试环境（Hive 1.2.1 and spark 1.6）和答主的结果不一样，我的会把空字符串视为NULL（在评论中可以看到）
 
+## MSCK
+
+* `msck repair table partition <TABLE_NAME>`可能会失败，[参考][6]可能是文件夹权限问题，此时可以单独运行`alter table add partition <PARTITION>`或者直接去文件目录查看文件夹权限，只有权限问题解决了，才能使用`msck repair tble`
+
 ## Managed and External Tables(内部表和外部表)
 
 By default Hive creates managed tables, where files, metadata and statistics are managed by internal Hive processes. For details on the differences between managed and external table see [Managed vs. External Tables][2].
@@ -31,3 +38,4 @@ By default Hive creates managed tables, where files, metadata and statistics are
 [3]: https://stackoverflow.com/questions/46307667/how-do-i-drop-all-partitions-at-once-in-hive
 [4]: https://stackoverflow.com/a/43263839/7152658
 [5]: https://stackoverflow.com/q/38872500/7152658
+[6]: https://stackoverflow.com/a/37194372/7152658

@@ -16,6 +16,7 @@ zhongjiajie's wiki is a place to take my usual note.
     - [[HIVE-ddl]]
     - [[HIVE-dml]]
     - [[HIVE基础]]
+    - [[HIVE项目]]
     - [[Hive之UDF及MR]]
   - Spark
     - [[Spark-配置]]
@@ -38,6 +39,7 @@ zhongjiajie's wiki is a place to take my usual note.
   - [[Datax]]
 - CS-else
   - 数据结构和算法
+    - [[刷题指南]]
     - [[数据结构与算法]]
   - 机器学习
     - [[ml-相关资料]]
@@ -102,6 +104,8 @@ zhongjiajie's wiki is a place to take my usual note.
   - [[Java-日志]]
   - [[Java-时间]]
   - [[Maven]]
+- Javascript
+  - [[js-FAQ]]
 - Linux
   - book
     - [[Linux工具快速教程]]
@@ -130,6 +134,7 @@ zhongjiajie's wiki is a place to take my usual note.
     - [[Python-itertool]]
     - [[Python-logging]]
     - [[Python-math]]
+    - [[Python-mock]]
     - [[Python-operator]]
     - [[Python-os]]
     - [[Python-platform]]
@@ -173,3 +178,4 @@ zhongjiajie's wiki is a place to take my usual note.
 - 爬虫
   - [[爬虫资源]]
 - [[FINISH]]
+- [[面试相关]]

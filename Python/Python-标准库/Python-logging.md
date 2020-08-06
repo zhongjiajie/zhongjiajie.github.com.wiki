@@ -35,6 +35,10 @@ Programmers can configure logging in three ways:
 
 The logger does know `str.format()` but it's **best practice** in Python to use this form with logging: `logger.info("Hello %s", "world")` since that creates a string only when it actually gets logged. `str.format()` and `f-strings` create strings before they get passed to the logger, even if the string is never logged. So it's considered inefficient(低效) and not advised(建议).
 
+### log.exception是什么级别的日志
+
+[参考][6]，专门用于expection-haduler，日志等级是error，但是参数的格式是debug
+
 ---
 
 [1]: https://docs.python.org/3/library/logging.config.html#dictionary-schema-details
@@ -42,3 +46,4 @@ The logger does know `str.format()` but it's **best practice** in Python to use 
 [3]: https://docs.python.org/3/howto/logging.html
 [4]: https://docs.python.org/3/library/logging.config.html#logging.config.dictConfig
 [5]: https://stackoverflow.com/a/7507842/7152658
+[6]: https://docs.python.org/3.8/library/logging.html#logging.exception

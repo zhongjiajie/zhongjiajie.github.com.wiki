@@ -191,7 +191,7 @@ diff显示两个版本之间的差异
 * `git diff <commit_hash1> <commit_hash2> <filename>`: 比较两个commit某个文件的差别
 * `git diff --name-only <commit_hash1> <commit_hash2>`: 仅显示两个commit不同文件的名称
 * `git diff <branch1>..<branch2>`: 比较两个分支上最新的提交的diff
-* `git diff --stat`: 查看简单的diff结果,以文件改变的数量显示
+* `git diff --stat <COMMIT> <COMMIT>`: diff统计结果,显示每个文件增减的数量，最后显示这个patch的总增减量
 * 查看两个分支的不同:
   * [查看修改了什么文件][32]: `git diff --name-status <BRANCH_ONE>..<BRANCH_TWO>`,如果是当前分支和master`git diff --name-status master`
   * [查看具体修改的文件内容][31]: `git diff <BRANCH_ONE>..<BRANCH_TWO>`
@@ -280,7 +280,7 @@ git cherry-pick --quit
 git cherry-pick --abort
 ```
 
-* `-x`: 保留原来的commit hash,可以使得cherry-pick之后的hash码保持和原来分支中的一样,对于开源项目来说很重要方便检查整体cherry-pick情况,对公共分支来说非常重要
+* `-x`: 保留原来的commit hash(仅仅在commit信息里面保存),可以使得cherry-pick之后的hash码保持和原来分支中的一样,对于开源项目来说很重要方便检查整体cherry-pick情况,对公共分支来说非常重要，[参考][52]
 
 ## rev-parse
 
@@ -397,6 +397,10 @@ git-update-index: Register file contents in the working tree to the index
 
 [这里][50]`git rev-parse --abbrev-ref HEAD`
 
+### git提示不在git目录下 但是目录存在
+
+* HEAD文件的问题，详见[这里][53]或者[这里][54]。只需要将`.git/HEAD`文件删除，然后bash运行`echo 'ref: refs/heads/master' > .git/HEAD`就行了
+
 ---
 
 [1]: http://blog.csdn.net/u013068377/article/details/52168434
@@ -448,3 +452,6 @@ git-update-index: Register file contents in the working tree to the index
 [49]: https://stackoverflow.com/a/1552353/7152658
 [50]: https://stackoverflow.com/a/6245587/7152658
 [51]: https://blog.colafornia.me/post/2018/slove-git-clone-speed/
+[52]: https://stackoverflow.com/a/9339460/7152658
+[53]: https://stackoverflow.com/questions/4630704/receiving-fatal-not-a-git-repository-when-attempting-to-remote-add-a-git-repo
+[54]: https://git.seveas.net/repairing-and-recovering-broken-git-repositories.html

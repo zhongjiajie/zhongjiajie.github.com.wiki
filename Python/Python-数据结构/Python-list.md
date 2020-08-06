@@ -172,8 +172,13 @@ y = MyList(2, 5, 2)
 z = x - y
 ```
 
+### 列表切片空间复杂度
+
+python中列表切片的空间复杂度是`O(n)`，参照[这里][3]
+
 ---
 
 [1]: https://stackoverflow.com/a/7829388
 [2]: https://docs.python.org/3/library/functions.html#sorted
+[3]: https://stackoverflow.com/a/51003495/7152658
 [8]: https://docs.python.org/3/tutorial/datastructures.html

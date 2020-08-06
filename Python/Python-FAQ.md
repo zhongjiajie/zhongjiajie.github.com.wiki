@@ -250,6 +250,55 @@ The difference is: open takes a file name (and some other arguments like mode or
 * Use open to read files ;
 * Use StringIO when you need a file-like object and you want to pass the content of a string.
 
+### if x is not None和if x的区别
+
+`if x is not None`应该是更加被推崇的写法，应该这个更加明确，为了判断参数是否为空，[参考][14]
+
+### 在循环中删除元素
+
+`del a[index]`和`a.remove(k)`是否在循环内外都是同一表现，`for k in a`通过记住上一个index值来判断下一个值
+
+```py
+In [1]: a = [1,2,3,4,5]
+   ...: i = 0
+   ...: for k in a:
+   ...:     del a[i]
+   ...:     print(k)
+   ...:     print(a)
+   ...:     i = i+1
+   ...:
+1
+[2, 3, 4, 5]
+3
+[2, 4, 5]
+5
+[2, 4]
+
+In [2]: a = [1,2,3,4,5]
+   ...: for k in a:
+   ...:     a.remove(k)
+   ...:     print(k)
+   ...:     print(a)
+   ...:
+1
+[2, 3, 4, 5]
+3
+[2, 4, 5]
+5
+[2, 4]
+```
+
+### python解析大xml的实现方式
+
+在使用python进行一个日志分析工具的编写过程中，由于日志很大，大约为30M。在读写操作的时候，遇到完全读取到内存中，导致cpu内存不停攀升，脚本无法继续运行的问题。有没有好的方法来处理这样的单个大的文件?
+
+python解析XML文件时，可以使用的办法有minidom、ElementTree和SAX，其中minidom和elementTree都是同一种思路，即将XML文件作为一个Tree，在解析之前，将所有节点读入内存，并保存它们之间的父子结构关系，使用这种方法来解析XML文件的优势在于可以简单地获取到节点之间的关系，可以快速地获取某个节点，最大的劣势就在于当文件很大时，解析的速度会成快速地降低，可以想象如果需要将几十M甚至上百M的数据读入内存并将节点组装成一棵树，需要极大的运算量和内存空间。
+针对这点，XML提供了另外一种解析思路，即基于事件驱动的机制（SAX）。解析时解析器会响应的点就在于消息，比如某个标签（如`<table>`）开始，和某个标签(如`</table>`)结束，当事件发生时，解析器会调用我们预先编写好的程序段去响应。Python的SAX机制包括解析器和事件处理器。解析器负责读取XML文档,并向事件处理器发送事件,如元素开始跟元素结束事件;而事件处理器则负责对事件作出相应,对传递的XML数据进行处理。
+
+### python如何实现单例模式
+
+
+
 ---
 
 [1]: https://stackoverflow.com/questions/89228/calling-an-external-command-in-python
@@ -263,3 +312,4 @@ The difference is: open takes a file name (and some other arguments like mode or
 [11]: https://github.com/apache/airflow/pull/7343
 [12]: https://stackoverflow.com/a/18034409/7152658
 [13]: https://stackoverflow.com/a/50418544/7152658
+[14]: https://stackoverflow.com/a/2710949/7152658

@@ -106,10 +106,6 @@ recommends using HiveServer2 and a JDBC client (such as Beeline) as the **primar
 
 ## FAQ
 
-### 命令行导入文件
-
-`LOAD DATA LOCAL INPATH './examples/files/kv2.txt' OVERWRITE INTO TABLE table_name PARTITION (ds='2008-08-15');`
-
 ## Ref
 
 * [SQLLine CLI][1]
