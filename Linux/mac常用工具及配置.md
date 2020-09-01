@@ -97,10 +97,13 @@ style:
 
 原生的homebrew是终端下的命令管理,专门用于安装终端下的软件,直接运行`brew install <shell-package>`就行.
 
+常用命令/配置
+
 * 安装: `/usr/bin/ruby -e "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/master/install)"`
 * 搜索: `brew search <package>`
 * 安装: `brew install <package>`
 * 查看安装软件的信息: `brew info <package>`查看软件的信息,例如怎么配置的(autojump的配置信息就在里面)
+* 设置homebrew不自动更新pacakge: `export HOMEBREW_NO_AUTO_UPDATE=1`，相关链接在[HOMEBREW_NO_AUTO_UPDATE][30]
 
 #### brew安装及更新慢
 
@@ -222,25 +225,25 @@ export NVM_DIR="$HOME/.nvm"
 
 相关配置:
 
-* 配置显示title:
+* 配置显示并设置title:
   * `Preferences -> Profiles -> Terminal, uncheck "Allow terminal to report window title"`
   * `Preferences -> Appearance -> Window & Tab Titles: tick 'Show profile name'`
+* 远程ssh链接持久化到`Profiles`目录
+  * 保存：`Preferences -> Profiles -> 左下角增加对应的ssh链接 -> 可以使用别名和tags方便搜索`
+  * 搜索：`command + o -> 输入别名或者 tag 进行搜索 -> 选择`
 
 相关快捷键:
 
 * 新建tab: `command + t`
-* 切换tab: `command + <对应的number>`
 * 重命名tab: `command + i`
-
-###### ITerm2快捷键配置
-
-* [Use option work on jump forwards / backwards words in iTerm 2, on OS X][12]
-* 想要实现[向后删除一个单词][14]
-
-###### ITerm2使用技巧
-
-* 将远程链接放到`Profiles`目录,方便下次使用
-  * 永久设置session名称`Preference->Appearance->Show profile name`打勾,然后`Preference->Profiles->Terminal may set tab/window name`取消
+* 切换tab-指定数量: `command + <对应的number>`
+* 切换tab-左右 : `command + <方向键>`
+* 垂直分屏: `command + d`
+* 水平分屏: `command + shift + d`
+* 切换分屏-指定位置: `command + alt + <方向键>`
+* 切换分屏-最近使用: `command + ]` 或者 `command + [`
+* 向后删除一个单词: `alt/option + delete`在设置了[删除最后一个单词后][14]
+* 光标移动到前后的单词: `alt/option + <方向键>`
 
 ### 效率工具
 
@@ -393,7 +396,10 @@ export NVM_DIR="$HOME/.nvm"
 
 * 外接了全尺寸键盘后发现原来的 command 键变成了 win，日常操作不太方便，为了恢复全尺寸键盘的日常操作，需要配置外接键盘的 “修饰键”，位置在 `系统偏好设置 -> 键盘 -> 修饰键 -> 选择对应键盘 -> 交换 control 和 command 键`
 * 外接鼠标的滚动方式和之前鼠标的滚动方式不一样，这个滚动方式和触摸屏及触控面板的方式一样，使用的是“自然滚动”的方式。这个方式在触摸板中非常好用，但是外接鼠标不太好，且苹果还不支持分别设置外接鼠标和内置触摸板，解决方式是使用软件[Mos][29]，这个软件还能解决鼠标速度的奇怪问题
-* 外接鼠标的平滑问题，
+
+### tag右键没有显示问题
+
+右键中会显示的仅仅是favorites中的标签，所以需要右键显示标签，需要保证tag加入了favorites中，`Finder > Preferences -> Tags -> Below little box`，详见[All Tags Not Showing on Mac Right Click][31]
 
 ---
 
@@ -427,3 +433,5 @@ export NVM_DIR="$HOME/.nvm"
 [27]: https://support.apple.com/zh-cn/HT201295
 [28]: https://post.smzdm.com/p/a83dmxrn
 [29]: https://github.com/Caldis/Mos
+[30]: https://stackoverflow.com/a/58449841
+[31]: https://apple.stackexchange.com/a/280328/333614

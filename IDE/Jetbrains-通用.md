@@ -3,6 +3,7 @@
 ## 快捷键
 
 * 跳到特定的行: windows使用`control + g`,mac使用`command + l`
+* 打开近期文件： `command + e`最近的文件，再点击`command + e`将近期修改文件排在前面，可以直接输入进行文件名搜索
 
 ## git 图形化相关
 

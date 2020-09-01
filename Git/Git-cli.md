@@ -324,7 +324,7 @@ git-update-index: Register file contents in the working tree to the index
 
 根据[Do git update-index --assume-unchanged rules propagate to clients on pull][42]知道`update-index`仅对当前的本地库有效,因为index仅仅是存在本地中
 
-* `git update-index [--skip-worktree | --assume-unchanged] <FILE_NAME>` : 将文件保留在git中但是不追踪他的改变.因为在[gitignore](#gitignore)中的文件将不会在git中,如果要保持文件在git中,但是不追踪文件的改变可以使用`update-index`.根据[Keep file in a Git repo, but don't track changes][41],应该使用`--skip-worktree`更好,如果想要恢复改变可以使用`--no-skip-worktree/--no-assume-unchanged`
+* `git update-index [--skip-worktree | --assume-unchanged] <FILE_NAME>` : 将文件保留在git中但是不追踪他的改变.因为在[gitignore](#gitignore)中的文件将不会在git中,如果要保持文件在git中,但是不追踪文件的改变可以使用`update-index`.根据[Keep file in a Git repo, but don't track changes][41],应该使用`--skip-worktree`更好,如果想要恢复改变可以使用`--no-skip-worktree/--no-assume-unchanged`。一般可以对配项目的配置文件进行设置，防止其被误操作提交到git中
 * `git update-index --chmod=+x path/to/file`: 修改文件`path/to/file`变成可执行文件, 想要将文件从可执行变成不可执行使用`git update-index --chmod=-x path/to/file`
 
 ## FAQ
@@ -401,6 +401,10 @@ git-update-index: Register file contents in the working tree to the index
 
 * HEAD文件的问题，详见[这里][53]或者[这里][54]。只需要将`.git/HEAD`文件删除，然后bash运行`echo 'ref: refs/heads/master' > .git/HEAD`就行了
 
+### 仅本地忽略部分文但是不共享到别的用户
+
+编辑`.git/info/exclude`文件，这个文件和`.gitignore`一样的格式。这个的好处是仅仅在你本地忽略了这部分文件，别人对其是不可感知的，如果这部分文件是已经在git中管理的，则要使用`git update-index --assume-unchanged <file-list>`让git不要追踪他
+
 ---
 
 [1]: http://blog.csdn.net/u013068377/article/details/52168434
@@ -455,3 +459,4 @@ git-update-index: Register file contents in the working tree to the index
 [52]: https://stackoverflow.com/a/9339460/7152658
 [53]: https://stackoverflow.com/questions/4630704/receiving-fatal-not-a-git-repository-when-attempting-to-remote-add-a-git-repo
 [54]: https://git.seveas.net/repairing-and-recovering-broken-git-repositories.html
+[55]: https://stackoverflow.com/a/1753078/7152658
